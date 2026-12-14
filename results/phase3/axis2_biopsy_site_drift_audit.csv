@@ -1,0 +1,6 @@
+site_domain,n,LymphoMAP_mean_L1_drift,LymphoMAP_FlipRate_pct,LG7_mean_L1_drift,LG7_FlipRate_pct,COO_mean_shift,COO_FlipRate_pct
+IP_CNS,79,0.0385,1.27,0.0621,1.27,0.0022,0
+IP_Testis,26,0.0036,0,0.0337,0,0.0032,0
+Nodal,525,0.0204,1.14,0.0522,4,0.0029,0
+Other_Extranodal,26,1e-04,0,0.0795,3.85,0.0025,0
+GI_Mucosa,37,0.0446,2.7,0.1544,24.32,0.0018,0

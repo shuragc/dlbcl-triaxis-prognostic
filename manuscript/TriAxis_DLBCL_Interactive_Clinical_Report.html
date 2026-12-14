@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tri-Axis DLBCL Clinical Explorer & Interactive Risk Calculator</title>
+<style>
+  :root {
+    --navy: #0F2942;
+    --navy-light: #1E446A;
+    --crimson: #C0392B;
+    --amber: #D97706;
+    --emerald: #15803D;
+    --blue: #2563EB;
+    --purple: #7C3AED;
+    --bg: #F4F7FB;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --text: #1E293B;
+    --muted: #64748B;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1B3B5C 60%, #244B73 100%);
+    color: #fff; padding: 26px 32px 22px; box-shadow: 0 3px 14px rgba(15,41,66,0.18);
+  }
+  .header-inner { max-width: 1380px; margin: 0 auto; }
+  .badge-top {
+    display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    padding: 3px 11px; border-radius: 999px; font-size: 12px; letter-spacing: 0.4px; margin-bottom: 8px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.3px; }
+  header p { margin: 0; opacity: 0.9; font-size: 14px; max-width: 980px; }
+  .kpi-strip {
+    max-width: 1380px; margin: -14px auto 18px; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 13px 16px; box-shadow: 0 2px 8px rgba(15,41,66,0.06);
+  }
+  .kpi .val { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .kpi .val.accent { color: var(--crimson); }
+  .kpi .val.good { color: var(--emerald); }
+  .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .nav-tabs {
+    max-width: 1380px; margin: 0 auto 18px; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--navy);
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13.5px;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .tab-btn:hover { border-color: var(--navy-light); background: #EFF5FB; }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 2px 8px rgba(15,41,66,0.22); }
+  main { max-width: 1380px; margin: 0 auto 48px; padding: 0 24px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; align-items: start; }
+  .grid-2-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 980px) { .grid-2, .grid-2-eq { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 20px 22px; box-shadow: 0 2px 8px rgba(15,41,66,0.04); margin-bottom: 18px;
+  }
+  .card h2 {
+    margin: 0 0 12px; font-size: 16.5px; color: var(--navy); border-bottom: 1px solid var(--border);
+    padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .card h3 { margin: 14px 0 8px; font-size: 13.5px; color: var(--navy-light); text-transform: uppercase; letter-spacing: 0.4px; }
+  .preset-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+  .preset-btn {
+    background: #F1F5F9; border: 1px solid #CBD5E1; color: var(--navy);
+    padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .preset-btn:hover { background: #E2E8F0; border-color: var(--navy); }
+  .ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  @media (max-width: 640px) { .ctrl-grid { grid-template-columns: 1fr; } }
+  .slider-row { margin-bottom: 6px; }
+  .slider-hdr { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 2px; }
+  .slider-hdr .tag { font-weight: 700; font-family: ui-monospace, Consolas, monospace; color: var(--navy); }
+  .slider-sub { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  input[type=range] { width: 100%; accent-color: var(--navy); cursor: pointer; }
+  select, input[type=search] {
+    width: 100%; padding: 7px 10px; border: 1px solid #CBD5E1; border-radius: 7px;
+    font-size: 13px; background: #fff; color: var(--text);
+  }
+  .score-banner {
+    border-radius: 10px; padding: 16px 18px; color: #fff; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .score-banner.low { background: linear-gradient(135deg, #1E4E79, #2563EB); }
+  .score-banner.int { background: linear-gradient(135deg, #B45309, #D97706); }
+  .score-banner.high { background: linear-gradient(135deg, #991B1B, #DC2626); }
+  .score-big { font-size: 32px; font-weight: 800; line-height: 1.05; }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+  }
+  .mini-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .mini-box {
+    background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; text-align: center;
+  }
+  .mini-box .mv { font-size: 20px; font-weight: 800; color: var(--navy); }
+  .mini-box .ml { font-size: 11.5px; color: var(--muted); }
+  .alert-box {
+    border-left: 4px solid var(--navy); background: #F8FAFC; padding: 11px 14px;
+    border-radius: 6px; font-size: 13px; margin-top: 10px;
+  }
+  .alert-box.warn { border-left-color: var(--crimson); background: #FEF2F2; }
+  .alert-box.good { border-left-color: var(--emerald); background: #F0FDF4; }
+  .alert-box.info { border-left-color: var(--amber); background: #FFFBEB; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th {
+    background: #F1F5F9; color: var(--navy); text-align: left; padding: 8px 10px;
+    border-bottom: 2px solid #CBD5E1; font-weight: 700; white-space: nowrap;
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: #F8FAFC; }
+  .num { text-align: right; font-family: ui-monospace, Consolas, monospace; }
+  .quad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .quad {
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fff;
+    border-top: 4px solid var(--navy);
+  }
+  .quad.q1 { border-top-color: #2563EB; }
+  .quad.q2 { border-top-color: #D97706; }
+  .quad.q3 { border-top-color: #0D9488; }
+  .quad.q4 { border-top-color: #DC2626; }
+  .fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .fig-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .fig-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,41,66,0.12); }
+  .fig-card img { width: 100%; height: 250px; object-fit: contain; background: #fff; padding: 8px; border-bottom: 1px solid var(--border); }
+  .fig-card .fc-body { padding: 12px 14px; }
+  .fig-card .fc-title { font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+  .fig-card .fc-desc { font-size: 12px; color: var(--muted); }
+  #lightbox {
+    display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.88); z-index: 9999;
+    align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  #lightbox img { max-width: 95vw; max-height: 92vh; background: #fff; border-radius: 8px; padding: 8px; }
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted); padding: 16px 24px 32px;
+    border-top: 1px solid var(--border); max-width: 1380px; margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="badge-top">Tri-Axis DLBCL Multi-Omic Framework • 100% Open-Access • Research Use Only</div>
+    <h1>Tri-Axis Transcriptomic Disentanglement &amp; Interactive Prognostic Calculator in DLBCL</h1>
+    <p>Integrating <strong>Axis 1 (LG7-RNA 7-Class Genetics)</strong> &times; <strong>Axis 2 (PEF-Cleaned Site-TME Niche)</strong> &times; <strong>Axis 3 (Burden-Independent LDH-RNA Metabolic Axis)</strong> across <strong>15 harmonized bulk cohorts (N = 4,083 pure DLBCL)</strong> &amp; <strong>3 single-cell atlases (65,780 raw / 64,467 post-QC cells)</strong>.</p>
+  </div>
+</header>
+
+<div class="kpi-strip">
+  <div class="kpi"><div class="val">4,083</div><div class="lbl">Pure DLBCL Across 15 Cohorts</div></div>
+  <div class="kpi"><div class="val good">0.948</div><div class="lbl">Held-Out LG7-RNA Macro-AUROC</div></div>
+  <div class="kpi"><div class="val accent">24.3%</div><div class="lbl">GI Flip Rate Without G_PEF Filter</div></div>
+  <div class="kpi"><div class="val accent">1.59&times;</div><div class="lbl">Concordant vs Bulk High-LDH HR</div></div>
+  <div class="kpi"><div class="val">1.77&times;</div><div class="lbl">External 5-Cohort R-CHOP HR (C=0.651)</div></div>
+  <div class="kpi"><div class="val good">0.776</div><div class="lbl">Zero-Refit Ext NCCN-IPI + TriAxis C</div></div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="openTab('calc', this)">1. Interactive Risk Calculator &amp; Nomogram</button>
+  <button class="tab-btn" onclick="openTab('triaxis', this)">2. Tri-Axis Disentanglement &amp; 2&times;2 LDH Explorer</button>
+  <button class="tab-btn" onclick="openTab('val', this)">3. Validation &amp; Strictly-External Benchmarks</button>
+  <button class="tab-btn" onclick="openTab('figs', this)">4. Publication Figures Gallery (Fig 1&ndash;8)</button>
+</div>
+
+<main>
+  <!-- ==================== TAB 1: CALCULATOR ==================== -->
+  <section id="tab-calc" class="tab-panel active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Individual Patient Tri-Axis Profile Input <span style="font-size:12px;color:var(--muted);font-weight:500;">(Standardized Z-Scores)</span></h2>
+        <div class="preset-bar">
+          <button class="preset-btn" onclick="applyPreset('ezb_low')">Nodal EZB Low-Risk</button>
+          <button class="preset-btn" onclick="applyPreset('occult')">Occult Metabolic-High (Normal LDH)</button>
+          <button class="preset-btn" onclick="applyPreset('bulk')">Bulk-Driven High (Raised LDH)</button>
+          <button class="preset-btn" onclick="applyPreset('conc_hi')">Concordant High-LDH Aggressive</button>
+          <button class="preset-btn" onclick="applyPreset('ptl')">IP-Testis MCD-TEX</button>
+          <button class="preset-btn" onclick="applyPreset('pcnsl')">IP-CNS (PCNSL) MCD-FMAC</button>
+        </div>
+
+        <h3>Clinical Baseline Context</h3>
+        <div class="ctrl-grid" style="margin-bottom:10px;">
+          <div>
+            <div class="slider-hdr"><span>Clinical IPI Score (0–5)</span><span class="tag" id="v-ipi">2</span></div>
+            <input type="range" id="in-ipi" min="0" max="5" step="1" value="2" oninput="recalc()">
+          </div>
+          <div>
+            <div class="slider-hdr"><span>Baseline Clinical Serum LDH</span></div>
+            <select id="in-clin-ldh" onchange="recalc()">
+              <option value="normal">Normal (&le; 1&times; ULN)</option>
+              <option value="raised" selected>Raised (&gt; 1&times; ULN)</option>
+            </select>
+          </div>
+          <div>
+            <div class="slider-hdr"><span>Biopsy Anatomic Domain</span></div>
+            <select id="in-site" onchange="recalc()">
+              <option value="Nodal" selected>Nodal (Lymph Node)</option>
+              <option value="IP_CNS">Immune-Privileged: CNS (PCNSL)</option>
+              <option value="IP_Testis">Immune-Privileged: Testis (PTL)</option>
+              <option value="GI_Mucosa">Extranodal: GI / Gastric Mucosa</option>
+              <option value="Other_Extranodal">Other Extranodal Organ</option>
+            </select>
+          </div>
+          <div>
+            <div class="slider-hdr"><span>E_TME_TEX_Exhaust (T-Cell Exhausted)</span><span class="tag" id="v-E_TME_TEX_Exhaust">0.00</span></div>
+            <input type="range" id="in-E_TME_TEX_Exhaust" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+        </div>
+
+        <h3>Axis 1: LG7-RNA Genetic Subtype Space (7 Locked Coordinates)</h3>
+        <div class="ctrl-grid">
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_MYC_DZ (EZB-MYC+ / MHG)</span><span class="tag" id="v-g_MYC_DZ">0.00</span></div>
+            <div class="slider-sub">Adverse (HR=1.086, 100% boot) + M_LDH synergy</div>
+            <input type="range" id="in-g_MYC_DZ" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_N1 (NOTCH1 / Memory-B)</span><span class="tag" id="v-g_N1">0.00</span></div>
+            <div class="slider-sub">Adverse (HR=1.085, 100% boot)</div>
+            <input type="range" id="in-g_N1" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_MCD (MYD88/CD79B BCR-NF&kappa;B)</span><span class="tag" id="v-g_MCD">0.00</span></div>
+            <div class="slider-sub">Adverse (HR=1.067, 100% boot)</div>
+            <input type="range" id="in-g_MCD" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_BN2 (BCL6 / NOTCH2)</span><span class="tag" id="v-g_BN2">0.00</span></div>
+            <div class="slider-sub">Mild adverse (HR=1.026, 89% boot)</div>
+            <input type="range" id="in-g_BN2" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_EZB (EZH2/BCL2 GCB)</span><span class="tag" id="v-g_EZB">0.00</span></div>
+            <div class="slider-sub">Protective (HR=0.946, 100% boot) + LN synergy</div>
+            <input type="range" id="in-g_EZB" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_ST2 (SGK1/TET2)</span><span class="tag" id="v-g_ST2">0.00</span></div>
+            <div class="slider-sub">Protective (HR=0.940, 100% boot)</div>
+            <input type="range" id="in-g_ST2" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>g_A53 (TP53 / Aneuploidy)</span><span class="tag" id="v-g_A53">0.00</span></div>
+            <div class="slider-sub">Ridge-shrunk orthogonal term (HR=0.979)</div>
+            <input type="range" id="in-g_A53" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+        </div>
+
+        <h3>Axis 2 (Site-TME) &amp; Axis 3 (LDH-RNA Metabolic Acidification)</h3>
+        <div class="ctrl-grid">
+          <div class="slider-row">
+            <div class="slider-hdr"><span>M_LDH (Burden-Indep. Glycolysis)</span><span class="tag" id="v-M_LDH">0.00</span></div>
+            <div class="slider-sub">Strongest adverse driver (HR=1.139, 100% boot)</div>
+            <input type="range" id="in-M_LDH" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>E_TME_FMAC_SPP1 (Fibro/M2 TAM)</span><span class="tag" id="v-E_TME_FMAC_SPP1">0.00</span></div>
+            <div class="slider-sub">Adverse TME (HR=1.043, 98% boot) + M_LDH synergy</div>
+            <input type="range" id="in-E_TME_FMAC_SPP1" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>E_IP_Adaptation (Organ IP Niche)</span><span class="tag" id="v-E_IP_Adaptation">0.00</span></div>
+            <div class="slider-sub">Genotype-orthogonal IP niche (HR=1.042, 99% boot)</div>
+            <input type="range" id="in-E_IP_Adaptation" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>E_TME_LN_Protect (FRC/GC Stroma)</span><span class="tag" id="v-E_TME_LN_Protect">0.00</span></div>
+            <div class="slider-sub">Protective nodal niche (HR=0.962, 98% boot)</div>
+            <input type="range" id="in-E_TME_LN_Protect" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+          <div class="slider-row">
+            <div class="slider-hdr"><span>E_ImmuneEscape_MHC</span><span class="tag" id="v-E_ImmuneEscape_MHC">0.00</span></div>
+            <div class="slider-sub">MHC-II/I loss index (Ridge-shrunk near null)</div>
+            <input type="range" id="in-E_ImmuneEscape_MHC" min="-2.5" max="2.5" step="0.1" value="0.0" oninput="recalc()">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Individualized Prognostic Prediction (R-CHOP Calibrated)</h2>
+          <div id="score-banner" class="score-banner int">
+            <div>
+              <div style="font-size:12px;opacity:0.9;">Standardized TriAxisScore (Z)</div>
+              <div class="score-big" id="out-score">0.00</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="pill" id="out-risk-grp">Intermediate Risk</div>
+              <div style="font-size:12px;margin-top:6px;opacity:0.95;" id="out-disc-lbl">LDH Class: —</div>
+            </div>
+          </div>
+
+          <div class="mini-metrics">
+            <div class="mini-box"><div class="mv" id="out-os1">—</div><div class="ml">Predicted 1-Yr OS</div></div>
+            <div class="mini-box"><div class="mv" id="out-os3">—</div><div class="ml">Predicted 3-Yr OS</div></div>
+            <div class="mini-box"><div class="mv" id="out-os5">—</div><div class="ml">Predicted 5-Yr OS</div></div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">
+              Individualized Survival Curve (M4: IPI + TriAxisScore vs. IPI-Only Baseline)
+            </div>
+            <svg id="svg-surv" viewBox="0 0 540 215" style="width:100%;height:auto;background:#FAFCFF;border:1px solid var(--border);border-radius:8px;"></svg>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:6px;">
+              Dynamic Nomogram: Log-Hazard Contribution by Tri-Axis Term
+            </div>
+            <svg id="svg-wf" viewBox="0 0 540 235" style="width:100%;height:auto;background:#FAFCFF;border:1px solid var(--border);border-radius:8px;"></svg>
+          </div>
+
+          <div id="out-hints"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TRI-AXIS & 2x2 LDH ==================== -->
+  <section id="tab-triaxis" class="tab-panel">
+    <div class="card">
+      <h2>2&times;2 Clinical Serum LDH &times; LDH-RNA Discordant Subtypes (4 R-CHOP Cohorts, N = 1,061, Log-Rank p = 3&times;10<sup>-15</sup>)</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Continuous <code>M_LDH</code> independently predicts OS after adjusting for clinical serum LDH (<strong>HR = 1.360, p = 7.57&times;10<sup>-8</sup></strong>) and IPI (<strong>HR = 1.222, p = 0.0022</strong>). Among clinically elevated-LDH patients (n = 619), <code>LDH-RNA</code> resolves a <strong>15.2-percentage-point 5-year OS gap (68.5% vs. 53.3%)</strong>.</p>
+      <div class="quad-grid" id="quad-container"></div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Axis 1 (LG7-RNA): Cross-Platform &amp; Orthogonal Validation</h2>
+        <div id="tbl-axis1"></div>
+      </div>
+      <div class="card">
+        <h2>Axis 2: Biopsy-Site Drift Without G_PEF &amp; Top Site-Intrinsic Programs</h2>
+        <div id="tbl-drift" style="margin-bottom:16px;"></div>
+        <h3>Top Site-Unique Programs (Adjusted for All 7 LG7 Axes + Cohort, N = 224)</h3>
+        <div id="tbl-vp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: VALIDATION & BENCHMARKS ==================== -->
+  <section id="tab-val" class="tab-panel">
+    <div class="card">
+      <h2>Comprehensive Head-to-Head Comparison: Strictly-External &amp; Nested-CV Arenas (Zero Data Leakage)</h2>
+      <div style="margin-bottom:10px;max-width:480px;">
+        <select id="arena-select" onchange="renderArenaTable()">
+          <option value="Arena1_StrictlyExternal_4_RCHOP_N971">Arena 1 (Strictly External): 4 R-CHOP IPI Cohorts (N = 971, Zero Overlap)</option>
+          <option value="Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588" selected>Arena 2 (Strictly External): Full IPI Family GSE10846+GSE98588 (N = 230)</option>
+          <option value="Arena3_NestedCV_DNA_LymphGen7_N555">Arena 3 (Strict Nested-CV): Ridge DNA LymphGen 7-Class vs TriAxis (N = 555)</option>
+          <option value="Arena4a_StrictlyExternal_Young_aaIPI_N200">Arena 4a (Strictly External): Young Age &le; 60 aaIPI (N = 200)</option>
+          <option value="Arena4b_NestedCV_Young_aaIPI_N481">Arena 4b (Strict Nested-CV): Pooled Young Age &le; 60 aaIPI (N = 481)</option>
+          <option value="Arena5_NestedCV_LimitedStage_smIPI_N396">Arena 5 (Strict Nested-CV): Limited-Stage (Stage I/II) smIPI (N = 396)</option>
+        </select>
+      </div>
+      <div id="tbl-arena" style="overflow-x:auto;"></div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Zero-Refit 6-Cohort External Validation (OS &amp; PFS)</h2>
+        <div id="tbl-val6"></div>
+      </div>
+      <div class="card">
+        <h2>5-Tier Clinical Incremental Benchmark (M0 &rarr; M4)</h2>
+        <div id="tbl-m04"></div>
+        <h3>Incremental Significance (Nested LRT, cNRI &amp; IDI)</h3>
+        <div id="tbl-inc"></div>
+      </div>
+    </div>
+
+    <div class="grid-2-eq">
+      <div class="card">
+        <h2>Actionable Therapeutic Target Vulnerabilities (N = 4,083 Pure DLBCL)</h2>
+        <div id="tbl-targets"></div>
+      </div>
+      <div class="card">
+        <h2>Exploratory GOYA Phase III RCT (N = 553): GA101 vs. Rituximab (BH-FDR Controlled)</h2>
+        <div id="tbl-goya"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Complete 15-Cohort Harmonized DLBCL Atlas (N = 4,083)</h2>
+      <div style="margin-bottom:10px;max-width:340px;">
+        <input type="search" id="coh-search" placeholder="Filter cohort or platform (e.g., RNAseq, GPL570)..." oninput="renderCohortTable()">
+      </div>
+      <div id="tbl-cohorts" style="overflow-x:auto;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: FIGURES GALLERY ==================== -->
+  <section id="tab-figs" class="tab-panel">
+    <div class="card">
+      <h2>Publication-Grade Figures Gallery (Click Any Figure to Zoom Full-Screen)</h2>
+      <div class="fig-grid" id="fig-grid"></div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src="" alt="Enlarged figure"></div>
+
+<footer>
+  <strong>Tri-Axis DLBCL Transcriptomic Framework (LG7-RNA &times; Site-TME &times; LDH-RNA)</strong> &bull;
+  All metrics derived directly from verified Phase 1–4 open-access outputs (N = 4,083 pure DLBCL).
+  <strong>Disclaimer:</strong> Research-use-only decision-support prototype; not intended for standalone clinical diagnosis or treatment without prospective clinical validation.
+</footer>
+
+<script>
+const DATA = {"cohorts": [{"cohort": "GSE181063", "N_pure_DLBCL": "1047", "Modality": "Illumina_DASL", "Platform": "GPL14951", "N_RCHOP": "732", "N_OS": "1042", "Events_OS": "581", "Med_FU_yr": "8.16", "Med_Age": "68.5", "Pct_Male": "52.7", "With_LG7": "529", "With_Site": "5", "With_LDH": "798", "With_IPI": "709"}, {"cohort": "GSE117556", "N_pure_DLBCL": "928", "Modality": "Illumina_DASL", "Platform": "GPL14951", "N_RCHOP": "928", "N_OS": "0", "Events_OS": "0", "Med_FU_yr": "", "Med_Age": "", "Pct_Male": "0", "With_LG7": "0", "With_Site": "0", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE125966", "N_pure_DLBCL": "553", "Modality": "Bulk_RNAseq", "Platform": "GPL16791", "N_RCHOP": "553", "N_OS": "553", "Events_OS": "100", "Med_FU_yr": "2.79", "Med_Age": "", "Pct_Male": "52.3", "With_LG7": "0", "With_Site": "0", "With_LDH": "0", "With_IPI": "553"}, {"cohort": "NCICCR-DLBCL", "N_pure_DLBCL": "481", "Modality": "Bulk_RNAseq", "Platform": "GDC_STAR_RNAseq", "N_RCHOP": "243", "N_OS": "243", "Events_OS": "98", "Med_FU_yr": "8.04", "Med_Age": "62", "Pct_Male": "57", "With_LG7": "481", "With_Site": "0", "With_LDH": "348", "With_IPI": "332"}, {"cohort": "GSE10846", "N_pure_DLBCL": "414", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "233", "N_OS": "412", "Events_OS": "163", "Med_FU_yr": "3.93", "Med_Age": "62.5", "Pct_Male": "54.1", "With_LG7": "0", "With_Site": "414", "With_LDH": "351", "With_IPI": "321"}, {"cohort": "GSE87371", "N_pure_DLBCL": "203", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "189", "N_OS": "201", "Events_OS": "48", "Med_FU_yr": "3.39", "Med_Age": "61", "Pct_Male": "51.2", "With_LG7": "0", "With_Site": "0", "With_LDH": "0", "With_IPI": "203"}, {"cohort": "GSE98588", "N_pure_DLBCL": "137", "Modality": "Affymetrix_GPL570", "Platform": "GPL23432", "N_RCHOP": "75", "N_OS": "72", "Events_OS": "27", "Med_FU_yr": "5.26", "Med_Age": "66", "Pct_Male": "38", "With_LG7": "86", "With_Site": "0", "With_LDH": "72", "With_IPI": "72"}, {"cohort": "GSE23501", "N_pure_DLBCL": "69", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "65", "N_OS": "69", "Events_OS": "13", "Med_FU_yr": "2.5", "Med_Age": "66", "Pct_Male": "72.5", "With_LG7": "0", "With_Site": "69", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "TCGA-DLBC", "N_pure_DLBCL": "48", "Modality": "Bulk_RNAseq", "Platform": "GDC_STAR_RNAseq", "N_RCHOP": "0", "N_OS": "45", "Events_OS": "9", "Med_FU_yr": "2.69", "Med_Age": "57.5", "Pct_Male": "39.6", "With_LG7": "40", "With_Site": "46", "With_LDH": "22", "With_IPI": "16"}, {"cohort": "CTSP-DLBCL1", "N_pure_DLBCL": "44", "Modality": "Bulk_RNAseq", "Platform": "GDC_STAR_RNAseq", "N_RCHOP": "0", "N_OS": "37", "Events_OS": "16", "Med_FU_yr": "5.44", "Med_Age": "", "Pct_Male": "0", "With_LG7": "44", "With_Site": "7", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE11392", "N_pure_DLBCL": "43", "Modality": "Agilent_TwoColor", "Platform": "GPL6848", "N_RCHOP": "0", "N_OS": "0", "Events_OS": "0", "Med_FU_yr": "", "Med_Age": "", "Pct_Male": "0", "With_LG7": "0", "With_Site": "43", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE10524", "N_pure_DLBCL": "40", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "0", "N_OS": "0", "Events_OS": "0", "Med_FU_yr": "", "Med_Age": "", "Pct_Male": "72.5", "With_LG7": "0", "With_Site": "40", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE34771", "N_pure_DLBCL": "34", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "0", "N_OS": "30", "Events_OS": "23", "Med_FU_yr": "2.5", "Med_Age": "", "Pct_Male": "0", "With_LG7": "0", "With_Site": "34", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE61578", "N_pure_DLBCL": "26", "Modality": "Affymetrix_GPL570", "Platform": "GPL570", "N_RCHOP": "0", "N_OS": "0", "Events_OS": "0", "Med_FU_yr": "", "Med_Age": "", "Pct_Male": "0", "With_LG7": "0", "With_Site": "26", "With_LDH": "0", "With_IPI": "0"}, {"cohort": "GSE182362", "N_pure_DLBCL": "16", "Modality": "Agilent_GPL17077", "Platform": "GPL17077", "N_RCHOP": "0", "N_OS": "0", "Events_OS": "0", "Med_FU_yr": "", "Med_Age": "", "Pct_Male": "0", "With_LG7": "0", "With_Site": "16", "With_LDH": "0", "With_IPI": "0"}], "axis1_core": [{"eval_set": "Train_10fold_OOF_Pooled", "n": "495", "AUC_MCD": "0.9758", "AUC_BN2": "0.9067", "AUC_EZB": "0.9415", "AUC_ST2": "0.8901", "Macro_AUC": "0.9285"}, {"eval_set": "Transfer_NCICCR-DLBCL_to_GSE181063", "n": "265", "AUC_MCD": "0.9093", "AUC_BN2": "0.725", "AUC_EZB": "0.8868", "AUC_ST2": "0.8039", "Macro_AUC": "0.8313"}, {"eval_set": "Transfer_GSE181063_to_NCICCR-DLBCL", "n": "230", "AUC_MCD": "0.9639", "AUC_BN2": "0.9058", "AUC_EZB": "0.9064", "AUC_ST2": "0.8436", "Macro_AUC": "0.9049"}, {"eval_set": "HeldOut_External_Pooled_(CTSP+TCGA+GSE98588)", "n": "65", "AUC_MCD": "0.9976", "AUC_BN2": "0.9043", "AUC_EZB": "0.9968", "AUC_ST2": "0.8947", "Macro_AUC": "0.9483"}, {"eval_set": "HeldOut_CTSP-DLBCL1", "n": "23", "AUC_MCD": "1", "AUC_BN2": "0.9833", "AUC_EZB": "1", "AUC_ST2": "", "Macro_AUC": "0.9944"}, {"eval_set": "HeldOut_TCGA-DLBC", "n": "18", "AUC_MCD": "1", "AUC_BN2": "0.7679", "AUC_EZB": "0.9846", "AUC_ST2": "0.8194", "Macro_AUC": "0.893"}, {"eval_set": "HeldOut_GSE98588", "n": "24", "AUC_MCD": "0.9875", "AUC_BN2": "0.9444", "AUC_EZB": "1", "AUC_ST2": "", "Macro_AUC": "0.9773"}], "axis1_orth": [{"axis": "g_MYC_DZ", "eval_set": "OOF (NCICCR+GSE181063)", "n_pos": "134", "n_neg": "608", "AUROC": "0.9672", "CI_lo": "0.9489", "CI_hi": "0.9812"}, {"axis": "g_MYC_DZ", "eval_set": "Ext GSE117556 MHG vs All", "n_pos": "83", "n_neg": "845", "AUROC": "0.9824", "CI_lo": "0.9711", "CI_hi": "0.9909"}, {"axis": "g_MYC_DZ", "eval_set": "Ext GSE117556 MHG vs GCB", "n_pos": "83", "n_neg": "468", "AUROC": "0.9835", "CI_lo": "0.9717", "CI_hi": "0.992"}, {"axis": "g_MYC_DZ", "eval_set": "Ext TCGA+CTSP DblHit", "n_pos": "7", "n_neg": "74", "AUROC": "0.9826", "CI_lo": "0.9517", "CI_hi": "1"}, {"axis": "g_N1", "eval_set": "OOF (NCICCR+GSE181063)", "n_pos": "32", "n_neg": "558", "AUROC": "0.9736", "CI_lo": "0.9552", "CI_hi": "0.9889"}, {"axis": "g_N1", "eval_set": "Ext Pooled (GSE98588+TCGA+CTSP)", "n_pos": "8", "n_neg": "92", "AUROC": "0.7174", "CI_lo": "0.4171", "CI_hi": "0.9649"}, {"axis": "g_A53", "eval_set": "OOF (NCICCR)", "n_pos": "48", "n_neg": "254", "AUROC": "0.8056", "CI_lo": "0.7185", "CI_hi": "0.8778"}, {"axis": "g_A53", "eval_set": "Ext GSE98588 Wright A53", "n_pos": "12", "n_neg": "33", "AUROC": "0.7854", "CI_lo": "0.5859", "CI_hi": "0.9293"}, {"axis": "g_A53", "eval_set": "Ext GSE98588 Chapuy C2", "n_pos": "22", "n_neg": "58", "AUROC": "0.779", "CI_lo": "0.6536", "CI_hi": "0.8848"}, {"axis": "g_A53", "eval_set": "Ext CTSP+TCGA Wright A53", "n_pos": "9", "n_neg": "46", "AUROC": "0.8889", "CI_lo": "0.7681", "CI_hi": "0.9783"}, {"axis": "g_A53", "eval_set": "Ext TCGA TP53 Mut/Del (Open MAF+CNV)", "n_pos": "13", "n_neg": "35", "AUROC": "0.8374", "CI_lo": "0.6944", "CI_hi": "0.9473"}], "axis2_vp": [{"phenotype": "TME_LN_FRC_GC_Niche", "R2_Genotype_unique": "18.09", "R2_Site_unique": "6.61", "R2_Shared_G_S": "14.14", "R2_GxS_interaction": "0.53", "R2_Total_Bio": "39.37", "p_Site_given_G": "0.000257", "p_G_given_Site": "1.838e-09", "p_GxS": "0.778", "beta_IP_CNS": "-0.1064", "p_IP_CNS": "0.000132", "beta_IP_Testis": "-0.1303", "p_IP_Testis": "6.27e-05", "beta_GI_Mucosa": "-0.0081", "p_GI_Mucosa": "0.777", "FDR_Site_given_G": "0.002698", "FDR_G_given_Site": "3.509e-09", "FDR_GxS": "0.7841"}, {"phenotype": "Malig_Hypoxia_Necrosis", "R2_Genotype_unique": "5.83", "R2_Site_unique": "5.75", "R2_Shared_G_S": "0", "R2_GxS_interaction": "2.82", "R2_Total_Bio": "13.76", "p_Site_given_G": "0.01086", "p_G_given_Site": "0.06389", "p_GxS": "0.1591", "beta_IP_CNS": "0.0545", "p_IP_CNS": "0.00906", "beta_IP_Testis": "-0.0113", "p_IP_Testis": "0.639", "beta_GI_Mucosa": "0.0231", "p_GI_Mucosa": "0.284", "FDR_Site_given_G": "0.03801", "FDR_G_given_Site": "0.06389", "FDR_GxS": "0.4176"}, {"phenotype": "Malig_BCR_NFkB_MCD", "R2_Genotype_unique": "45.15", "R2_Site_unique": "5.41", "R2_Shared_G_S": "5.62", "R2_GxS_interaction": "2.51", "R2_Total_Bio": "58.69", "p_Site_given_G": "6.909e-05", "p_G_given_Site": "6.647e-29", "p_GxS": "0.01683", "beta_IP_CNS": "-0.0327", "p_IP_CNS": "0.00202", "beta_IP_Testis": "0.0124", "p_IP_Testis": "0.313", "beta_GI_Mucosa": "-0.0153", "p_GI_Mucosa": "0.16", "FDR_Site_given_G": "0.001451", "FDR_G_given_Site": "6.979e-28", "FDR_GxS": "0.2295"}, {"phenotype": "Malig_MHC_I", "R2_Genotype_unique": "26.19", "R2_Site_unique": "5.01", "R2_Shared_G_S": "1.66", "R2_GxS_interaction": "2.46", "R2_Total_Bio": "35.32", "p_Site_given_G": "0.004619", "p_G_given_Site": "2.049e-12", "p_GxS": "0.1051", "beta_IP_CNS": "-0.0512", "p_IP_CNS": "0.00022", "beta_IP_Testis": "-0.0177", "p_IP_Testis": "0.266", "beta_GI_Mucosa": "-0.0063", "p_GI_Mucosa": "0.655", "FDR_Site_given_G": "0.03233", "FDR_G_given_Site": "4.781e-12", "FDR_GxS": "0.4102"}, {"phenotype": "TME_Stromal1_ECM_Fibro", "R2_Genotype_unique": "13.8", "R2_Site_unique": "4.64", "R2_Shared_G_S": "3.08", "R2_GxS_interaction": "1.14", "R2_Total_Bio": "22.66", "p_Site_given_G": "0.01725", "p_G_given_Site": "1.664e-05", "p_GxS": "0.5588", "beta_IP_CNS": "-0.0203", "p_IP_CNS": "0.505", "beta_IP_Testis": "0.0278", "p_IP_Testis": "0.434", "beta_GI_Mucosa": "0.0642", "p_GI_Mucosa": "0.0432", "FDR_Site_given_G": "0.05175", "FDR_G_given_Site": "2.056e-05", "FDR_GxS": "0.6903"}, {"phenotype": "TME_Treg", "R2_Genotype_unique": "19.43", "R2_Site_unique": "4.59", "R2_Shared_G_S": "7.3", "R2_GxS_interaction": "1.06", "R2_Total_Bio": "32.39", "p_Site_given_G": "0.009009", "p_G_given_Site": "4.804e-09", "p_GxS": "0.5252", "beta_IP_CNS": "-0.0624", "p_IP_CNS": "0.00436", "beta_IP_Testis": "-0.0836", "p_IP_Testis": "0.00111", "beta_GI_Mucosa": "-0.0279", "p_GI_Mucosa": "0.217", "FDR_Site_given_G": "0.03801", "FDR_G_given_Site": "7.76e-09", "FDR_GxS": "0.6903"}, {"phenotype": "TME_Stromal2_Angio_Endo", "R2_Genotype_unique": "16.3", "R2_Site_unique": "4.11", "R2_Shared_G_S": "0.08", "R2_GxS_interaction": "1.22", "R2_Total_Bio": "21.7", "p_Site_given_G": "0.03251", "p_G_given_Site": "1.752e-06", "p_GxS": "0.5317", "beta_IP_CNS": "-0.0211", "p_IP_CNS": "0.326", "beta_IP_Testis": "0.0437", "p_IP_Testis": "0.0828", "beta_GI_Mucosa": "0.0135", "p_GI_Mucosa": "0.547", "FDR_Site_given_G": "0.07586", "FDR_G_given_Site": "2.453e-06", "FDR_GxS": "0.6903"}, {"phenotype": "Malig_MHC_II", "R2_Genotype_unique": "11.48", "R2_Site_unique": "3.95", "R2_Shared_G_S": "1.8", "R2_GxS_interaction": "3.12", "R2_Total_Bio": "20.35", "p_Site_given_G": "0.04505", "p_G_given_Site": "0.0002892", "p_GxS": "0.09637", "beta_IP_CNS": "-0.0401", "p_IP_CNS": "0.0114", "beta_IP_Testis": "-0.045", "p_IP_Testis": "0.0149", "beta_GI_Mucosa": "-0.0259", "p_GI_Mucosa": "0.114", "FDR_Site_given_G": "0.086", "FDR_G_given_Site": "0.0003374", "FDR_GxS": "0.4102"}, {"phenotype": "TME_Lactate_LR_Axis", "R2_Genotype_unique": "38.5", "R2_Site_unique": "3.61", "R2_Shared_G_S": "2.61", "R2_GxS_interaction": "1.39", "R2_Total_Bio": "46.11", "p_Site_given_G": "0.01018", "p_G_given_Site": "5.147e-21", "p_GxS": "0.2661", "beta_IP_CNS": "-0.0412", "p_IP_CNS": "0.00392", "beta_IP_Testis": "-0.0025", "p_IP_Testis": "0.881", "beta_GI_Mucosa": "-0.0284", "p_GI_Mucosa": "0.055", "FDR_Site_given_G": "0.03801", "FDR_G_given_Site": "2.702e-20", "FDR_GxS": "0.4866"}, {"phenotype": "LM_logit_LN", "R2_Genotype_unique": "11.12", "R2_Site_unique": "3.08", "R2_Shared_G_S": "4.54", "R2_GxS_interaction": "2.87", "R2_Total_Bio": "21.62", "p_Site_given_G": "0.1001", "p_G_given_Site": "0.0003329", "p_GxS": "0.1172", "beta_IP_CNS": "-2.5088", "p_IP_CNS": "0.0875", "beta_IP_Testis": "-3.7699", "p_IP_Testis": "0.0283", "beta_GI_Mucosa": "-1.2882", "p_GI_Mucosa": "0.398", "FDR_Site_given_G": "0.1575", "FDR_G_given_Site": "0.0003679", "FDR_GxS": "0.4102"}, {"phenotype": "Malig_MYC_DarkZone", "R2_Genotype_unique": "39.78", "R2_Site_unique": "3.01", "R2_Shared_G_S": "0.3", "R2_GxS_interaction": "3.09", "R2_Total_Bio": "46.18", "p_Site_given_G": "0.02929", "p_G_given_Site": "4.475e-21", "p_GxS": "0.02186", "beta_IP_CNS": "-0.0539", "p_IP_CNS": "0.00254", "beta_IP_Testis": "-0.0153", "p_IP_Testis": "0.459", "beta_GI_Mucosa": "-0.02", "p_GI_Mucosa": "0.278", "FDR_Site_given_G": "0.07586", "FDR_G_given_Site": "2.702e-20", "FDR_GxS": "0.2295"}, {"phenotype": "TME_CD4_TFH", "R2_Genotype_unique": "27.63", "R2_Site_unique": "2.93", "R2_Shared_G_S": "8.79", "R2_GxS_interaction": "2.89", "R2_Total_Bio": "42.24", "p_Site_given_G": "0.0427", "p_G_given_Site": "2.215e-14", "p_GxS": "0.04012", "beta_IP_CNS": "-0.0581", "p_IP_CNS": "0.00612", "beta_IP_Testis": "-0.0502", "p_IP_Testis": "0.0415", "beta_GI_Mucosa": "-0.0368", "p_GI_Mucosa": "0.0939", "FDR_Site_given_G": "0.086", "FDR_G_given_Site": "6.645e-14", "FDR_GxS": "0.2808"}, {"phenotype": "LM_logit_FMAC", "R2_Genotype_unique": "15.15", "R2_Site_unique": "2.92", "R2_Shared_G_S": "3.69", "R2_GxS_interaction": "1.76", "R2_Total_Bio": "23.51", "p_Site_given_G": "0.105", "p_G_given_Site": "4.229e-06", "p_GxS": "0.3244", "beta_IP_CNS": "3.4503", "p_IP_CNS": "0.0186", "beta_IP_Testis": "0.9656", "p_IP_Testis": "0.57", "beta_GI_Mucosa": "2.15", "p_GI_Mucosa": "0.158", "FDR_Site_given_G": "0.1575", "FDR_G_given_Site": "5.551e-06", "FDR_GxS": "0.4866"}, {"phenotype": "LM_logit_TEX", "R2_Genotype_unique": "19.03", "R2_Site_unique": "2.58", "R2_Shared_G_S": "2.29", "R2_GxS_interaction": "0.64", "R2_Total_Bio": "24.54", "p_Site_given_G": "0.1382", "p_G_given_Site": "5.649e-08", "p_GxS": "0.7841", "beta_IP_CNS": "-0.9414", "p_IP_CNS": "0.498", "beta_IP_Testis": "2.8042", "p_IP_Testis": "0.0851", "beta_GI_Mucosa": "-0.8617", "p_GI_Mucosa": "0.552", "FDR_Site_given_G": "0.1935", "FDR_G_given_Site": "8.474e-08", "FDR_GxS": "0.7841"}, {"phenotype": "TME_CD8_Effector", "R2_Genotype_unique": "31.17", "R2_Site_unique": "2.57", "R2_Shared_G_S": "2.73", "R2_GxS_interaction": "1.45", "R2_Total_Bio": "37.92", "p_Site_given_G": "0.08134", "p_G_given_Site": "2.091e-15", "p_GxS": "0.3166", "beta_IP_CNS": "-0.087", "p_IP_CNS": "0.0125", "beta_IP_Testis": "-6e-04", "p_IP_Testis": "0.987", "beta_GI_Mucosa": "-0.0244", "p_GI_Mucosa": "0.497", "FDR_Site_given_G": "0.1423", "FDR_G_given_Site": "7.318e-15", "FDR_GxS": "0.4866"}, {"phenotype": "TME_Macrophage_IFN_TAM", "R2_Genotype_unique": "29.18", "R2_Site_unique": "1.61", "R2_Shared_G_S": "1.98", "R2_GxS_interaction": "0.82", "R2_Total_Bio": "33.59", "p_Site_given_G": "0.2931", "p_G_given_Site": "9.69e-14", "p_GxS": "0.6395", "beta_IP_CNS": "-0.024", "p_IP_CNS": "0.408", "beta_IP_Testis": "0.0442", "p_IP_Testis": "0.193", "beta_GI_Mucosa": "-0.0179", "p_GI_Mucosa": "0.553", "FDR_Site_given_G": "0.3847", "FDR_G_given_Site": "2.544e-13", "FDR_GxS": "0.7461"}, {"phenotype": "TME_CD8_Exhausted", "R2_Genotype_unique": "32.65", "R2_Site_unique": "0.98", "R2_Shared_G_S": "5.1", "R2_GxS_interaction": "1.41", "R2_Total_Bio": "40.15", "p_Site_given_G": "0.5048", "p_G_given_Site": "1.312e-16", "p_GxS": "0.31", "beta_IP_CNS": "-0.0344", "p_IP_CNS": "0.101", "beta_IP_Testis": "-0.0336", "p_IP_Testis": "0.17", "beta_GI_Mucosa": "-0.0148", "p_GI_Mucosa": "0.498", "FDR_Site_given_G": "0.6236", "FDR_G_given_Site": "5.51e-16", "FDR_GxS": "0.4866"}, {"phenotype": "TME_Macrophage_SPP1_M2", "R2_Genotype_unique": "21.48", "R2_Site_unique": "0.92", "R2_Shared_G_S": "1.8", "R2_GxS_interaction": "0.85", "R2_Total_Bio": "25.05", "p_Site_given_G": "0.6433", "p_G_given_Site": "4.651e-09", "p_GxS": "0.6762", "beta_IP_CNS": "0.0446", "p_IP_CNS": "0.19", "beta_IP_Testis": "0.0355", "p_IP_Testis": "0.371", "beta_GI_Mucosa": "-0.0018", "p_GI_Mucosa": "0.959", "FDR_Site_given_G": "0.7505", "FDR_G_given_Site": "7.76e-09", "FDR_GxS": "0.7474"}, {"phenotype": "Malig_Glycolysis_Lactate", "R2_Genotype_unique": "8.86", "R2_Site_unique": "0.87", "R2_Shared_G_S": "1.52", "R2_GxS_interaction": "2.6", "R2_Total_Bio": "13.85", "p_Site_given_G": "0.7296", "p_G_given_Site": "0.005519", "p_GxS": "0.1915", "beta_IP_CNS": "0.0019", "p_IP_CNS": "0.895", "beta_IP_Testis": "0.0112", "p_IP_Testis": "0.494", "beta_GI_Mucosa": "-0.0173", "p_GI_Mucosa": "0.237", "FDR_Site_given_G": "0.8009", "FDR_G_given_Site": "0.005795", "FDR_GxS": "0.4468"}, {"phenotype": "Malig_GCB_LightZone", "R2_Genotype_unique": "49.17", "R2_Site_unique": "0.42", "R2_Shared_G_S": "2.84", "R2_GxS_interaction": "1.31", "R2_Total_Bio": "53.74", "p_Site_given_G": "0.7628", "p_G_given_Site": "5.66e-29", "p_GxS": "0.2225", "beta_IP_CNS": "0.0212", "p_IP_CNS": "0.282", "beta_IP_Testis": "0.0263", "p_IP_Testis": "0.253", "beta_GI_Mucosa": "0.0059", "p_GI_Mucosa": "0.775", "FDR_Site_given_G": "0.8009", "FDR_G_given_Site": "6.979e-28", "FDR_GxS": "0.4673"}, {"phenotype": "TME_NK_Cells", "R2_Genotype_unique": "26.55", "R2_Site_unique": "0.17", "R2_Shared_G_S": "0.96", "R2_GxS_interaction": "2.38", "R2_Total_Bio": "30.06", "p_Site_given_G": "0.9737", "p_G_given_Site": "1.041e-11", "p_GxS": "0.1437", "beta_IP_CNS": "0.0079", "p_IP_CNS": "0.781", "beta_IP_Testis": "0.0199", "p_IP_Testis": "0.549", "beta_GI_Mucosa": "-0.0093", "p_GI_Mucosa": "0.754", "FDR_Site_given_G": "0.9737", "FDR_G_given_Site": "2.186e-11", "FDR_GxS": "0.4176"}], "axis2_drift": [{"site_domain": "IP_CNS", "n": "79", "LymphoMAP_mean_L1_drift": "0.0385", "LymphoMAP_FlipRate_pct": "1.27", "LG7_mean_L1_drift": "0.0621", "LG7_FlipRate_pct": "1.27", "COO_mean_shift": "0.0022", "COO_FlipRate_pct": "0"}, {"site_domain": "IP_Testis", "n": "26", "LymphoMAP_mean_L1_drift": "0.0036", "LymphoMAP_FlipRate_pct": "0", "LG7_mean_L1_drift": "0.0337", "LG7_FlipRate_pct": "0", "COO_mean_shift": "0.0032", "COO_FlipRate_pct": "0"}, {"site_domain": "Nodal", "n": "525", "LymphoMAP_mean_L1_drift": "0.0204", "LymphoMAP_FlipRate_pct": "1.14", "LG7_mean_L1_drift": "0.0522", "LG7_FlipRate_pct": "4", "COO_mean_shift": "0.0029", "COO_FlipRate_pct": "0"}, {"site_domain": "Other_Extranodal", "n": "26", "LymphoMAP_mean_L1_drift": "1e-04", "LymphoMAP_FlipRate_pct": "0", "LG7_mean_L1_drift": "0.0795", "LG7_FlipRate_pct": "3.85", "COO_mean_shift": "0.0025", "COO_FlipRate_pct": "0"}, {"site_domain": "GI_Mucosa", "n": "37", "LymphoMAP_mean_L1_drift": "0.0446", "LymphoMAP_FlipRate_pct": "2.7", "LG7_mean_L1_drift": "0.1544", "LG7_FlipRate_pct": "24.32", "COO_mean_shift": "0.0018", "COO_FlipRate_pct": "0"}], "axis3_val": [{"cohort": "GSE181063 (OOF)", "platform": "Illumina_DASL", "endpoint": "LDH Raised vs Normal", "n": "798", "AUROC": "0.7688", "CI_lo": "0.7332", "CI_hi": "0.8034"}, {"cohort": "GSE181063 Stage I/II (OOF)", "platform": "Illumina_DASL", "endpoint": "LDH Raised vs Normal", "n": "259", "AUROC": "0.7458", "CI_lo": "0.6896", "CI_hi": "0.8012"}, {"cohort": "GSE181063 Stage III/IV (OOF)", "platform": "Illumina_DASL", "endpoint": "LDH Raised vs Normal", "n": "484", "AUROC": "0.7488", "CI_lo": "0.6915", "CI_hi": "0.7975"}, {"cohort": "Ext GSE10846", "platform": "Affy_U133+2", "endpoint": "LDH > 1x ULN", "n": "351", "AUROC": "0.6895", "CI_lo": "0.6336", "CI_hi": "0.7439"}, {"cohort": "Ext GSE10846", "platform": "Affy_U133+2", "endpoint": "LDH > 3x ULN (NCCN-IPI High)", "n": "351", "AUROC": "0.7603", "CI_lo": "0.6908", "CI_hi": "0.8308"}, {"cohort": "Ext NCICCR-DLBCL", "platform": "RNA-seq", "endpoint": "LDH Raised vs Normal", "n": "348", "AUROC": "0.7184", "CI_lo": "0.6624", "CI_hi": "0.7693"}, {"cohort": "Ext GSE98588", "platform": "Affy_Brainarray", "endpoint": "LDH Raised vs Normal", "n": "72", "AUROC": "0.7411", "CI_lo": "0.616", "CI_hi": "0.8427"}, {"cohort": "Ext TCGA-DLBC", "platform": "RNA-seq", "endpoint": "LDH Raised vs Normal", "n": "22", "AUROC": "0.619", "CI_lo": "0.3429", "CI_hi": "0.886"}], "axis3_2x2": [{"disc_4grp": "1_Concordant_Low", "n": "309", "events": "81", "pct_Stage34": "37.7", "mean_IPI": "1.2", "pct_FMAC": "24.3", "pct_LN": "46", "pct_TEX": "29.8", "mean_Glyc": "0.53", "mean_MYC": "0.45", "mean_Str1": "0.567", "mean_CD8Exh": "0.405", "OS_5yr_pct": "81.3"}, {"disc_4grp": "2_Occult_Metabolic_High", "n": "133", "events": "43", "pct_Stage34": "51.5", "mean_IPI": "1.41", "pct_FMAC": "33.1", "pct_LN": "32.3", "pct_TEX": "34.6", "mean_Glyc": "0.559", "mean_MYC": "0.518", "mean_Str1": "0.543", "mean_CD8Exh": "0.389", "OS_5yr_pct": "79.7"}, {"disc_4grp": "3_Bulk_Driven_High", "n": "209", "events": "82", "pct_Stage34": "63.2", "mean_IPI": "2.49", "pct_FMAC": "22.5", "pct_LN": "46.4", "pct_TEX": "31.1", "mean_Glyc": "0.518", "mean_MYC": "0.432", "mean_Str1": "0.553", "mean_CD8Exh": "0.375", "OS_5yr_pct": "68.5"}, {"disc_4grp": "4_Concordant_High", "n": "410", "events": "214", "pct_Stage34": "75.4", "mean_IPI": "2.86", "pct_FMAC": "34.9", "pct_LN": "35.6", "pct_TEX": "29.5", "mean_Glyc": "0.534", "mean_MYC": "0.477", "mean_Str1": "0.505", "mean_CD8Exh": "0.34", "OS_5yr_pct": "53.3"}], "cox_locked": [{"feature": "M_LDH", "block": "Axis3_LDH", "coef": "0.1302", "HR": "1.139", "HR_lo": "1.093", "HR_hi": "1.187", "boot_mean": "0.1291", "boot_ci_lo": "0.0885", "boot_ci_hi": "0.1717", "sign_consistency_pct": "100", "boot_p_2s": "0.001"}, {"feature": "g_MYC_DZ", "block": "Axis1_LG7", "coef": "0.0825", "HR": "1.086", "HR_lo": "1.046", "HR_hi": "1.128", "boot_mean": "0.0825", "boot_ci_lo": "0.0447", "boot_ci_hi": "0.12", "sign_consistency_pct": "100", "boot_p_2s": "0.001"}, {"feature": "g_N1", "block": "Axis1_LG7", "coef": "0.0819", "HR": "1.085", "HR_lo": "1.044", "HR_hi": "1.133", "boot_mean": "0.082", "boot_ci_lo": "0.0426", "boot_ci_hi": "0.1251", "sign_consistency_pct": "100", "boot_p_2s": "0.001"}, {"feature": "g_MCD", "block": "Axis1_LG7", "coef": "0.0646", "HR": "1.067", "HR_lo": "1.027", "HR_hi": "1.106", "boot_mean": "0.0646", "boot_ci_lo": "0.0267", "boot_ci_hi": "0.1006", "sign_consistency_pct": "100", "boot_p_2s": "0.001"}, {"feature": "g_ST2", "block": "Axis1_LG7", "coef": "-0.0614", "HR": "0.94", "HR_lo": "0.902", "HR_hi": "0.98", "boot_mean": "-0.0615", "boot_ci_lo": "-0.1036", "boot_ci_hi": "-0.0199", "sign_consistency_pct": "99.8", "boot_p_2s": "0.004"}, {"feature": "g_EZB", "block": "Axis1_LG7", "coef": "-0.0551", "HR": "0.946", "HR_lo": "0.91", "HR_hi": "0.982", "boot_mean": "-0.0562", "boot_ci_lo": "-0.094", "boot_ci_hi": "-0.0181", "sign_consistency_pct": "99.9", "boot_p_2s": "0.002"}, {"feature": "E_TME_FMAC_SPP1", "block": "Axis2_SiteTME", "coef": "0.042", "HR": "1.043", "HR_lo": "1.002", "HR_hi": "1.085", "boot_mean": "0.0419", "boot_ci_lo": "0.002", "boot_ci_hi": "0.0814", "sign_consistency_pct": "98.1", "boot_p_2s": "0.038"}, {"feature": "E_IP_Adaptation", "block": "Axis2_SiteTME", "coef": "0.0409", "HR": "1.042", "HR_lo": "1.002", "HR_hi": "1.086", "boot_mean": "0.0425", "boot_ci_lo": "0.0022", "boot_ci_hi": "0.0822", "sign_consistency_pct": "98.5", "boot_p_2s": "0.03"}, {"feature": "E_TME_LN_Protect", "block": "Axis2_SiteTME", "coef": "-0.0388", "HR": "0.962", "HR_lo": "0.925", "HR_hi": "0.996", "boot_mean": "-0.0404", "boot_ci_lo": "-0.0781", "boot_ci_hi": "-0.0039", "sign_consistency_pct": "98.3", "boot_p_2s": "0.034"}, {"feature": "g_EZB_x_E_TME_LN_Protect", "block": "Interaction_2ndOrder", "coef": "-0.0343", "HR": "0.966", "HR_lo": "0.933", "HR_hi": "1.001", "boot_mean": "-0.0319", "boot_ci_lo": "-0.0692", "boot_ci_hi": "9e-04", "sign_consistency_pct": "97.1", "boot_p_2s": "0.058"}, {"feature": "E_TME_FMAC_SPP1_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "0.0276", "HR": "1.028", "HR_lo": "0.996", "HR_hi": "1.06", "boot_mean": "0.0276", "boot_ci_lo": "-0.0041", "boot_ci_hi": "0.0587", "sign_consistency_pct": "95.7", "boot_p_2s": "0.086"}, {"feature": "g_MYC_DZ_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "0.0263", "HR": "1.027", "HR_lo": "0.992", "HR_hi": "1.062", "boot_mean": "0.0272", "boot_ci_lo": "-0.008", "boot_ci_hi": "0.0598", "sign_consistency_pct": "93.7", "boot_p_2s": "0.126"}, {"feature": "g_BN2", "block": "Axis1_LG7", "coef": "0.0256", "HR": "1.026", "HR_lo": "0.983", "HR_hi": "1.068", "boot_mean": "0.0252", "boot_ci_lo": "-0.0171", "boot_ci_hi": "0.0658", "sign_consistency_pct": "88.6", "boot_p_2s": "0.228"}, {"feature": "E_TME_LN_Protect_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "-0.0233", "HR": "0.977", "HR_lo": "0.945", "HR_hi": "1.008", "boot_mean": "-0.0244", "boot_ci_lo": "-0.0562", "boot_ci_hi": "0.0083", "sign_consistency_pct": "92.8", "boot_p_2s": "0.144"}, {"feature": "g_A53", "block": "Axis1_LG7", "coef": "-0.0213", "HR": "0.979", "HR_lo": "0.939", "HR_hi": "1.024", "boot_mean": "-0.0206", "boot_ci_lo": "-0.0633", "boot_ci_hi": "0.0238", "sign_consistency_pct": "83", "boot_p_2s": "0.34"}, {"feature": "g_A53_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "-0.0204", "HR": "0.98", "HR_lo": "0.945", "HR_hi": "1.017", "boot_mean": "-0.019", "boot_ci_lo": "-0.0565", "boot_ci_hi": "0.017", "sign_consistency_pct": "84.8", "boot_p_2s": "0.304"}, {"feature": "E_TME_TEX_Exhaust", "block": "Axis2_SiteTME", "coef": "-0.0194", "HR": "0.981", "HR_lo": "0.944", "HR_hi": "1.023", "boot_mean": "-0.0191", "boot_ci_lo": "-0.0574", "boot_ci_hi": "0.0224", "sign_consistency_pct": "82.1", "boot_p_2s": "0.358"}, {"feature": "E_TME_TEX_Exhaust_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "0.0193", "HR": "1.019", "HR_lo": "0.985", "HR_hi": "1.054", "boot_mean": "0.0188", "boot_ci_lo": "-0.0148", "boot_ci_hi": "0.0523", "sign_consistency_pct": "85.8", "boot_p_2s": "0.284"}, {"feature": "E_ImmuneEscape_MHC", "block": "Axis2_SiteTME", "coef": "-0.0123", "HR": "0.988", "HR_lo": "0.948", "HR_hi": "1.03", "boot_mean": "-0.0118", "boot_ci_lo": "-0.053", "boot_ci_hi": "0.03", "sign_consistency_pct": "72.5", "boot_p_2s": "0.55"}, {"feature": "g_MCD_x_E_TME_FMAC_SPP1", "block": "Interaction_2ndOrder", "coef": "-0.0074", "HR": "0.993", "HR_lo": "0.961", "HR_hi": "1.027", "boot_mean": "-0.0075", "boot_ci_lo": "-0.04", "boot_ci_hi": "0.0263", "sign_consistency_pct": "67.8", "boot_p_2s": "0.644"}, {"feature": "g_MCD_x_E_IP_Adaptation", "block": "Interaction_2ndOrder", "coef": "0.0049", "HR": "1.005", "HR_lo": "0.97", "HR_hi": "1.046", "boot_mean": "0.0063", "boot_ci_lo": "-0.0308", "boot_ci_hi": "0.0448", "sign_consistency_pct": "63.6", "boot_p_2s": "0.728"}, {"feature": "g_MCD_x_M_LDH", "block": "Interaction_2ndOrder", "coef": "-0.0048", "HR": "0.995", "HR_lo": "0.958", "HR_hi": "1.03", "boot_mean": "-0.0047", "boot_ci_lo": "-0.0426", "boot_ci_hi": "0.0297", "sign_consistency_pct": "58.7", "boot_p_2s": "0.826"}, {"feature": "g_MYC_DZ_x_E_ImmuneEscape_MHC", "block": "Interaction_2ndOrder", "coef": "-1e-04", "HR": "1", "HR_lo": "0.962", "HR_hi": "1.04", "boot_mean": "0.0011", "boot_ci_lo": "-0.0383", "boot_ci_hi": "0.0391", "sign_consistency_pct": "50.9", "boot_p_2s": "0.982"}], "val_6coh": [{"Cohort": "Train_Pooled_OOF (GSE181063+NCICCR)", "Endpoint": "OS", "N": "975", "Events": "441", "Pct_HighRisk": "33.3", "HR_per_SD": "1.541", "HR_lo": "1.407", "HR_hi": "1.687", "Cox_p": "8.6e-21", "C_index": "0.6344", "C_se": "0.0151", "AUC_1yr": "0.7004", "AUC_3yr": "0.6898", "AUC_5yr": "0.6773", "LogRank_3grp_p": "2.12e-18", "Surv_Low_pct": "79.3", "Surv_High_pct": "47.4"}, {"Cohort": "Train_OOF: GSE181063 (CHOP-R)", "Endpoint": "OS", "N": "732", "Events": "343", "Pct_HighRisk": "33.2", "HR_per_SD": "1.507", "HR_lo": "1.358", "HR_hi": "1.672", "Cox_p": "9.92e-15", "C_index": "0.6307", "C_se": "0.0163", "AUC_1yr": "0.6845", "AUC_3yr": "0.687", "AUC_5yr": "0.6679", "LogRank_3grp_p": "4.29e-12", "Surv_Low_pct": "77.4", "Surv_High_pct": "48.8"}, {"Cohort": "Train_OOF: NCICCR-DLBCL (RNA-seq)", "Endpoint": "OS", "N": "243", "Events": "98", "Pct_HighRisk": "33.7", "HR_per_SD": "1.66", "HR_lo": "1.374", "HR_hi": "2.006", "Cox_p": "1.47e-07", "C_index": "0.6742", "C_se": "0.0285", "AUC_1yr": "0.7376", "AUC_3yr": "0.6935", "AUC_5yr": "0.7028", "LogRank_3grp_p": "8.23e-08", "Surv_Low_pct": "84.4", "Surv_High_pct": "42.9"}, {"Cohort": "External_Pooled_5_RCHOP (Zero-Refit)", "Endpoint": "OS", "N": "1105", "Events": "243", "Pct_HighRisk": "39.2", "HR_per_SD": "1.773", "HR_lo": "1.582", "HR_hi": "1.987", "Cox_p": "6.26e-23", "C_index": "0.6506", "C_se": "0.0221", "AUC_1yr": "0.695", "AUC_3yr": "0.6983", "AUC_5yr": "0.6826", "LogRank_3grp_p": "4.86e-16", "Surv_Low_pct": "87.2", "Surv_High_pct": "58.6"}, {"Cohort": "Ext_RCHOP: GSE125966", "Endpoint": "OS", "N": "553", "Events": "100", "Pct_HighRisk": "37.3", "HR_per_SD": "1.93", "HR_lo": "1.513", "HR_hi": "2.462", "Cox_p": "1.2e-07", "C_index": "0.6241", "C_se": "0.0293", "AUC_1yr": "0.6308", "AUC_3yr": "0.6436", "AUC_5yr": "", "LogRank_3grp_p": "0.000323", "Surv_Low_pct": "91.3", "Surv_High_pct": "67.3"}, {"Cohort": "Ext_RCHOP: GSE10846", "Endpoint": "OS", "N": "232", "Events": "59", "Pct_HighRisk": "34.9", "HR_per_SD": "1.845", "HR_lo": "1.511", "HR_hi": "2.254", "Cox_p": "1.97e-09", "C_index": "0.7396", "C_se": "0.0317", "AUC_1yr": "0.7699", "AUC_3yr": "0.7979", "AUC_5yr": "0.8134", "LogRank_3grp_p": "1.01e-07", "Surv_Low_pct": "88.9", "Surv_High_pct": "51.9"}, {"Cohort": "Ext_RCHOP: GSE87371", "Endpoint": "OS", "N": "187", "Events": "47", "Pct_HighRisk": "51.3", "HR_per_SD": "1.72", "HR_lo": "1.345", "HR_hi": "2.199", "Cox_p": "1.53e-05", "C_index": "0.6809", "C_se": "0.0425", "AUC_1yr": "0.7038", "AUC_3yr": "0.7019", "AUC_5yr": "0.5154", "LogRank_3grp_p": "0.00317", "Surv_Low_pct": "91.4", "Surv_High_pct": "59.7"}, {"Cohort": "Ext_RCHOP: GSE98588", "Endpoint": "OS", "N": "68", "Events": "26", "Pct_HighRisk": "36.8", "HR_per_SD": "1.526", "HR_lo": "1.149", "HR_hi": "2.028", "Cox_p": "0.00356", "C_index": "0.6757", "C_se": "0.0534", "AUC_1yr": "0.6934", "AUC_3yr": "0.6972", "AUC_5yr": "0.6998", "LogRank_3grp_p": "0.0031", "Surv_Low_pct": "82.9", "Surv_High_pct": "42.7"}, {"Cohort": "Ext_RCHOP: GSE23501", "Endpoint": "OS", "N": "65", "Events": "11", "Pct_HighRisk": "38.5", "HR_per_SD": "1.769", "HR_lo": "1.172", "HR_hi": "2.671", "Cox_p": "0.00665", "C_index": "0.7237", "C_se": "0.0833", "AUC_1yr": "0.7791", "AUC_3yr": "0.7881", "AUC_5yr": "0.6729", "LogRank_3grp_p": "0.0827", "Surv_Low_pct": "84.8", "Surv_High_pct": "69.2"}, {"Cohort": "External_Pooled_RCHOP_PFS", "Endpoint": "PFS", "N": "869", "Events": "257", "Pct_HighRisk": "40", "HR_per_SD": "1.535", "HR_lo": "1.357", "HR_hi": "1.735", "Cox_p": "8.53e-12", "C_index": "0.6033", "C_se": "0.0211", "AUC_1yr": "0.6495", "AUC_3yr": "0.6289", "AUC_5yr": "0.5963", "LogRank_3grp_p": "5.06e-08", "Surv_Low_pct": "75", "Surv_High_pct": "54.1"}, {"Cohort": "Ext_RCHOP_PFS: GSE125966 (GOYA)", "Endpoint": "PFS", "N": "553", "Events": "152", "Pct_HighRisk": "37.3", "HR_per_SD": "1.579", "HR_lo": "1.289", "HR_hi": "1.935", "Cox_p": "1.02e-05", "C_index": "0.5942", "C_se": "0.024", "AUC_1yr": "0.6227", "AUC_3yr": "0.5884", "AUC_5yr": "", "LogRank_3grp_p": "0.00148", "Surv_Low_pct": "77.9", "Surv_High_pct": "59.8"}, {"Cohort": "Ext_RCHOP_PFS: GSE87371 (LYSA)", "Endpoint": "PFS", "N": "187", "Events": "60", "Pct_HighRisk": "51.3", "HR_per_SD": "1.576", "HR_lo": "1.268", "HR_hi": "1.959", "Cox_p": "4.16e-05", "C_index": "0.663", "C_se": "0.0362", "AUC_1yr": "0.7023", "AUC_3yr": "0.69", "AUC_5yr": "0.5221", "LogRank_3grp_p": "0.0021", "Surv_Low_pct": "88.2", "Surv_High_pct": "55.1"}, {"Cohort": "Ext_RCHOP_PFS: GSE98588 (Harvard)", "Endpoint": "PFS", "N": "64", "Events": "31", "Pct_HighRisk": "32.8", "HR_per_SD": "1.307", "HR_lo": "0.995", "HR_hi": "1.717", "Cox_p": "0.0548", "C_index": "0.6017", "C_se": "0.0511", "AUC_1yr": "0.6268", "AUC_3yr": "0.6552", "AUC_5yr": "0.6039", "LogRank_3grp_p": "0.0627", "Surv_Low_pct": "63.9", "Surv_High_pct": "38.1"}, {"Cohort": "Ext_PCNSL_Separate: GSE34771 (HD-MTX)", "Endpoint": "OS", "N": "30", "Events": "23", "Pct_HighRisk": "93.3", "HR_per_SD": "1.739", "HR_lo": "0.93", "HR_hi": "3.252", "Cox_p": "0.0833", "C_index": "0.5968", "C_se": "0.0867", "AUC_1yr": "0.5513", "AUC_3yr": "0.528", "AUC_5yr": "", "LogRank_3grp_p": "0.128", "Surv_Low_pct": "", "Surv_High_pct": "48.9"}], "bench_m04": [{"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M0_Clin", "N": "971", "Events": "215", "C_index": "0.678", "C_se": "0.0219", "AUC_3yr": "0.699", "AUC_5yr": "0.7164", "Brier_3yr": "0.1487", "Brier_5yr": "0.2025", "IBS": "0.1411", "Cox_CalSlope": "1.292", "AIC_refit": "2163.4", "Delta_C_vs_M0": "0"}, {"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M1_Clin_COO", "N": "971", "Events": "215", "C_index": "0.6772", "C_se": "0.0217", "AUC_3yr": "0.7104", "AUC_5yr": "0.6947", "Brier_3yr": "0.1468", "Brier_5yr": "0.2067", "IBS": "0.1404", "Cox_CalSlope": "1.009", "AIC_refit": "2150.4", "Delta_C_vs_M0": "-8e-04"}, {"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M2_Clin_LGsigProxy", "N": "971", "Events": "215", "C_index": "0.6728", "C_se": "0.0224", "AUC_3yr": "0.7067", "AUC_5yr": "0.7274", "Brier_3yr": "0.1474", "Brier_5yr": "0.1995", "IBS": "0.1402", "Cox_CalSlope": "1.189", "AIC_refit": "2159.6", "Delta_C_vs_M0": "-0.0052"}, {"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M3_Clin_DualAxis", "N": "971", "Events": "215", "C_index": "0.7078", "C_se": "0.0226", "AUC_3yr": "0.7423", "AUC_5yr": "0.7715", "Brier_3yr": "0.1392", "Brier_5yr": "0.1856", "IBS": "0.1323", "Cox_CalSlope": "1.22", "AIC_refit": "2114.7", "Delta_C_vs_M0": "0.0298"}, {"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M4a_Clin_TriAxis1df", "N": "971", "Events": "215", "C_index": "0.6999", "C_se": "0.0222", "AUC_3yr": "0.7372", "AUC_5yr": "0.7419", "Brier_3yr": "0.1398", "Brier_5yr": "0.1914", "IBS": "0.134", "Cox_CalSlope": "1.255", "AIC_refit": "2123.2", "Delta_C_vs_M0": "0.0219"}, {"Benchmark": "Ext_4_RCHOP_IPI", "Model": "M4_Clin_TriAxis", "N": "971", "Events": "215", "C_index": "0.7083", "C_se": "0.0223", "AUC_3yr": "0.7443", "AUC_5yr": "0.7559", "Brier_3yr": "0.1387", "Brier_5yr": "0.1865", "IBS": "0.1324", "Cox_CalSlope": "1.231", "AIC_refit": "2116.7", "Delta_C_vs_M0": "0.0303"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M0_Clin", "N": "1732", "Events": "538", "C_index": "0.6707", "C_se": "0.0131", "AUC_3yr": "0.6902", "AUC_5yr": "0.7052", "Brier_3yr": "0.1593", "Brier_5yr": "0.1897", "IBS": "0.1455", "Cox_CalSlope": "1.087", "AIC_refit": "5692", "Delta_C_vs_M0": "0"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M1_Clin_COO", "N": "1732", "Events": "538", "C_index": "0.6911", "C_se": "0.0132", "AUC_3yr": "0.7208", "AUC_5yr": "0.7398", "Brier_3yr": "0.1531", "Brier_5yr": "0.1811", "IBS": "0.1397", "Cox_CalSlope": "0.979", "AIC_refit": "5630.8", "Delta_C_vs_M0": "0.0204"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M2_Clin_LGsigProxy", "N": "1732", "Events": "538", "C_index": "0.6792", "C_se": "0.0132", "AUC_3yr": "0.7094", "AUC_5yr": "0.7499", "Brier_3yr": "0.1566", "Brier_5yr": "0.1841", "IBS": "0.1427", "Cox_CalSlope": "1.041", "AIC_refit": "5655.5", "Delta_C_vs_M0": "0.0085"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M3_Clin_DualAxis", "N": "1732", "Events": "538", "C_index": "0.6977", "C_se": "0.0133", "AUC_3yr": "0.7332", "AUC_5yr": "0.753", "Brier_3yr": "0.1499", "Brier_5yr": "0.1783", "IBS": "0.1372", "Cox_CalSlope": "1.069", "AIC_refit": "5607.7", "Delta_C_vs_M0": "0.027"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M4a_Clin_TriAxis1df", "N": "1732", "Events": "538", "C_index": "0.6958", "C_se": "0.0131", "AUC_3yr": "0.7334", "AUC_5yr": "0.7482", "Brier_3yr": "0.15", "Brier_5yr": "0.1799", "IBS": "0.1376", "Cox_CalSlope": "1.077", "AIC_refit": "5614", "Delta_C_vs_M0": "0.0251"}, {"Benchmark": "All_6_RCHOP_IPI", "Model": "M4_Clin_TriAxis", "N": "1732", "Events": "538", "C_index": "0.6973", "C_se": "0.0133", "AUC_3yr": "0.7348", "AUC_5yr": "0.7507", "Brier_3yr": "0.1495", "Brier_5yr": "0.1789", "IBS": "0.1371", "Cox_CalSlope": "1.065", "AIC_refit": "5608.4", "Delta_C_vs_M0": "0.0266"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M0_Clin", "N": "163", "Events": "42", "C_index": "0.7226", "C_se": "0.0377", "AUC_3yr": "0.7805", "AUC_5yr": "0.7742", "Brier_3yr": "0.1515", "Brier_5yr": "0.1751", "IBS": "0.1462", "Cox_CalSlope": "1.077", "AIC_refit": "376.5", "Delta_C_vs_M0": "0"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M1_Clin_COO", "N": "163", "Events": "42", "C_index": "0.7635", "C_se": "0.0352", "AUC_3yr": "0.8132", "AUC_5yr": "0.816", "Brier_3yr": "0.1411", "Brier_5yr": "0.1597", "IBS": "0.1366", "Cox_CalSlope": "1.076", "AIC_refit": "367.6", "Delta_C_vs_M0": "0.0409"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M2_Clin_LGsigProxy", "N": "163", "Events": "42", "C_index": "0.7321", "C_se": "0.0376", "AUC_3yr": "0.7883", "AUC_5yr": "0.7919", "Brier_3yr": "0.1486", "Brier_5yr": "0.1664", "IBS": "0.1426", "Cox_CalSlope": "1.078", "AIC_refit": "374.1", "Delta_C_vs_M0": "0.0095"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M3_Clin_DualAxis", "N": "163", "Events": "42", "C_index": "0.7757", "C_se": "0.0345", "AUC_3yr": "0.8269", "AUC_5yr": "0.8481", "Brier_3yr": "0.135", "Brier_5yr": "0.1468", "IBS": "0.1297", "Cox_CalSlope": "1.182", "AIC_refit": "358.1", "Delta_C_vs_M0": "0.0531"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M4a_Clin_TriAxis1df", "N": "163", "Events": "42", "C_index": "0.7777", "C_se": "0.035", "AUC_3yr": "0.8283", "AUC_5yr": "0.8478", "Brier_3yr": "0.1351", "Brier_5yr": "0.1491", "IBS": "0.1311", "Cox_CalSlope": "1.17", "AIC_refit": "362.3", "Delta_C_vs_M0": "0.0551"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Model": "M4_Clin_TriAxis", "N": "163", "Events": "42", "C_index": "0.776", "C_se": "0.0345", "AUC_3yr": "0.8298", "AUC_5yr": "0.851", "Brier_3yr": "0.1339", "Brier_5yr": "0.147", "IBS": "0.1296", "Cox_CalSlope": "1.174", "AIC_refit": "359.7", "Delta_C_vs_M0": "0.0534"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M0_Clin", "N": "553", "Events": "100", "C_index": "0.6605", "C_se": "0.0271", "AUC_3yr": "0.6591", "AUC_5yr": "", "Brier_3yr": "0.1367", "Brier_5yr": "", "IBS": "0.1183", "Cox_CalSlope": "1.222", "AIC_refit": "1182.9", "Delta_C_vs_M0": "0"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M1_Clin_COO", "N": "553", "Events": "100", "C_index": "0.6551", "C_se": "0.0268", "AUC_3yr": "0.6496", "AUC_5yr": "", "Brier_3yr": "0.139", "Brier_5yr": "", "IBS": "0.1198", "Cox_CalSlope": "0.839", "AIC_refit": "1183.6", "Delta_C_vs_M0": "-0.0054"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M2_Clin_LGsigProxy", "N": "553", "Events": "100", "C_index": "0.651", "C_se": "0.0276", "AUC_3yr": "0.6497", "AUC_5yr": "", "Brier_3yr": "0.1376", "Brier_5yr": "", "IBS": "0.1187", "Cox_CalSlope": "1.049", "AIC_refit": "1183.8", "Delta_C_vs_M0": "-0.0095"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M3_Clin_DualAxis", "N": "553", "Events": "100", "C_index": "0.6868", "C_se": "0.028", "AUC_3yr": "0.6969", "AUC_5yr": "", "Brier_3yr": "0.1314", "Brier_5yr": "", "IBS": "0.1135", "Cox_CalSlope": "1.128", "AIC_refit": "1169.3", "Delta_C_vs_M0": "0.0263"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M4a_Clin_TriAxis1df", "N": "553", "Events": "100", "C_index": "0.6782", "C_se": "0.0275", "AUC_3yr": "0.6833", "AUC_5yr": "", "Brier_3yr": "0.1312", "Brier_5yr": "", "IBS": "0.114", "Cox_CalSlope": "1.239", "AIC_refit": "1169.6", "Delta_C_vs_M0": "0.0177"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Model": "M4_Clin_TriAxis", "N": "553", "Events": "100", "C_index": "0.6877", "C_se": "0.0277", "AUC_3yr": "0.6978", "AUC_5yr": "", "Brier_3yr": "0.1304", "Brier_5yr": "", "IBS": "0.1129", "Cox_CalSlope": "1.152", "AIC_refit": "1170.1", "Delta_C_vs_M0": "0.0272"}], "bench_inc": [{"Benchmark": "Ext_4_RCHOP_IPI", "Horizon_yr": "5", "N": "971", "Events": "215", "LRT_p_M4_vs_M0": "9.722e-12", "LRT_p_M4a1df_vs_M0": "8.348e-11", "LRT_p_M4_vs_M1_COO": "1.834e-08", "LRT_p_M4_vs_M2_LGsigProxy": "9.577e-10", "LRT_p_M4_vs_M3_DualAxis": "0.7849", "cNRI_vs_M0": "0.5728", "cNRI_vs_M0_CI": "[0.279, 0.869]", "IDI_vs_M0": "0.0636", "IDI_vs_M0_CI": "[0.038, 0.093]", "cNRI_vs_M2": "0.4117", "cNRI_vs_M2_CI": "[0.092, 0.692]", "IDI_vs_M2": "0.0483", "IDI_vs_M2_CI": "[0.024, 0.073]"}, {"Benchmark": "All_6_RCHOP_IPI", "Horizon_yr": "5", "N": "1732", "Events": "538", "LRT_p_M4_vs_M0": "9.667e-20", "LRT_p_M4a1df_vs_M0": "3.869e-19", "LRT_p_M4_vs_M1_COO": "3.101e-09", "LRT_p_M4_vs_M2_LGsigProxy": "2.38e-12", "LRT_p_M4_vs_M3_DualAxis": "0.2545", "cNRI_vs_M0": "0.512", "cNRI_vs_M0_CI": "[0.397, 0.631]", "IDI_vs_M0": "0.0477", "IDI_vs_M0_CI": "[0.036, 0.059]", "cNRI_vs_M2": "0.1112", "cNRI_vs_M2_CI": "[-0.025, 0.245]", "IDI_vs_M2": "0.0217", "IDI_vs_M2_CI": "[0.010, 0.036]"}, {"Benchmark": "Ext_GSE10846_NCCN_IPI_0to8", "Horizon_yr": "3", "N": "163", "Events": "42", "LRT_p_M4_vs_M0": "3.019e-05", "LRT_p_M4a1df_vs_M0": "5.684e-05", "LRT_p_M4_vs_M1_COO": "0.007387", "LRT_p_M4_vs_M2_LGsigProxy": "0.0003068", "LRT_p_M4_vs_M3_DualAxis": "0.5129", "cNRI_vs_M0": "1.0653", "cNRI_vs_M0_CI": "[0.706, 1.427]", "IDI_vs_M0": "0.0775", "IDI_vs_M0_CI": "[0.041, 0.110]", "cNRI_vs_M2": "0.766", "cNRI_vs_M2_CI": "[0.430, 1.124]", "IDI_vs_M2": "0.0585", "IDI_vs_M2_CI": "[0.024, 0.091]"}, {"Benchmark": "Ext_GOYA_RNAseq_IPI", "Horizon_yr": "3", "N": "553", "Events": "100", "LRT_p_M4_vs_M0": "0.0002206", "LRT_p_M4a1df_vs_M0": "9.304e-05", "LRT_p_M4_vs_M1_COO": "0.0008398", "LRT_p_M4_vs_M2_LGsigProxy": "0.001063", "LRT_p_M4_vs_M3_DualAxis": "0.2638", "cNRI_vs_M0": "0.4171", "cNRI_vs_M0_CI": "[0.158, 0.634]", "IDI_vs_M0": "0.0379", "IDI_vs_M0_CI": "[0.018, 0.062]", "cNRI_vs_M2": "0.3832", "cNRI_vs_M2_CI": "[0.122, 0.628]", "IDI_vs_M2": "0.0332", "IDI_vs_M2_CI": "[0.011, 0.057]"}], "cal_3yr": [{"Mode": "Strict Zero-Refit (Train Baseline)", "quintile": "Q1", "n": "195", "pred_3yr_risk": "0.1104", "obs_3yr_risk": "0.0526", "obs_lo": "0.018", "obs_hi": "0.086"}, {"Mode": "Strict Zero-Refit (Train Baseline)", "quintile": "Q2", "n": "194", "pred_3yr_risk": "0.1822", "obs_3yr_risk": "0.135", "obs_lo": "0.0822", "obs_hi": "0.1847"}, {"Mode": "Strict Zero-Refit (Train Baseline)", "quintile": "Q3", "n": "194", "pred_3yr_risk": "0.2562", "obs_3yr_risk": "0.1388", "obs_lo": "0.0859", "obs_hi": "0.1887"}, {"Mode": "Strict Zero-Refit (Train Baseline)", "quintile": "Q4", "n": "194", "pred_3yr_risk": "0.353", "obs_3yr_risk": "0.2255", "obs_lo": "0.1621", "obs_hi": "0.2841"}, {"Mode": "Strict Zero-Refit (Train Baseline)", "quintile": "Q5", "n": "194", "pred_3yr_risk": "0.5528", "obs_3yr_risk": "0.4855", "obs_lo": "0.4072", "obs_hi": "0.5534"}, {"Mode": "Frozen Slopes + CITL Baseline", "quintile": "Q1", "n": "195", "pred_3yr_risk": "0.0706", "obs_3yr_risk": "0.0796", "obs_lo": "0.0379", "obs_hi": "0.1195"}, {"Mode": "Frozen Slopes + CITL Baseline", "quintile": "Q2", "n": "194", "pred_3yr_risk": "0.1166", "obs_3yr_risk": "0.0921", "obs_lo": "0.0471", "obs_hi": "0.135"}, {"Mode": "Frozen Slopes + CITL Baseline", "quintile": "Q3", "n": "194", "pred_3yr_risk": "0.1689", "obs_3yr_risk": "0.1266", "obs_lo": "0.0779", "obs_hi": "0.1727"}, {"Mode": "Frozen Slopes + CITL Baseline", "quintile": "Q4", "n": "194", "pred_3yr_risk": "0.2467", "obs_3yr_risk": "0.2575", "obs_lo": "0.1884", "obs_hi": "0.3207"}, {"Mode": "Frozen Slopes + CITL Baseline", "quintile": "Q5", "n": "194", "pred_3yr_risk": "0.4483", "obs_3yr_risk": "0.4843", "obs_lo": "0.4063", "obs_hi": "0.5521"}], "targets": [{"Target_Pathway": "BTK / BCR-NF-kB (BTKi / Pola)", "Mean_LowRisk": "-0.164", "Mean_IntRisk": "-0.037", "Mean_HighRisk": "0.157", "Diff_High_vs_Low": "0.321", "Spearman_rho_TriAxis": "0.312", "p_value": "6.18e-93"}, {"Target_Pathway": "HK2 / MCT1-Lactate (Metabolic)", "Mean_LowRisk": "-0.068", "Mean_IntRisk": "0.008", "Mean_HighRisk": "0.045", "Diff_High_vs_Low": "0.113", "Spearman_rho_TriAxis": "0.113", "p_value": "4.1e-13"}, {"Target_Pathway": "BCL2 / Apoptosis (Venetoclax)", "Mean_LowRisk": "0.003", "Mean_IntRisk": "0.013", "Mean_HighRisk": "-0.014", "Diff_High_vs_Low": "-0.017", "Spearman_rho_TriAxis": "0.001", "p_value": "0.954"}, {"Target_Pathway": "EZH2 / Epigenetic (GCB Axis)", "Mean_LowRisk": "0.114", "Mean_IntRisk": "-0.055", "Mean_HighRisk": "-0.039", "Diff_High_vs_Low": "-0.153", "Spearman_rho_TriAxis": "-0.091", "p_value": "1.03e-08"}, {"Target_Pathway": "CD19 / CD20 Surface (CAR-T)", "Mean_LowRisk": "0.178", "Mean_IntRisk": "-0.035", "Mean_HighRisk": "-0.105", "Diff_High_vs_Low": "-0.284", "Spearman_rho_TriAxis": "-0.126", "p_value": "6.52e-16"}, {"Target_Pathway": "Checkpoint Axis (PD-1 / TIM-3)", "Mean_LowRisk": "0.056", "Mean_IntRisk": "0.13", "Mean_HighRisk": "-0.158", "Diff_High_vs_Low": "-0.214", "Spearman_rho_TriAxis": "-0.153", "p_value": "7.05e-23"}, {"Target_Pathway": "Bispecific T-Engager Substrate", "Mean_LowRisk": "0.144", "Mean_IntRisk": "0.173", "Mean_HighRisk": "-0.261", "Diff_High_vs_Low": "-0.405", "Spearman_rho_TriAxis": "-0.264", "p_value": "3.67e-66"}, {"Target_Pathway": "MHC-II / Antigen Presentation", "Mean_LowRisk": "0.241", "Mean_IntRisk": "0.095", "Mean_HighRisk": "-0.267", "Diff_High_vs_Low": "-0.508", "Spearman_rho_TriAxis": "-0.315", "p_value": "1.17e-94"}], "goya_int": [{"Endpoint": "OS", "Marker": "E_TME_TEX_Exhaust", "N": "553", "HR_GA101_in_High": "0.582", "HR_High_lo": "0.277", "HR_High_hi": "1.224", "p_GA101_in_High": "0.154", "HR_GA101_in_Low": "1.362", "HR_Low_lo": "0.851", "HR_Low_hi": "2.179", "p_GA101_in_Low": "0.197", "p_interaction": "0.0249", "FDR_within_Endpoint": "0.199", "FDR_all_16tests": "0.398"}, {"Endpoint": "PFS", "Marker": "E_TME_TEX_Exhaust", "N": "553", "HR_GA101_in_High": "0.638", "HR_High_lo": "0.367", "HR_High_hi": "1.108", "p_GA101_in_High": "0.11", "HR_GA101_in_Low": "1.045", "HR_Low_lo": "0.706", "HR_Low_hi": "1.547", "p_GA101_in_Low": "0.826", "p_interaction": "0.143", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.969"}, {"Endpoint": "OS", "Marker": "g_EZB", "N": "553", "HR_GA101_in_High": "1.024", "HR_High_lo": "0.555", "HR_High_hi": "1.889", "p_GA101_in_High": "0.941", "HR_GA101_in_Low": "1.074", "HR_Low_lo": "0.641", "HR_Low_hi": "1.799", "p_GA101_in_Low": "0.785", "p_interaction": "0.304", "FDR_within_Endpoint": "0.651", "FDR_all_16tests": "0.969"}, {"Endpoint": "OS", "Marker": "g_MYC_DZ", "N": "553", "HR_GA101_in_High": "1.358", "HR_High_lo": "0.817", "HR_High_hi": "2.257", "p_GA101_in_High": "0.237", "HR_GA101_in_Low": "0.766", "HR_Low_lo": "0.408", "HR_Low_hi": "1.44", "p_GA101_in_Low": "0.408", "p_interaction": "0.358", "FDR_within_Endpoint": "0.651", "FDR_all_16tests": "0.969"}, {"Endpoint": "OS", "Marker": "TriAxisScore", "N": "553", "HR_GA101_in_High": "1.098", "HR_High_lo": "0.662", "HR_High_hi": "1.82", "p_GA101_in_High": "0.717", "HR_GA101_in_Low": "0.975", "HR_Low_lo": "0.52", "HR_Low_hi": "1.827", "p_GA101_in_Low": "0.936", "p_interaction": "0.432", "FDR_within_Endpoint": "0.651", "FDR_all_16tests": "0.969"}, {"Endpoint": "OS", "Marker": "E_TME_LN_Protect", "N": "553", "HR_GA101_in_High": "0.925", "HR_High_lo": "0.498", "HR_High_hi": "1.718", "p_GA101_in_High": "0.806", "HR_GA101_in_Low": "1.123", "HR_Low_lo": "0.667", "HR_Low_hi": "1.89", "p_GA101_in_Low": "0.663", "p_interaction": "0.439", "FDR_within_Endpoint": "0.651", "FDR_all_16tests": "0.969"}, {"Endpoint": "OS", "Marker": "g_MCD", "N": "553", "HR_GA101_in_High": "1.458", "HR_High_lo": "0.848", "HR_High_hi": "2.508", "p_GA101_in_High": "0.173", "HR_GA101_in_Low": "0.738", "HR_Low_lo": "0.407", "HR_Low_hi": "1.341", "p_GA101_in_Low": "0.32", "p_interaction": "0.488", "FDR_within_Endpoint": "0.651", "FDR_all_16tests": "0.969"}, {"Endpoint": "PFS", "Marker": "TriAxisScore", "N": "553", "HR_GA101_in_High": "0.739", "HR_High_lo": "0.482", "HR_High_hi": "1.131", "p_GA101_in_High": "0.163", "HR_GA101_in_Low": "1.158", "HR_Low_lo": "0.712", "HR_Low_hi": "1.884", "p_GA101_in_Low": "0.554", "p_interaction": "0.537", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.969"}, {"Endpoint": "PFS", "Marker": "M_LDH_plat", "N": "553", "HR_GA101_in_High": "0.859", "HR_High_lo": "0.567", "HR_High_hi": "1.303", "p_GA101_in_High": "0.475", "HR_GA101_in_Low": "0.979", "HR_Low_lo": "0.597", "HR_Low_hi": "1.606", "p_GA101_in_Low": "0.932", "p_interaction": "0.545", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.969"}, {"Endpoint": "PFS", "Marker": "g_MYC_DZ", "N": "553", "HR_GA101_in_High": "1.014", "HR_High_lo": "0.658", "HR_High_hi": "1.565", "p_GA101_in_High": "0.948", "HR_GA101_in_Low": "0.814", "HR_Low_lo": "0.509", "HR_Low_hi": "1.301", "p_GA101_in_Low": "0.389", "p_interaction": "0.7", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.971"}, {"Endpoint": "PFS", "Marker": "E_TME_FMAC_SPP1", "N": "553", "HR_GA101_in_High": "0.85", "HR_High_lo": "0.5", "HR_High_hi": "1.446", "p_GA101_in_High": "0.549", "HR_GA101_in_Low": "0.92", "HR_Low_lo": "0.618", "HR_Low_hi": "1.37", "p_GA101_in_Low": "0.681", "p_interaction": "0.703", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.971"}, {"Endpoint": "OS", "Marker": "E_TME_FMAC_SPP1", "N": "553", "HR_GA101_in_High": "1.151", "HR_High_lo": "0.619", "HR_High_hi": "2.138", "p_GA101_in_High": "0.657", "HR_GA101_in_Low": "1.008", "HR_Low_lo": "0.604", "HR_Low_hi": "1.681", "p_GA101_in_Low": "0.976", "p_interaction": "0.788", "FDR_within_Endpoint": "0.882", "FDR_all_16tests": "0.971"}, {"Endpoint": "OS", "Marker": "M_LDH_plat", "N": "553", "HR_GA101_in_High": "1.091", "HR_High_lo": "0.659", "HR_High_hi": "1.806", "p_GA101_in_High": "0.735", "HR_GA101_in_Low": "1.009", "HR_Low_lo": "0.538", "HR_Low_hi": "1.893", "p_GA101_in_Low": "0.977", "p_interaction": "0.882", "FDR_within_Endpoint": "0.882", "FDR_all_16tests": "0.971"}, {"Endpoint": "PFS", "Marker": "g_EZB", "N": "553", "HR_GA101_in_High": "0.996", "HR_High_lo": "0.608", "HR_High_hi": "1.633", "p_GA101_in_High": "0.989", "HR_GA101_in_Low": "0.839", "HR_Low_lo": "0.553", "HR_Low_hi": "1.271", "p_GA101_in_Low": "0.407", "p_interaction": "0.927", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.971"}, {"Endpoint": "PFS", "Marker": "E_TME_LN_Protect", "N": "553", "HR_GA101_in_High": "0.903", "HR_High_lo": "0.563", "HR_High_hi": "1.448", "p_GA101_in_High": "0.672", "HR_GA101_in_Low": "0.897", "HR_Low_lo": "0.58", "HR_Low_hi": "1.388", "p_GA101_in_Low": "0.625", "p_interaction": "0.937", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.971"}, {"Endpoint": "PFS", "Marker": "g_MCD", "N": "553", "HR_GA101_in_High": "1.121", "HR_High_lo": "0.712", "HR_High_hi": "1.766", "p_GA101_in_High": "0.621", "HR_GA101_in_Low": "0.731", "HR_Low_lo": "0.465", "HR_Low_hi": "1.15", "p_GA101_in_Low": "0.175", "p_interaction": "0.971", "FDR_within_Endpoint": "0.971", "FDR_all_16tests": "0.971"}], "all_comp": [{"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "971", "Events": "215", "df_model": "2", "C_index_OOF": "0.5469", "C_se": "0.0253", "C_lo": "0.4973", "C_hi": "0.5966", "AUC_1yr": "0.5823", "AUC_2yr": "0.5784", "AUC_3yr": "0.6067", "AUC_4yr": "0.6384", "AUC_5yr": "0.6235", "Brier_3yr": "0.1599", "Brier_5yr": "0.2286", "AIC": "2238.3", "LRT_p_Adding_TriAxis": "8.868e-12", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "0.0964", "p_boot_vs_TriAxis": "9.54e-05"}, {"Model": "LymphoMAP (2025 3-Class TME)", "Category": "Molecular_Standalone", "N": "971", "Events": "215", "df_model": "2", "C_index_OOF": "0.5195", "C_se": "0.0254", "C_lo": "0.4698", "C_hi": "0.5693", "AUC_1yr": "0.5621", "AUC_2yr": "0.5315", "AUC_3yr": "0.5269", "AUC_4yr": "0.5245", "AUC_5yr": "0.4354", "Brier_3yr": "0.1652", "Brier_5yr": "0.2353", "AIC": "2265.4", "LRT_p_Adding_TriAxis": "8.189e-18", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "0.1238", "p_boot_vs_TriAxis": "2.64e-05"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "971", "Events": "215", "df_model": "3", "C_index_OOF": "0.5264", "C_se": "0.0246", "C_lo": "0.4782", "C_hi": "0.5745", "AUC_1yr": "0.5622", "AUC_2yr": "0.5651", "AUC_3yr": "0.5729", "AUC_4yr": "0.5756", "AUC_5yr": "0.5089", "Brier_3yr": "0.1639", "Brier_5yr": "0.2253", "AIC": "2257.2", "LRT_p_Adding_TriAxis": "2.55e-15", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "0.117", "p_boot_vs_TriAxis": "1.9e-05"}, {"Model": "LG7-RNA (7-Class Ridge)", "Category": "Molecular_Standalone", "N": "971", "Events": "215", "df_model": "6", "C_index_OOF": "0.5539", "C_se": "0.0234", "C_lo": "0.5081", "C_hi": "0.5997", "AUC_1yr": "0.5702", "AUC_2yr": "0.5584", "AUC_3yr": "0.5678", "AUC_4yr": "0.5959", "AUC_5yr": "0.6473", "Brier_3yr": "0.1637", "Brier_5yr": "0.2213", "AIC": "2251.4", "LRT_p_Adding_TriAxis": "2.603e-13", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "0.0895", "p_boot_vs_TriAxis": "0.000443"}, {"Model": "TriAxisScore (Frozen External)", "Category": "Our_Model_Standalone", "N": "971", "Events": "215", "df_model": "1", "C_index_OOF": "0.6434", "C_se": "0.0237", "C_lo": "0.5969", "C_hi": "0.6899", "AUC_1yr": "0.6852", "AUC_2yr": "0.6793", "AUC_3yr": "0.6847", "AUC_4yr": "0.6819", "AUC_5yr": "0.6691", "Brier_3yr": "0.152", "Brier_5yr": "0.2124", "AIC": "2192.6", "LRT_p_Adding_TriAxis": "", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "R-IPI (Sehn 2007, 3-Tier)", "Category": "Clinical_IPI_Family", "N": "971", "Events": "215", "df_model": "1", "C_index_OOF": "0.6425", "C_se": "0.0194", "C_lo": "0.6044", "C_hi": "0.6805", "AUC_1yr": "0.6852", "AUC_2yr": "0.6695", "AUC_3yr": "0.6607", "AUC_4yr": "0.6332", "AUC_5yr": "0.6666", "Brier_3yr": "0.1545", "Brier_5yr": "0.2093", "AIC": "2204.4", "LRT_p_Adding_TriAxis": "1.865e-13", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "9e-04", "p_boot_vs_TriAxis": "0.974"}, {"Model": "IPI (Classic, 0-5)", "Category": "Clinical_IPI_Family", "N": "971", "Events": "215", "df_model": "1", "C_index_OOF": "0.678", "C_se": "0.0219", "C_lo": "0.6352", "C_hi": "0.7208", "AUC_1yr": "0.7336", "AUC_2yr": "0.7077", "AUC_3yr": "0.699", "AUC_4yr": "0.6804", "AUC_5yr": "0.7164", "Brier_3yr": "0.1491", "Brier_5yr": "0.2039", "AIC": "2163.4", "LRT_p_Adding_TriAxis": "8.348e-11", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.0346", "p_boot_vs_TriAxis": "0.232"}, {"Model": "IPI + COO", "Category": "Combined_Comparator", "N": "971", "Events": "215", "df_model": "3", "C_index_OOF": "0.6671", "C_se": "0.023", "C_lo": "0.622", "C_hi": "0.7121", "AUC_1yr": "0.747", "AUC_2yr": "0.725", "AUC_3yr": "0.7186", "AUC_4yr": "0.707", "AUC_5yr": "0.7072", "Brier_3yr": "0.147", "Brier_5yr": "0.2067", "AIC": "2150.4", "LRT_p_Adding_TriAxis": "1.855e-07", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.0237", "p_boot_vs_TriAxis": "0.38"}, {"Model": "IPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "971", "Events": "215", "df_model": "4", "C_index_OOF": "0.6757", "C_se": "0.0224", "C_lo": "0.6317", "C_hi": "0.7197", "AUC_1yr": "0.7413", "AUC_2yr": "0.7189", "AUC_3yr": "0.713", "AUC_4yr": "0.7", "AUC_5yr": "0.7152", "Brier_3yr": "0.1488", "Brier_5yr": "0.1999", "AIC": "2159.6", "LRT_p_Adding_TriAxis": "6.687e-09", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.0323", "p_boot_vs_TriAxis": "0.25"}, {"Model": "IPI + LG7-RNA (7-Class Ridge)", "Category": "Combined_Comparator", "N": "971", "Events": "215", "df_model": "7", "C_index_OOF": "0.6586", "C_se": "0.0224", "C_lo": "0.6147", "C_hi": "0.7024", "AUC_1yr": "0.7106", "AUC_2yr": "0.689", "AUC_3yr": "0.7058", "AUC_4yr": "0.703", "AUC_5yr": "0.748", "Brier_3yr": "0.1516", "Brier_5yr": "0.2031", "AIC": "2159.4", "LRT_p_Adding_TriAxis": "3.114e-08", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.0152", "p_boot_vs_TriAxis": "0.576"}, {"Model": "IPI + TriAxisScore", "Category": "Our_Model_Combined", "N": "971", "Events": "215", "df_model": "2", "C_index_OOF": "0.6974", "C_se": "0.0222", "C_lo": "0.6538", "C_hi": "0.7409", "AUC_1yr": "0.769", "AUC_2yr": "0.7505", "AUC_3yr": "0.7431", "AUC_4yr": "0.7276", "AUC_5yr": "0.7304", "Brier_3yr": "0.14", "Brier_5yr": "0.193", "AIC": "2123.2", "LRT_p_Adding_TriAxis": "", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.054", "p_boot_vs_TriAxis": "0.00683"}, {"Model": "IPI + TriAxis (Dual+M_LDH)", "Category": "Our_Model_Combined", "N": "971", "Events": "215", "df_model": "3", "C_index_OOF": "0.7048", "C_se": "0.0227", "C_lo": "0.6602", "C_hi": "0.7493", "AUC_1yr": "0.7705", "AUC_2yr": "0.7553", "AUC_3yr": "0.7518", "AUC_4yr": "0.7421", "AUC_5yr": "0.7418", "Brier_3yr": "0.1402", "Brier_5yr": "0.1876", "AIC": "2116.7", "LRT_p_Adding_TriAxis": "", "Arena": "Arena1_StrictlyExternal_4_RCHOP_N971", "DeltaC_TriAxis_minus_Model": "-0.0614", "p_boot_vs_TriAxis": "0.00138"}, {"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "230", "Events": "67", "df_model": "2", "C_index_OOF": "0.6215", "C_se": "0.0399", "C_lo": "0.5432", "C_hi": "0.6997", "AUC_1yr": "0.6221", "AUC_2yr": "0.6296", "AUC_3yr": "0.6344", "AUC_4yr": "0.6403", "AUC_5yr": "0.6045", "Brier_3yr": "0.1831", "Brier_5yr": "0.2198", "AIC": "577.4", "LRT_p_Adding_TriAxis": "0.0001768", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.1183", "p_boot_vs_TriAxis": "0.0024"}, {"Model": "LymphoMAP (2025 3-Class TME)", "Category": "Molecular_Standalone", "N": "230", "Events": "67", "df_model": "2", "C_index_OOF": "0.5854", "C_se": "0.0379", "C_lo": "0.5111", "C_hi": "0.6597", "AUC_1yr": "0.6295", "AUC_2yr": "0.5585", "AUC_3yr": "0.5427", "AUC_4yr": "0.5398", "AUC_5yr": "0.4845", "Brier_3yr": "0.1987", "Brier_5yr": "0.2369", "AIC": "593", "LRT_p_Adding_TriAxis": "5.938e-07", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.1543", "p_boot_vs_TriAxis": "2e-04"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "230", "Events": "67", "df_model": "3", "C_index_OOF": "0.5726", "C_se": "0.0361", "C_lo": "0.5018", "C_hi": "0.6434", "AUC_1yr": "0.5858", "AUC_2yr": "0.5582", "AUC_3yr": "0.5986", "AUC_4yr": "0.5916", "AUC_5yr": "0.6105", "Brier_3yr": "0.1957", "Brier_5yr": "0.2212", "AIC": "593.7", "LRT_p_Adding_TriAxis": "3.945e-07", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.1671", "p_boot_vs_TriAxis": "8.11e-05"}, {"Model": "LG7-RNA (7-Class Ridge)", "Category": "Molecular_Standalone", "N": "230", "Events": "67", "df_model": "6", "C_index_OOF": "0.6238", "C_se": "0.0376", "C_lo": "0.55", "C_hi": "0.6976", "AUC_1yr": "0.6755", "AUC_2yr": "0.6272", "AUC_3yr": "0.6162", "AUC_4yr": "0.6418", "AUC_5yr": "0.6516", "Brier_3yr": "0.1966", "Brier_5yr": "0.2215", "AIC": "585.5", "LRT_p_Adding_TriAxis": "6.86e-05", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.1159", "p_boot_vs_TriAxis": "0.00175"}, {"Model": "TriAxisScore (Frozen External)", "Category": "Our_Model_Standalone", "N": "230", "Events": "67", "df_model": "1", "C_index_OOF": "0.7397", "C_se": "0.0316", "C_lo": "0.6778", "C_hi": "0.8016", "AUC_1yr": "0.7599", "AUC_2yr": "0.7599", "AUC_3yr": "0.7489", "AUC_4yr": "0.736", "AUC_5yr": "0.7375", "Brier_3yr": "0.1748", "Brier_5yr": "0.1887", "AIC": "566", "LRT_p_Adding_TriAxis": "", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "R-IPI (Sehn 2007, 3-Tier)", "Category": "Clinical_IPI_Family", "N": "230", "Events": "67", "df_model": "1", "C_index_OOF": "0.665", "C_se": "0.03", "C_lo": "0.6061", "C_hi": "0.7238", "AUC_1yr": "0.7173", "AUC_2yr": "0.6942", "AUC_3yr": "0.6774", "AUC_4yr": "0.6481", "AUC_5yr": "0.7008", "Brier_3yr": "0.1811", "Brier_5yr": "0.1968", "AIC": "575.8", "LRT_p_Adding_TriAxis": "4.755e-07", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0747", "p_boot_vs_TriAxis": "0.0487"}, {"Model": "aaIPI (Age-Adjusted, 0-3)", "Category": "Clinical_IPI_Family", "N": "230", "Events": "67", "df_model": "1", "C_index_OOF": "0.669", "C_se": "0.0349", "C_lo": "0.6006", "C_hi": "0.7374", "AUC_1yr": "0.6973", "AUC_2yr": "0.7008", "AUC_3yr": "0.6925", "AUC_4yr": "0.6664", "AUC_5yr": "0.6925", "Brier_3yr": "0.1806", "Brier_5yr": "0.2004", "AIC": "577.2", "LRT_p_Adding_TriAxis": "7.679e-07", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0707", "p_boot_vs_TriAxis": "0.074"}, {"Model": "IPI (Classic, 0-5)", "Category": "Clinical_IPI_Family", "N": "230", "Events": "67", "df_model": "1", "C_index_OOF": "0.6968", "C_se": "0.0326", "C_lo": "0.6329", "C_hi": "0.7607", "AUC_1yr": "0.7486", "AUC_2yr": "0.7245", "AUC_3yr": "0.72", "AUC_4yr": "0.7024", "AUC_5yr": "0.7289", "Brier_3yr": "0.172", "Brier_5yr": "0.1891", "AIC": "566.6", "LRT_p_Adding_TriAxis": "7.593e-06", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0429", "p_boot_vs_TriAxis": "0.261"}, {"Model": "NCCN-IPI (Zhou 2014)", "Category": "Clinical_IPI_Family", "N": "230", "Events": "67", "df_model": "1", "C_index_OOF": "0.7215", "C_se": "0.0318", "C_lo": "0.6592", "C_hi": "0.7838", "AUC_1yr": "0.7689", "AUC_2yr": "0.7516", "AUC_3yr": "0.7602", "AUC_4yr": "0.7388", "AUC_5yr": "0.7608", "Brier_3yr": "0.1658", "Brier_5yr": "0.1901", "AIC": "557.6", "LRT_p_Adding_TriAxis": "1.784e-05", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0182", "p_boot_vs_TriAxis": "0.632"}, {"Model": "IPI + COO", "Category": "Combined_Comparator", "N": "230", "Events": "67", "df_model": "3", "C_index_OOF": "0.7168", "C_se": "0.0322", "C_lo": "0.6537", "C_hi": "0.7799", "AUC_1yr": "0.7573", "AUC_2yr": "0.7565", "AUC_3yr": "0.7664", "AUC_4yr": "0.7518", "AUC_5yr": "0.7409", "Brier_3yr": "0.1667", "Brier_5yr": "0.1913", "AIC": "554.9", "LRT_p_Adding_TriAxis": "0.002652", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0229", "p_boot_vs_TriAxis": "0.441"}, {"Model": "IPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "230", "Events": "67", "df_model": "4", "C_index_OOF": "0.6943", "C_se": "0.0348", "C_lo": "0.626", "C_hi": "0.7626", "AUC_1yr": "0.7485", "AUC_2yr": "0.7179", "AUC_3yr": "0.7364", "AUC_4yr": "0.7312", "AUC_5yr": "0.7633", "Brier_3yr": "0.1709", "Brier_5yr": "0.183", "AIC": "566.8", "LRT_p_Adding_TriAxis": "7.948e-05", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0454", "p_boot_vs_TriAxis": "0.235"}, {"Model": "IPI + TriAxisScore", "Category": "Our_Model_Combined", "N": "230", "Events": "67", "df_model": "2", "C_index_OOF": "0.7524", "C_se": "0.0307", "C_lo": "0.6921", "C_hi": "0.8126", "AUC_1yr": "0.8059", "AUC_2yr": "0.7841", "AUC_3yr": "0.782", "AUC_4yr": "0.7731", "AUC_5yr": "0.7931", "Brier_3yr": "0.1565", "Brier_5yr": "0.1657", "AIC": "548.5", "LRT_p_Adding_TriAxis": "", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "-0.0126", "p_boot_vs_TriAxis": "0.56"}, {"Model": "NCCN-IPI + COO", "Category": "Combined_Comparator", "N": "230", "Events": "67", "df_model": "3", "C_index_OOF": "0.7287", "C_se": "0.0317", "C_lo": "0.6665", "C_hi": "0.7909", "AUC_1yr": "0.7651", "AUC_2yr": "0.7614", "AUC_3yr": "0.7724", "AUC_4yr": "0.7495", "AUC_5yr": "0.7486", "Brier_3yr": "0.1636", "Brier_5yr": "0.1919", "AIC": "549.7", "LRT_p_Adding_TriAxis": "0.002088", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.011", "p_boot_vs_TriAxis": "0.729"}, {"Model": "NCCN-IPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "230", "Events": "67", "df_model": "4", "C_index_OOF": "0.7161", "C_se": "0.034", "C_lo": "0.6495", "C_hi": "0.7827", "AUC_1yr": "0.7665", "AUC_2yr": "0.7396", "AUC_3yr": "0.7608", "AUC_4yr": "0.7426", "AUC_5yr": "0.7613", "Brier_3yr": "0.1656", "Brier_5yr": "0.187", "AIC": "557.6", "LRT_p_Adding_TriAxis": "0.000215", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "0.0236", "p_boot_vs_TriAxis": "0.53"}, {"Model": "NCCN-IPI + TriAxisScore", "Category": "Our_Model_Combined", "N": "230", "Events": "67", "df_model": "2", "C_index_OOF": "0.7667", "C_se": "0.0301", "C_lo": "0.7077", "C_hi": "0.8257", "AUC_1yr": "0.8144", "AUC_2yr": "0.7952", "AUC_3yr": "0.7967", "AUC_4yr": "0.7789", "AUC_5yr": "0.8036", "Brier_3yr": "0.1519", "Brier_5yr": "0.1678", "AIC": "541.2", "LRT_p_Adding_TriAxis": "", "Arena": "Arena2_StrictlyExternal_FullIPI_GSE10846+GSE98588", "DeltaC_TriAxis_minus_Model": "-0.027", "p_boot_vs_TriAxis": "0.252"}, {"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "3", "C_index_OOF": "0.572", "C_se": "0.021", "C_lo": "0.5309", "C_hi": "0.6132", "AUC_1yr": "0.603", "AUC_2yr": "0.6072", "AUC_3yr": "0.5899", "AUC_4yr": "0.5838", "AUC_5yr": "0.5714", "Brier_3yr": "0.1777", "Brier_5yr": "0.2074", "AIC": "2337.5", "LRT_p_Adding_TriAxis": "1.096e-06", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.0699", "p_boot_vs_TriAxis": "0.00137"}, {"Model": "LymphoMAP (2025 3-Class TME)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "2", "C_index_OOF": "0.5296", "C_se": "0.0213", "C_lo": "0.4879", "C_hi": "0.5713", "AUC_1yr": "0.5623", "AUC_2yr": "0.5636", "AUC_3yr": "0.558", "AUC_4yr": "0.5532", "AUC_5yr": "0.5349", "Brier_3yr": "0.1821", "Brier_5yr": "0.2122", "AIC": "2358.3", "LRT_p_Adding_TriAxis": "1.086e-10", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.1123", "p_boot_vs_TriAxis": "2.55e-05"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "3", "C_index_OOF": "0.549", "C_se": "0.021", "C_lo": "0.5077", "C_hi": "0.5902", "AUC_1yr": "0.584", "AUC_2yr": "0.5736", "AUC_3yr": "0.569", "AUC_4yr": "0.5763", "AUC_5yr": "0.573", "Brier_3yr": "0.18", "Brier_5yr": "0.2077", "AIC": "2344.7", "LRT_p_Adding_TriAxis": "1.189e-07", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.0929", "p_boot_vs_TriAxis": "5.92e-05"}, {"Model": "DNA LymphGen 7-Class (2-Tier Risk)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "1", "C_index_OOF": "0.5505", "C_se": "0.0138", "C_lo": "0.5235", "C_hi": "0.5776", "AUC_1yr": "0.6049", "AUC_2yr": "0.5782", "AUC_3yr": "0.5678", "AUC_4yr": "0.5554", "AUC_5yr": "0.5496", "Brier_3yr": "0.1804", "Brier_5yr": "0.2113", "AIC": "2345.8", "LRT_p_Adding_TriAxis": "1.425e-09", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.0913", "p_boot_vs_TriAxis": "5.33e-06"}, {"Model": "DNA LymphGen 7-Class (Ridge 7-Cls)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "9", "C_index_OOF": "0.5529", "C_se": "0.021", "C_lo": "0.5116", "C_hi": "0.5941", "AUC_1yr": "0.627", "AUC_2yr": "0.6053", "AUC_3yr": "0.5748", "AUC_4yr": "0.5595", "AUC_5yr": "0.5801", "Brier_3yr": "0.1818", "Brier_5yr": "0.2101", "AIC": "2353.8", "LRT_p_Adding_TriAxis": "3.616e-09", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.089", "p_boot_vs_TriAxis": "0.000308"}, {"Model": "LG7-RNA (7-Class Ridge)", "Category": "Molecular_Standalone", "N": "555", "Events": "238", "df_model": "6", "C_index_OOF": "0.5718", "C_se": "0.021", "C_lo": "0.5306", "C_hi": "0.6129", "AUC_1yr": "0.6048", "AUC_2yr": "0.602", "AUC_3yr": "0.6025", "AUC_4yr": "0.6073", "AUC_5yr": "0.6138", "Brier_3yr": "0.1819", "Brier_5yr": "0.2094", "AIC": "2343.9", "LRT_p_Adding_TriAxis": "3.56e-07", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "0.0701", "p_boot_vs_TriAxis": "0.00101"}, {"Model": "TriAxisScore (Strict Nested-CV)", "Category": "Our_Model_Standalone", "N": "555", "Events": "238", "df_model": "1", "C_index_OOF": "0.6419", "C_se": "0.0204", "C_lo": "0.602", "C_hi": "0.6818", "AUC_1yr": "0.704", "AUC_2yr": "0.7084", "AUC_3yr": "0.6802", "AUC_4yr": "0.6756", "AUC_5yr": "0.6639", "Brier_3yr": "0.1707", "Brier_5yr": "0.1988", "AIC": "2315", "LRT_p_Adding_TriAxis": "", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "IPI (Classic, 0-5)", "Category": "Clinical_IPI_Family", "N": "555", "Events": "238", "df_model": "1", "C_index_OOF": "0.6619", "C_se": "0.0182", "C_lo": "0.6263", "C_hi": "0.6975", "AUC_1yr": "0.7339", "AUC_2yr": "0.7003", "AUC_3yr": "0.6685", "AUC_4yr": "0.6747", "AUC_5yr": "0.6884", "Brier_3yr": "0.1686", "Brier_5yr": "0.1906", "AIC": "2290.9", "LRT_p_Adding_TriAxis": "4.86e-08", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.02", "p_boot_vs_TriAxis": "0.396"}, {"Model": "NCCN-IPI (Zhou 2014)", "Category": "Clinical_IPI_Family", "N": "555", "Events": "238", "df_model": "1", "C_index_OOF": "0.6941", "C_se": "0.0179", "C_lo": "0.6591", "C_hi": "0.7291", "AUC_1yr": "0.7648", "AUC_2yr": "0.7124", "AUC_3yr": "0.6895", "AUC_4yr": "0.6961", "AUC_5yr": "0.7082", "Brier_3yr": "0.1634", "Brier_5yr": "0.1836", "AIC": "2253.7", "LRT_p_Adding_TriAxis": "1.565e-07", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0522", "p_boot_vs_TriAxis": "0.0274"}, {"Model": "IPI + DNA LymphGen 7 (Ridge)", "Category": "Combined_Comparator", "N": "555", "Events": "238", "df_model": "10", "C_index_OOF": "0.6556", "C_se": "0.0188", "C_lo": "0.6188", "C_hi": "0.6925", "AUC_1yr": "0.7493", "AUC_2yr": "0.7162", "AUC_3yr": "0.6772", "AUC_4yr": "0.6697", "AUC_5yr": "0.6873", "Brier_3yr": "0.171", "Brier_5yr": "0.1957", "AIC": "2282", "LRT_p_Adding_TriAxis": "2.466e-05", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0138", "p_boot_vs_TriAxis": "0.509"}, {"Model": "IPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "555", "Events": "238", "df_model": "4", "C_index_OOF": "0.6754", "C_se": "0.0185", "C_lo": "0.6391", "C_hi": "0.7117", "AUC_1yr": "0.7668", "AUC_2yr": "0.7327", "AUC_3yr": "0.7007", "AUC_4yr": "0.7072", "AUC_5yr": "0.7131", "Brier_3yr": "0.1644", "Brier_5yr": "0.1841", "AIC": "2271.9", "LRT_p_Adding_TriAxis": "0.0002495", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0335", "p_boot_vs_TriAxis": "0.114"}, {"Model": "IPI + TriAxis (Nested-CV)", "Category": "Our_Model_Combined", "N": "555", "Events": "238", "df_model": "2", "C_index_OOF": "0.6802", "C_se": "0.0184", "C_lo": "0.6441", "C_hi": "0.7163", "AUC_1yr": "0.7688", "AUC_2yr": "0.7563", "AUC_3yr": "0.7164", "AUC_4yr": "0.716", "AUC_5yr": "0.7193", "Brier_3yr": "0.1622", "Brier_5yr": "0.1854", "AIC": "2263.1", "LRT_p_Adding_TriAxis": "", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0383", "p_boot_vs_TriAxis": "0.0354"}, {"Model": "NCCN-IPI + DNA LymphGen 7 (Ridge)", "Category": "Combined_Comparator", "N": "555", "Events": "238", "df_model": "10", "C_index_OOF": "0.6818", "C_se": "0.0192", "C_lo": "0.6442", "C_hi": "0.7193", "AUC_1yr": "0.7816", "AUC_2yr": "0.7137", "AUC_3yr": "0.688", "AUC_4yr": "0.693", "AUC_5yr": "0.6994", "Brier_3yr": "0.1674", "Brier_5yr": "0.1911", "AIC": "2246.1", "LRT_p_Adding_TriAxis": "4.457e-05", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0399", "p_boot_vs_TriAxis": "0.0731"}, {"Model": "NCCN-IPI + TriAxis (Nested-CV)", "Category": "Our_Model_Combined", "N": "555", "Events": "238", "df_model": "2", "C_index_OOF": "0.7186", "C_se": "0.0178", "C_lo": "0.6837", "C_hi": "0.7534", "AUC_1yr": "0.8143", "AUC_2yr": "0.7759", "AUC_3yr": "0.745", "AUC_4yr": "0.7495", "AUC_5yr": "0.7538", "Brier_3yr": "0.1557", "Brier_5yr": "0.1754", "AIC": "2228.2", "LRT_p_Adding_TriAxis": "", "Arena": "Arena3_NestedCV_DNA_LymphGen7_N555", "DeltaC_TriAxis_minus_Model": "-0.0767", "p_boot_vs_TriAxis": "1.59e-05"}, {"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "200", "Events": "28", "df_model": "2", "C_index_OOF": "0.5478", "C_se": "0.0562", "C_lo": "0.4376", "C_hi": "0.658", "AUC_1yr": "0.5697", "AUC_2yr": "0.5852", "AUC_3yr": "0.5851", "AUC_4yr": "0.5646", "AUC_5yr": "0.5351", "Brier_3yr": "0.1439", "Brier_5yr": "0.2044", "AIC": "218.6", "LRT_p_Adding_TriAxis": "0.01251", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "0.1652", "p_boot_vs_TriAxis": "0.0103"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "200", "Events": "28", "df_model": "3", "C_index_OOF": "0.4645", "C_se": "0.0588", "C_lo": "0.3492", "C_hi": "0.5798", "AUC_1yr": "0.4046", "AUC_2yr": "0.459", "AUC_3yr": "0.4534", "AUC_4yr": "0.4972", "AUC_5yr": "0.4067", "Brier_3yr": "0.1214", "Brier_5yr": "0.1783", "AIC": "228.2", "LRT_p_Adding_TriAxis": "0.0005211", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "0.2486", "p_boot_vs_TriAxis": "0.00193"}, {"Model": "TriAxisScore (Frozen External)", "Category": "Our_Model_Standalone", "N": "200", "Events": "28", "df_model": "1", "C_index_OOF": "0.7131", "C_se": "0.0485", "C_lo": "0.618", "C_hi": "0.8081", "AUC_1yr": "0.7737", "AUC_2yr": "0.7007", "AUC_3yr": "0.6568", "AUC_4yr": "0.687", "AUC_5yr": "0.6925", "Brier_3yr": "0.111", "Brier_5yr": "0.1392", "AIC": "212.8", "LRT_p_Adding_TriAxis": "", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "aaIPI (Age-Adjusted, 0-3)", "Category": "Clinical_IPI_Family", "N": "200", "Events": "28", "df_model": "1", "C_index_OOF": "0.7603", "C_se": "0.0409", "C_lo": "0.6801", "C_hi": "0.8406", "AUC_1yr": "0.805", "AUC_2yr": "0.7803", "AUC_3yr": "0.779", "AUC_4yr": "0.7801", "AUC_5yr": "0.8156", "Brier_3yr": "0.0986", "Brier_5yr": "0.1161", "AIC": "206.1", "LRT_p_Adding_TriAxis": "0.008489", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "-0.0473", "p_boot_vs_TriAxis": "0.372"}, {"Model": "aaIPI + COO", "Category": "Combined_Comparator", "N": "200", "Events": "28", "df_model": "3", "C_index_OOF": "0.6761", "C_se": "0.0562", "C_lo": "0.5661", "C_hi": "0.7862", "AUC_1yr": "0.7051", "AUC_2yr": "0.7114", "AUC_3yr": "0.7082", "AUC_4yr": "0.6741", "AUC_5yr": "0.6726", "Brier_3yr": "0.1309", "Brier_5yr": "0.1724", "AIC": "203.8", "LRT_p_Adding_TriAxis": "0.06268", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "0.0369", "p_boot_vs_TriAxis": "0.599"}, {"Model": "aaIPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "200", "Events": "28", "df_model": "4", "C_index_OOF": "0.7191", "C_se": "0.0429", "C_lo": "0.6349", "C_hi": "0.8032", "AUC_1yr": "0.7933", "AUC_2yr": "0.7164", "AUC_3yr": "0.7057", "AUC_4yr": "0.6978", "AUC_5yr": "0.7291", "Brier_3yr": "0.1116", "Brier_5yr": "0.1466", "AIC": "211", "LRT_p_Adding_TriAxis": "0.007053", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "-0.006", "p_boot_vs_TriAxis": "0.925"}, {"Model": "aaIPI + TriAxisScore", "Category": "Our_Model_Combined", "N": "200", "Events": "28", "df_model": "2", "C_index_OOF": "0.7537", "C_se": "0.0478", "C_lo": "0.66", "C_hi": "0.8475", "AUC_1yr": "0.8305", "AUC_2yr": "0.7859", "AUC_3yr": "0.7713", "AUC_4yr": "0.7957", "AUC_5yr": "0.8332", "Brier_3yr": "0.0937", "Brier_5yr": "0.1114", "AIC": "201.1", "LRT_p_Adding_TriAxis": "", "Arena": "Arena4a_StrictlyExternal_Young_aaIPI_N200", "DeltaC_TriAxis_minus_Model": "-0.0407", "p_boot_vs_TriAxis": "0.323"}, {"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "481", "Events": "102", "df_model": "3", "C_index_OOF": "0.5892", "C_se": "0.0341", "C_lo": "0.5224", "C_hi": "0.6559", "AUC_1yr": "0.5969", "AUC_2yr": "0.6337", "AUC_3yr": "0.5882", "AUC_4yr": "0.5984", "AUC_5yr": "0.5866", "Brier_3yr": "0.1379", "Brier_5yr": "0.162", "AIC": "900.3", "LRT_p_Adding_TriAxis": "0.0003652", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "0.0645", "p_boot_vs_TriAxis": "0.064"}, {"Model": "LymphoMAP (2025 3-Class TME)", "Category": "Molecular_Standalone", "N": "481", "Events": "102", "df_model": "2", "C_index_OOF": "0.4979", "C_se": "0.0288", "C_lo": "0.4414", "C_hi": "0.5544", "AUC_1yr": "0.5314", "AUC_2yr": "0.5086", "AUC_3yr": "0.4795", "AUC_4yr": "0.4812", "AUC_5yr": "0.4632", "Brier_3yr": "0.1432", "Brier_5yr": "0.1674", "AIC": "917.9", "LRT_p_Adding_TriAxis": "2.141e-08", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "0.1559", "p_boot_vs_TriAxis": "2.01e-05"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "481", "Events": "102", "df_model": "3", "C_index_OOF": "0.5377", "C_se": "0.0319", "C_lo": "0.4752", "C_hi": "0.6003", "AUC_1yr": "0.5765", "AUC_2yr": "0.5811", "AUC_3yr": "0.5631", "AUC_4yr": "0.5615", "AUC_5yr": "0.5672", "Brier_3yr": "0.1422", "Brier_5yr": "0.1655", "AIC": "913.6", "LRT_p_Adding_TriAxis": "4.218e-07", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "0.116", "p_boot_vs_TriAxis": "0.00424"}, {"Model": "TriAxisScore (Strict Nested-CV)", "Category": "Our_Model_Standalone", "N": "481", "Events": "102", "df_model": "1", "C_index_OOF": "0.6537", "C_se": "0.0296", "C_lo": "0.5956", "C_hi": "0.7118", "AUC_1yr": "0.6785", "AUC_2yr": "0.6735", "AUC_3yr": "0.6468", "AUC_4yr": "0.673", "AUC_5yr": "0.6655", "Brier_3yr": "0.1406", "Brier_5yr": "0.1633", "AIC": "886.8", "LRT_p_Adding_TriAxis": "", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "aaIPI (Age-Adjusted, 0-3)", "Category": "Clinical_IPI_Family", "N": "481", "Events": "102", "df_model": "1", "C_index_OOF": "0.7313", "C_se": "0.0241", "C_lo": "0.6841", "C_hi": "0.7786", "AUC_1yr": "0.7847", "AUC_2yr": "0.7752", "AUC_3yr": "0.7605", "AUC_4yr": "0.7627", "AUC_5yr": "0.7629", "Brier_3yr": "0.1246", "Brier_5yr": "0.1422", "AIC": "856.4", "LRT_p_Adding_TriAxis": "0.0001463", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "-0.0776", "p_boot_vs_TriAxis": "0.0242"}, {"Model": "aaIPI + COO", "Category": "Combined_Comparator", "N": "481", "Events": "102", "df_model": "4", "C_index_OOF": "0.7296", "C_se": "0.0273", "C_lo": "0.676", "C_hi": "0.7832", "AUC_1yr": "0.7776", "AUC_2yr": "0.7854", "AUC_3yr": "0.7563", "AUC_4yr": "0.7632", "AUC_5yr": "0.7627", "Brier_3yr": "0.1213", "Brier_5yr": "0.1398", "AIC": "848.7", "LRT_p_Adding_TriAxis": "0.02528", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "-0.0759", "p_boot_vs_TriAxis": "0.0244"}, {"Model": "aaIPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "481", "Events": "102", "df_model": "4", "C_index_OOF": "0.7345", "C_se": "0.0247", "C_lo": "0.6861", "C_hi": "0.7829", "AUC_1yr": "0.8123", "AUC_2yr": "0.7845", "AUC_3yr": "0.7644", "AUC_4yr": "0.7654", "AUC_5yr": "0.7646", "Brier_3yr": "0.1237", "Brier_5yr": "0.1399", "AIC": "852.7", "LRT_p_Adding_TriAxis": "0.001181", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "-0.0807", "p_boot_vs_TriAxis": "0.0185"}, {"Model": "aaIPI + TriAxis (Nested-CV)", "Category": "Our_Model_Combined", "N": "481", "Events": "102", "df_model": "2", "C_index_OOF": "0.744", "C_se": "0.0261", "C_lo": "0.6929", "C_hi": "0.7951", "AUC_1yr": "0.7876", "AUC_2yr": "0.7889", "AUC_3yr": "0.7654", "AUC_4yr": "0.7737", "AUC_5yr": "0.7726", "Brier_3yr": "0.1264", "Brier_5yr": "0.1443", "AIC": "844", "LRT_p_Adding_TriAxis": "", "Arena": "Arena4b_NestedCV_Young_aaIPI_N481", "DeltaC_TriAxis_minus_Model": "-0.0903", "p_boot_vs_TriAxis": "0.00143"}, {"Model": "COO (ABC/GCB/MHG)", "Category": "Molecular_Standalone", "N": "396", "Events": "125", "df_model": "2", "C_index_OOF": "0.5743", "C_se": "0.0312", "C_lo": "0.5132", "C_hi": "0.6354", "AUC_1yr": "0.596", "AUC_2yr": "0.6297", "AUC_3yr": "0.6182", "AUC_4yr": "0.6331", "AUC_5yr": "0.62", "Brier_3yr": "0.1277", "Brier_5yr": "0.1524", "AIC": "1125.3", "LRT_p_Adding_TriAxis": "0.0107", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "5e-04", "p_boot_vs_TriAxis": "0.987"}, {"Model": "LymphoMAP (2025 3-Class TME)", "Category": "Molecular_Standalone", "N": "396", "Events": "125", "df_model": "2", "C_index_OOF": "0.5019", "C_se": "0.0277", "C_lo": "0.4475", "C_hi": "0.5563", "AUC_1yr": "0.5382", "AUC_2yr": "0.5226", "AUC_3yr": "0.5228", "AUC_4yr": "0.5147", "AUC_5yr": "0.5111", "Brier_3yr": "0.135", "Brier_5yr": "0.1627", "AIC": "1151.4", "LRT_p_Adding_TriAxis": "3.015e-06", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "0.0729", "p_boot_vs_TriAxis": "0.0244"}, {"Model": "LGsig-like Proxy (4-Class)", "Category": "Molecular_Standalone", "N": "396", "Events": "125", "df_model": "3", "C_index_OOF": "0.5667", "C_se": "0.0292", "C_lo": "0.5095", "C_hi": "0.6239", "AUC_1yr": "0.5897", "AUC_2yr": "0.5805", "AUC_3yr": "0.5759", "AUC_4yr": "0.6078", "AUC_5yr": "0.6014", "Brier_3yr": "0.1339", "Brier_5yr": "0.1588", "AIC": "1138.9", "LRT_p_Adding_TriAxis": "0.0006495", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "0.0081", "p_boot_vs_TriAxis": "0.78"}, {"Model": "TriAxisScore (Strict Nested-CV)", "Category": "Our_Model_Standalone", "N": "396", "Events": "125", "df_model": "1", "C_index_OOF": "0.5748", "C_se": "0.03", "C_lo": "0.5159", "C_hi": "0.6336", "AUC_1yr": "0.6018", "AUC_2yr": "0.6222", "AUC_3yr": "0.6051", "AUC_4yr": "0.6108", "AUC_5yr": "0.5914", "Brier_3yr": "0.1356", "Brier_5yr": "0.1639", "AIC": "1128.6", "LRT_p_Adding_TriAxis": "", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "", "p_boot_vs_TriAxis": ""}, {"Model": "smIPI (Stage-Modified, 0-4)", "Category": "Clinical_IPI_Family", "N": "396", "Events": "125", "df_model": "1", "C_index_OOF": "0.6865", "C_se": "0.0259", "C_lo": "0.6356", "C_hi": "0.7373", "AUC_1yr": "0.7607", "AUC_2yr": "0.7501", "AUC_3yr": "0.7165", "AUC_4yr": "0.7321", "AUC_5yr": "0.7299", "Brier_3yr": "0.119", "Brier_5yr": "0.1399", "AIC": "1086.7", "LRT_p_Adding_TriAxis": "0.0004481", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1117", "p_boot_vs_TriAxis": "0.00159"}, {"Model": "NCCN-IPI (Stage I/II)", "Category": "Clinical_IPI_Family", "N": "396", "Events": "125", "df_model": "1", "C_index_OOF": "0.7147", "C_se": "0.0242", "C_lo": "0.6673", "C_hi": "0.7622", "AUC_1yr": "0.7542", "AUC_2yr": "0.7228", "AUC_3yr": "0.7", "AUC_4yr": "0.7203", "AUC_5yr": "0.7276", "Brier_3yr": "", "Brier_5yr": "", "AIC": "1050.7", "LRT_p_Adding_TriAxis": "0.0003485", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1399", "p_boot_vs_TriAxis": "0.000106"}, {"Model": "smIPI + COO", "Category": "Combined_Comparator", "N": "396", "Events": "125", "df_model": "3", "C_index_OOF": "0.7136", "C_se": "0.027", "C_lo": "0.6606", "C_hi": "0.7666", "AUC_1yr": "0.7791", "AUC_2yr": "0.7837", "AUC_3yr": "0.7565", "AUC_4yr": "0.781", "AUC_5yr": "0.7754", "Brier_3yr": "0.1132", "Brier_5yr": "0.131", "AIC": "1063.5", "LRT_p_Adding_TriAxis": "0.2664", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1388", "p_boot_vs_TriAxis": "6.88e-06"}, {"Model": "smIPI + LGsig-like Proxy", "Category": "Combined_Comparator", "N": "396", "Events": "125", "df_model": "4", "C_index_OOF": "0.7049", "C_se": "0.0269", "C_lo": "0.6522", "C_hi": "0.7577", "AUC_1yr": "0.7783", "AUC_2yr": "0.7611", "AUC_3yr": "0.7323", "AUC_4yr": "0.7618", "AUC_5yr": "0.7577", "Brier_3yr": "0.1184", "Brier_5yr": "0.1382", "AIC": "1079.6", "LRT_p_Adding_TriAxis": "0.02948", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1302", "p_boot_vs_TriAxis": "4.09e-05"}, {"Model": "smIPI + TriAxis (Nested-CV)", "Category": "Our_Model_Combined", "N": "396", "Events": "125", "df_model": "2", "C_index_OOF": "0.7002", "C_se": "0.0278", "C_lo": "0.6458", "C_hi": "0.7547", "AUC_1yr": "0.7786", "AUC_2yr": "0.7724", "AUC_3yr": "0.741", "AUC_4yr": "0.7608", "AUC_5yr": "0.7619", "Brier_3yr": "0.1169", "Brier_5yr": "0.1358", "AIC": "1076.3", "LRT_p_Adding_TriAxis": "", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1254", "p_boot_vs_TriAxis": "9.3e-05"}, {"Model": "NCCN-IPI + TriAxis (Nested-CV)", "Category": "Our_Model_Combined", "N": "396", "Events": "125", "df_model": "2", "C_index_OOF": "0.7106", "C_se": "0.0265", "C_lo": "0.6587", "C_hi": "0.7625", "AUC_1yr": "0.7758", "AUC_2yr": "0.7512", "AUC_3yr": "0.7198", "AUC_4yr": "0.746", "AUC_5yr": "0.7516", "Brier_3yr": "", "Brier_5yr": "", "AIC": "1040", "LRT_p_Adding_TriAxis": "", "Arena": "Arena5_NestedCV_LimitedStage_smIPI_N396", "DeltaC_TriAxis_minus_Model": "-0.1358", "p_boot_vs_TriAxis": "3.36e-05"}]};
+const MODEL = {"mu_score": -2.3e-05, "sd_score": 0.304938, "cut_low": -0.5316, "cut_high": 0.4389, "coefs": {"M_LDH": 0.1302, "g_MYC_DZ": 0.0825, "g_N1": 0.08188, "g_MCD": 0.06458, "g_ST2": -0.06142, "g_EZB": -0.05506, "E_TME_FMAC_SPP1": 0.04197, "E_IP_Adaptation": 0.04094, "E_TME_LN_Protect": -0.03883, "g_BN2": 0.02557, "g_A53": -0.02135, "E_TME_TEX_Exhaust": -0.01941, "E_ImmuneEscape_MHC": -0.01231, "g_EZB_x_E_TME_LN_Protect": -0.03433, "E_TME_FMAC_SPP1_x_M_LDH": 0.02758, "g_MYC_DZ_x_M_LDH": 0.02627, "E_TME_LN_Protect_x_M_LDH": -0.02332, "g_A53_x_M_LDH": -0.02039, "E_TME_TEX_Exhaust_x_M_LDH": 0.01928, "g_MCD_x_E_TME_FMAC_SPP1": -0.00745, "g_MCD_x_E_IP_Adaptation": 0.00493, "g_MCD_x_M_LDH": -0.0048, "g_MYC_DZ_x_E_ImmuneEscape_MHC": -7e-05}, "m4_ipi_coef": 0.402783, "m4_tri_coef": 0.339285, "H0_grid": [{"t": 0, "h": 0.0}, {"t": 1, "h": 0.03734}, {"t": 2, "h": 0.06367}, {"t": 3, "h": 0.07333}, {"t": 5, "h": 0.11434}]};
+
+const PRESETS = {
+  ezb_low:  { ipi: 1, clin_ldh: "normal", site: "Nodal", E_TME_TEX_Exhaust: -0.4, g_N1: -0.6, g_MYC_DZ: -0.9, g_MCD: -1.1, g_BN2: -0.3, g_A53: -0.4, g_EZB: 1.8, g_ST2: 0.4, M_LDH: -1.0, E_TME_FMAC_SPP1: -0.8, E_IP_Adaptation: -0.6, E_TME_LN_Protect: 1.1, E_ImmuneEscape_MHC: -0.4 },
+  occult:   { ipi: 1, clin_ldh: "normal", site: "Nodal", E_TME_TEX_Exhaust: 0.2,  g_N1: 0.2,  g_MYC_DZ: 0.8,  g_MCD: 0.4,  g_BN2: 0.2,  g_A53: 0.2,  g_EZB: -0.5, g_ST2: -0.3, M_LDH: 1.5, E_TME_FMAC_SPP1: 0.7,  E_IP_Adaptation: 0.1,  E_TME_LN_Protect: -0.6, E_ImmuneEscape_MHC: 0.3 },
+  bulk:     { ipi: 3, clin_ldh: "raised", site: "Nodal", E_TME_TEX_Exhaust: -0.2, g_N1: -0.4, g_MYC_DZ: -0.5, g_MCD: -0.5, g_BN2: 0.0,  g_A53: -0.3, g_EZB: 0.9, g_ST2: 0.6, M_LDH: -1.1, E_TME_FMAC_SPP1: -0.7, E_IP_Adaptation: -0.4, E_TME_LN_Protect: 0.9, E_ImmuneEscape_MHC: -0.2 },
+  conc_hi:  { ipi: 4, clin_ldh: "raised", site: "Nodal", E_TME_TEX_Exhaust: -0.3, g_N1: 1.1,  g_MYC_DZ: 1.6,  g_MCD: 0.9,  g_BN2: 0.4,  g_A53: 0.5,  g_EZB: -1.0, g_ST2: -0.9, M_LDH: 1.8, E_TME_FMAC_SPP1: 1.2,  E_IP_Adaptation: 0.4,  E_TME_LN_Protect: -1.1, E_ImmuneEscape_MHC: 0.2 },
+  ptl:      { ipi: 2, clin_ldh: "raised", site: "IP_Testis", E_TME_TEX_Exhaust: 1.4, g_N1: 0.1, g_MYC_DZ: 0.8, g_MCD: 1.6, g_BN2: -0.2, g_A53: 0.2, g_EZB: -1.7, g_ST2: -0.8, M_LDH: 0.4, E_TME_FMAC_SPP1: 0.6, E_IP_Adaptation: 0.9, E_TME_LN_Protect: -1.2, E_ImmuneEscape_MHC: -0.5 },
+  pcnsl:    { ipi: 3, clin_ldh: "raised", site: "IP_CNS", E_TME_TEX_Exhaust: -0.4, g_N1: 0.2, g_MYC_DZ: 1.1, g_MCD: 1.2, g_BN2: -0.2, g_A53: 0.3, g_EZB: -1.4, g_ST2: -0.8, M_LDH: 0.3, E_TME_FMAC_SPP1: 0.5, E_IP_Adaptation: 1.1, E_TME_LN_Protect: -1.3, E_ImmuneEscape_MHC: 0.4 }
+};
+
+const SLIDER_KEYS = ["g_MYC_DZ", "g_N1", "g_MCD", "g_BN2", "g_A53", "g_EZB", "g_ST2", "M_LDH", "E_TME_FMAC_SPP1", "E_IP_Adaptation", "E_TME_LN_Protect", "E_TME_TEX_Exhaust", "E_ImmuneEscape_MHC"];
+
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  document.getElementById('in-ipi').value = p.ipi;
+  document.getElementById('in-clin-ldh').value = p.clin_ldh;
+  document.getElementById('in-site').value = p.site;
+  SLIDER_KEYS.forEach(k => { document.getElementById('in-' + k).value = p[k]; });
+  recalc();
+}
+
+function recalc() {
+  const ipi = parseFloat(document.getElementById('in-ipi').value);
+  const clinLdh = document.getElementById('in-clin-ldh').value;
+  const site = document.getElementById('in-site').value;
+  document.getElementById('v-ipi').textContent = ipi.toFixed(0);
+
+  const vals = {};
+  SLIDER_KEYS.forEach(k => {
+    const v = parseFloat(document.getElementById('in-' + k).value);
+    vals[k] = v;
+    document.getElementById('v-' + k).textContent = (v >= 0 ? "+" : "") + v.toFixed(2);
+  });
+  const tex = vals["E_TME_TEX_Exhaust"];
+  // Exact 10 second-order interaction terms from locked Hierarchical Ridge Cox model
+  vals["g_EZB_x_E_TME_LN_Protect"]      = vals["g_EZB"] * vals["E_TME_LN_Protect"];
+  vals["E_TME_FMAC_SPP1_x_M_LDH"]       = vals["E_TME_FMAC_SPP1"] * vals["M_LDH"];
+  vals["g_MYC_DZ_x_M_LDH"]              = vals["g_MYC_DZ"] * vals["M_LDH"];
+  vals["E_TME_LN_Protect_x_M_LDH"]      = vals["E_TME_LN_Protect"] * vals["M_LDH"];
+  vals["g_A53_x_M_LDH"]                 = vals["g_A53"] * vals["M_LDH"];
+  vals["E_TME_TEX_Exhaust_x_M_LDH"]     = vals["E_TME_TEX_Exhaust"] * vals["M_LDH"];
+  vals["g_MCD_x_E_TME_FMAC_SPP1"]       = vals["g_MCD"] * vals["E_TME_FMAC_SPP1"];
+  vals["g_MCD_x_E_IP_Adaptation"]       = vals["g_MCD"] * vals["E_IP_Adaptation"];
+  vals["g_MCD_x_M_LDH"]                 = vals["g_MCD"] * vals["M_LDH"];
+  vals["g_MYC_DZ_x_E_ImmuneEscape_MHC"] = vals["g_MYC_DZ"] * vals["E_ImmuneEscape_MHC"];
+
+  let raw_lp = 0;
+  const contribs = [];
+  for (const [k, b] of Object.entries(MODEL.coefs)) {
+    const c = b * vals[k];
+    raw_lp += c;
+    contribs.push({ name: k.replace("_x_", " × "), val: c });
+  }
+  const zScore = (raw_lp - MODEL.mu_score) / MODEL.sd_score;
+
+  // Risk group using exact frozen training OOF cutoffs
+  let riskGrp = "Intermediate Risk", cls = "int";
+  if (zScore < MODEL.cut_low) { riskGrp = "Low Risk"; cls = "low"; }
+  else if (zScore >= MODEL.cut_high) { riskGrp = "High Risk"; cls = "high"; }
+
+  // 2x2 Clinical LDH x LDH-RNA Discordant Class
+  let discLbl = "";
+  if (clinLdh === "normal" && vals.M_LDH < 0) discLbl = "Concordant Low (5y OS ~81.3%)";
+  else if (clinLdh === "normal" && vals.M_LDH >= 0) discLbl = "Occult Metabolic-High (Hidden Risk Alert!)";
+  else if (clinLdh === "raised" && vals.M_LDH < 0) discLbl = "Bulk-Driven High (Intact LN Niche, 5y OS ~68.5%)";
+  else discLbl = "Concordant High (Acidified/FMAC, 5y OS ~53.3%)";
+
+  const banner = document.getElementById('score-banner');
+  banner.className = "score-banner " + cls;
+  document.getElementById('out-score').textContent = (zScore >= 0 ? "+" : "") + zScore.toFixed(2);
+  document.getElementById('out-risk-grp').textContent = riskGrp;
+  document.getElementById('out-disc-lbl').textContent = discLbl;
+
+  // Individualized survival probabilities (M4 vs IPI-only baseline)
+  const hrM4 = Math.exp(MODEL.m4_ipi_coef * ipi + MODEL.m4_tri_coef * zScore);
+  const hrM0 = Math.exp(MODEL.m4_ipi_coef * ipi);
+  const survM4 = MODEL.H0_grid.map(pt => ({ t: pt.t, s: Math.exp(-pt.h * hrM4) * 100 }));
+  const survM0 = MODEL.H0_grid.map(pt => ({ t: pt.t, s: Math.exp(-pt.h * hrM0) * 100 }));
+
+  document.getElementById('out-os1').textContent = survM4[1].s.toFixed(1) + "%";
+  document.getElementById('out-os3').textContent = survM4[3].s.toFixed(1) + "%";
+  document.getElementById('out-os5').textContent = survM4[4].s.toFixed(1) + "%";
+
+  drawSurvSVG(survM4, survM0, cls);
+  drawWaterfallSVG(contribs);
+  renderHints(zScore, riskGrp, clinLdh, site, tex, vals);
+}
+
+function drawSurvSVG(sM4, sM0, cls) {
+  const svg = document.getElementById('svg-surv');
+  const W = 540, H = 215, padL = 48, padR = 20, padT = 18, padB = 34;
+  const x = t => padL + (t / 5) * (W - padL - padR);
+  const y = s => padT + ((100 - s) / 100) * (H - padT - padB);
+  const pathOf = arr => arr.map((p, i) => (i === 0 ? "M" : "L") + x(p.t).toFixed(1) + "," + y(p.s).toFixed(1)).join(" ");
+  const col = cls === "high" ? "#C0392B" : (cls === "low" ? "#2563EB" : "#D97706");
+
+  let grid = "";
+  [0, 25, 50, 75, 100].forEach(v => {
+    grid += `<line x1="${padL}" y1="${y(v)}" x2="${W-padR}" y2="${y(v)}" stroke="#E2E8F0" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${padL-6}" y="${y(v)+4}" text-anchor="end" font-size="10.5" fill="#64748B">${v}%</text>`;
+  });
+  [0, 1, 2, 3, 4, 5].forEach(t => {
+    grid += `<text x="${x(t)}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="#64748B">Yr ${t}</text>`;
+  });
+  const dots = sM4.slice(1).map(p => `<circle cx="${x(p.t)}" cy="${y(p.s)}" r="3.8" fill="${col}"/><text x="${x(p.t)}" y="${y(p.s)-8}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${p.s.toFixed(0)}%</text>`).join("");
+  svg.innerHTML = grid +
+    `<path d="${pathOf(sM0)}" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5,4"/>` +
+    `<path d="${pathOf(sM4)}" fill="none" stroke="${col}" stroke-width="3"/>` + dots +
+    `<rect x="${padL+10}" y="${H-62}" width="12" height="3" fill="${col}"/><text x="${padL+26}" y="${H-57}" font-size="10.5" font-weight="700" fill="${col}">M4: IPI + TriAxisScore</text>` +
+    `<line x1="${padL+10}" y1="${H-44}" x2="${padL+22}" y2="${H-44}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4,3"/><text x="${padL+26}" y="${H-40}" font-size="10.5" fill="#64748B">M0: IPI-Only Baseline</text>`;
+}
+
+function drawWaterfallSVG(contribs) {
+  const svg = document.getElementById('svg-wf');
+  contribs.sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
+  const topC = contribs.slice(0, 10);
+  const W = 540, H = 235, padL = 165, padR = 54, padT = 12, rowH = 21;
+  const maxAbs = Math.max(0.20, ...topC.map(c => Math.abs(c.val)));
+  const zeroX = padL + (W - padL - padR) / 2;
+  const scale = ((W - padL - padR) / 2) / maxAbs;
+
+  let out = `<line x1="${zeroX}" y1="${padT}" x2="${zeroX}" y2="${H-10}" stroke="#64748B" stroke-width="1"/>`;
+  topC.forEach((c, i) => {
+    const yy = padT + i * rowH;
+    const bw = Math.abs(c.val) * scale;
+    const bx = c.val >= 0 ? zeroX : zeroX - bw;
+    const col = c.val >= 0 ? "#C0392B" : "#2563EB";
+    const lblX = c.val >= 0 ? bx + bw + 5 : bx - 5;
+    const anc = c.val >= 0 ? "start" : "end";
+    out += `<text x="${padL-8}" y="${yy+13}" text-anchor="end" font-size="10.5" font-weight="600" fill="#1E293B">${c.name}</text>`;
+    out += `<rect x="${bx.toFixed(1)}" y="${yy+3}" width="${Math.max(1.5, bw).toFixed(1)}" height="13" rx="2.5" fill="${col}" opacity="0.88"/>`;
+    out += `<text x="${lblX.toFixed(1)}" y="${yy+13}" text-anchor="${anc}" font-size="10" font-weight="700" fill="${col}">${(c.val>=0?"+":"") + c.val.toFixed(3)}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+function renderHints(zScore, riskGrp, clinLdh, site, tex, vals) {
+  const box = document.getElementById('out-hints');
+  const msgs = [];
+  if (site === "IP_CNS") {
+    msgs.push(`<div class="alert-box warn"><strong>Immune-Privileged CNS Notice:</strong> R-CHOP survival probabilities do not directly apply to HD-MTX–treated PCNSL. In external <code>GSE34771</code>, 28/30 (93.3%) of PCNSL cases score above the nodal High-Risk cutoff (Wilcoxon p = 2.4&times;10<sup>-8</sup>); ensure CNS-penetrant therapy and PEF-cleaned RNA profiling.</div>`);
+  }
+  if (clinLdh === "normal" && vals.M_LDH >= 0.4) {
+    msgs.push(`<div class="alert-box info"><strong>Occult Metabolic-High Alert:</strong> Despite normal peripheral serum LDH, tumor-intrinsic <code>LDH-RNA</code> is elevated (HR = 1.42 vs. Concordant Low, p = 0.066), reflecting early glycolytic/<code>FMAC</code> microenvironment conversion.</div>`);
+  } else if (clinLdh === "raised" && vals.M_LDH <= -0.4) {
+    msgs.push(`<div class="alert-box good"><strong>Bulk-Driven High-LDH Phenotype:</strong> Despite elevated serum LDH, low <code>LDH-RNA</code> indicates preserved lymph node architectural TME (5-year OS 68.5% vs. 53.3% in Concordant High; HR = 1.59, p = 0.00038).</div>`);
+  }
+  if (riskGrp === "High Risk" || vals.g_MCD >= 0.8 || vals.M_LDH >= 0.8) {
+    msgs.push(`<div class="alert-box warn"><strong>Exploratory Target Vulnerabilities (4,083-Sample Atlas):</strong> High Tri-Axis risk strongly enriches for <strong>BTK/BCR-NF-&kappa;B</strong> (&rho; = +0.312, p = 6.2&times;10<sup>-93</sup>; BTKi / Pola-R-CHP rationale) and <strong>HK2/MCT1 lactate transport</strong> (&rho; = +0.113), while exhibiting depleted <strong>MHC-II &amp; T-cell bispecific substrate</strong> (&rho; = -0.315 / -0.264).</div>`);
+  } else {
+    msgs.push(`<div class="alert-box good"><strong>Favorable Microenvironment Profile:</strong> Preserved MHC-II/LN stroma and lower metabolic acidification favor standard immunochemotherapy efficacy; EZB-enriched profiles align with epigenetic (EZH2) target retention.</div>`);
+  }
+  if (tex >= 0.5) {
+    msgs.push(`<div class="alert-box info"><strong>Exploratory GOYA RCT Signal (Hypothesis-Generating):</strong> Elevated <code>E_TME_TEX_Exhaust</code> showed a nominal OS interaction favoring glycoengineered type-II anti-CD20 <strong>obinutuzumab (GA101)</strong> over rituximab (nominal p<sub>int</sub> = 0.025; within-OS BH-FDR = 0.20; all-16 BH-FDR = 0.40; High-TEX OS HR = 0.58, p = 0.15). Requires prospective validation.</div>`);
+  }
+  box.innerHTML = msgs.join("");
+}
+
+function makeTable(rows, cols, numCols = []) {
+  const th = cols.map(c => `<th class="${numCols.includes(c.k)?'num':''}">${c.l}</th>`).join("");
+  const trs = rows.map(r => "<tr>" + cols.map(c => `<td class="${numCols.includes(c.k)?'num':''}">${r[c.k] ?? "—"}</td>`).join("") + "</tr>").join("");
+  return `<table><thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+
+function initStaticTables() {
+  // 2x2 Quadrants
+  const qMeta = [
+    { cls:"q1", title:"1. Concordant Low", sub:"Normal Serum LDH + Low LDH-RNA" },
+    { cls:"q2", title:"2. Occult Metabolic-High", sub:"Normal Serum LDH + High LDH-RNA (HR=1.42, p=0.066)" },
+    { cls:"q3", title:"3. Bulk-Driven High", sub:"Raised Serum LDH + Low LDH-RNA (Intact LN Niche)" },
+    { cls:"q4", title:"4. Concordant High", sub:"Raised Serum LDH + High LDH-RNA (HR=1.59 vs Bulk, p=3.8e-4)" }
+  ];
+  document.getElementById('quad-container').innerHTML = DATA.axis3_2x2.map((r, i) => `
+    <div class="quad ${qMeta[i].cls}">
+      <div style="font-weight:800;font-size:14.5px;color:var(--navy);">${qMeta[i].title}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">${qMeta[i].sub}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;">
+        <div><strong style="font-size:18px;color:var(--navy);">${r.OS_5yr_pct}%</strong><br><span style="color:var(--muted);">5-Yr OS (n=${r.n})</span></div>
+        <div><strong style="font-size:16px;">${r.pct_LN}% / ${r.pct_FMAC}%</strong><br><span style="color:var(--muted);">LN / FMAC TME</span></div>
+        <div><strong style="font-size:16px;">${r.mean_IPI}</strong><br><span style="color:var(--muted);">Mean IPI (St3/4: ${r.pct_Stage34}%)</span></div>
+      </div>
+    </div>`).join("");
+
+  // Axis 1 combined table
+  const a1Html = "<h3>4-Core Multinomial LG7-RNA</h3>" + makeTable(DATA.axis1_core, [
+    {k:"eval_set",l:"Evaluation Set"},{k:"n",l:"N"},{k:"AUC_MCD",l:"MCD"},{k:"AUC_BN2",l:"BN2"},{k:"AUC_EZB",l:"EZB"},{k:"AUC_ST2",l:"ST2"},{k:"Macro_AUC",l:"Macro"}
+  ], ["n","AUC_MCD","AUC_BN2","AUC_EZB","AUC_ST2","Macro_AUC"]) +
+  "<h3>3 Orthogonal Axes (MYC/DZ, N1, A53)</h3>" + makeTable(DATA.axis1_orth, [
+    {k:"axis",l:"Axis"},{k:"eval_set",l:"Validation Cohort"},{k:"n_pos",l:"Pos"},{k:"AUROC",l:"AUROC"},{k:"CI_lo",l:"95% Lo"},{k:"CI_hi",l:"95% Hi"}
+  ], ["n_pos","AUROC","CI_lo","CI_hi"]);
+  document.getElementById('tbl-axis1').innerHTML = a1Html;
+
+  // Drift & Variance Partitioning
+  document.getElementById('tbl-drift').innerHTML = makeTable(DATA.axis2_drift, [
+    {k:"site_domain",l:"Site"},{k:"n",l:"N"},{k:"LG7_FlipRate_pct",l:"LG7 Flip %"},{k:"LG7_mean_L1_drift",l:"LG7 L1"},{k:"LymphoMAP_FlipRate_pct",l:"LM Flip %"},{k:"COO_FlipRate_pct",l:"COO Flip %"}
+  ], ["n","LG7_FlipRate_pct","LG7_mean_L1_drift","LymphoMAP_FlipRate_pct","COO_FlipRate_pct"]);
+
+  document.getElementById('tbl-vp').innerHTML = makeTable(DATA.axis2_vp.slice(0, 10), [
+    {k:"phenotype",l:"Program"},{k:"R2_Genotype_unique",l:"G-Uniq%"},{k:"R2_Site_unique",l:"Site-Uniq%"},{k:"R2_Shared_G_S",l:"Shared%"},{k:"FDR_Site_given_G",l:"Site FDR"}
+  ], ["R2_Genotype_unique","R2_Site_unique","R2_Shared_G_S","FDR_Site_given_G"]);
+
+  // Validation & M0-M4 Benchmarks
+  document.getElementById('tbl-val6').innerHTML = makeTable(DATA.val_6coh, [
+    {k:"Cohort",l:"Cohort"},{k:"Endpoint",l:"EP"},{k:"N",l:"N"},{k:"HR_per_SD",l:"HR/SD"},{k:"Cox_p",l:"Cox p"},{k:"C_index",l:"C-idx"},{k:"AUC_5yr",l:"5y AUC"}
+  ], ["N","HR_per_SD","Cox_p","C_index","AUC_5yr"]);
+
+  document.getElementById('tbl-m04').innerHTML = makeTable(DATA.bench_m04.filter(r => ["Ext_4_RCHOP_IPI","All_6_RCHOP_IPI","Ext_GSE10846_NCCN_IPI_0to8"].includes(r.Benchmark)), [
+    {k:"Benchmark",l:"Benchmark"},{k:"Model",l:"Model"},{k:"C_index",l:"C-idx"},{k:"Delta_C_vs_M0",l:"&Delta;C"},{k:"AUC_5yr",l:"5y AUC"},{k:"IBS",l:"IBS"}
+  ], ["C_index","Delta_C_vs_M0","AUC_5yr","IBS"]);
+
+  document.getElementById('tbl-inc').innerHTML = makeTable(DATA.bench_inc, [
+    {k:"Benchmark",l:"Benchmark"},{k:"LRT_p_M4_vs_M0",l:"LRT vs M0"},{k:"LRT_p_M4_vs_M2_LGsigProxy",l:"LRT vs Proxy"},{k:"cNRI_vs_M0",l:"cNRI"},{k:"IDI_vs_M0",l:"IDI"}
+  ], ["LRT_p_M4_vs_M0","LRT_p_M4_vs_M2_LGsigProxy","cNRI_vs_M0","IDI_vs_M0"]);
+
+  document.getElementById('tbl-targets').innerHTML = makeTable(DATA.targets, [
+    {k:"Target_Pathway",l:"Target Pathway"},{k:"Mean_LowRisk",l:"Low"},{k:"Mean_HighRisk",l:"High"},{k:"Spearman_rho_TriAxis",l:"&rho;"},{k:"p_value",l:"p-value"}
+  ], ["Mean_LowRisk","Mean_HighRisk","Spearman_rho_TriAxis","p_value"]);
+
+  document.getElementById('tbl-goya').innerHTML = makeTable(DATA.goya_int.slice(0, 8), [
+    {k:"Endpoint",l:"EP"},{k:"Marker",l:"Marker"},{k:"HR_GA101_in_High",l:"HR (Hi)"},{k:"HR_GA101_in_Low",l:"HR (Lo)"},{k:"p_interaction",l:"p_int"},{k:"FDR_within_Endpoint",l:"FDR"}
+  ], ["HR_GA101_in_High","HR_GA101_in_Low","p_interaction","FDR_within_Endpoint"]);
+
+  renderArenaTable();
+  renderCohortTable();
+
+  // Figures Gallery
+  const figs = [
+    { src: "../results/phase2/Fig1_SingleCell_PEF_and_SitePrograms.png", title: "Figure 1. Single-Cell Dissection & PEF Niche Programs", desc: "PCNSL brain UMAP (33,539 cells), 3-site Harmony malignant B integration (64,467 post-QC cells), and PEF-cleaned intrinsic programs." },
+    { src: "../results/phase2/Fig2B_ParenchymaContamination_and_LymphoMAP.png", title: "Figure S1. Site Parenchyma Contamination & LymphoMAP", desc: "18% brain & 12% GI contamination in Top-50 naive site DEGs; 4,083-sample LymphoMAP landscape across anatomic sites and serum LDH." },
+    { src: "../results/phase3/Fig2_Axis1_LG7_RNA_Validation.png", title: "Figure 2. Axis 1 (LG7-RNA) Validation & TCGA Genomics", desc: "0.948 held-out Macro-AUROC, 0.982 external GSE117556 MHG AUROC, TCGA FGA (rho=0.44) & TP53 (AUROC=0.84), and spontaneous IP MCD recovery." },
+    { src: "../results/phase3/Fig3_Axis2_Site_Disentanglement_and_RegionalLN.png", title: "Figure 3. Axis 2 Site Disentanglement, Within-MCD & Regional LN", desc: "Partial variance partitioning (6 site-unique FDR<0.05 programs), Within-MCD organ rewiring (Testis -> 55% TEX, 9% LN), and TCGA-DLBC regional LN B=5,000 permutation test." },
+    { src: "../results/phase3/Fig4_Axis3_LDH_RNA_and_2x2_Discordant.png", title: "Figure 4. Axis 3 (LDH-RNA) & 2×2 Clinical Discordance Survival", desc: "Burden-adjusted HK2/PLIN2/IL7R signature, GSE10846 continuous dose-response, 4-cohort validation, and N=1,061 2×2 KM curves with risk table (68.5% vs 53.3% 5y OS)." },
+    { src: "../results/phase3/Fig5_BiopsyDrift_and_TriAxis_Coupling.png", title: "Figure 5. Biopsy-Site Drift Audit & 13D Tri-Axis Matrix", desc: "24.3% GI flip rate without G_PEF filtering, 13×13 non-redundancy heatmap (N=4,083), platform-anchored site profiles, and M_LDH across LymphGen 7." },
+    { src: "../results/phase4/Fig6_TriAxis_Cox_Model_and_6Cohort_Validation.png", title: "Figure 6. Hierarchical Ridge TriAxisScore & Zero-Refit Validation", desc: "Penalized Ridge Tri-Axis effects (1,000 bootstraps), zero-test-peeking platform-anchored validation across 5 external R-CHOP cohorts (N=1,105, C=0.651, HR=1.77) + PCNSL (93.3% High Risk)." },
+    { src: "../results/phase4/Fig7_Incremental_Benchmark_DCA_GOYA_Translation.png", title: "Figure 7. Zero-Refit Clinical Benchmarks, DCA, Calibration & Targets", desc: "Zero-refit M0–M4 C-index progression (0.708 IPI / 0.776 NCCN-IPI), 3-year DCA & calibration (CITL slope 1.13, Brier 0.139), ENI strata, exploratory GOYA RCT, and 4,083-sample target landscape." },
+    { src: "../results/phase4/Fig8_Comprehensive_Model_Comparison_IPI_COO_LymphGen.png", title: "Figure 8. Strictly-External & Nested-CV Head-to-Head Leaderboard", desc: "Zero-overlap external IPI-family arenas (N=971 & N=230, NCCN-IPI+TriAxis C=0.767) and strict nested-CV Ridge DNA-LymphGen-7 benchmark (N=555, C=0.719)." }
+  ];
+  document.getElementById('fig-grid').innerHTML = figs.map(f => `
+    <div class="fig-card" onclick="openLightbox('${f.src}')">
+      <img src="${f.src}" alt="${f.title}" loading="lazy">
+      <div class="fc-body"><div class="fc-title">${f.title}</div><div class="fc-desc">${f.desc}</div></div>
+    </div>`).join("");
+}
+
+function renderArenaTable() {
+  const ar = document.getElementById('arena-select').value;
+  const rows = DATA.all_comp.filter(r => r.Arena === ar).sort((a, b) => parseFloat(b.C_index_OOF) - parseFloat(a.C_index_OOF));
+  document.getElementById('tbl-arena').innerHTML = makeTable(rows, [
+    {k:"Model",l:"Prognostic Model"},{k:"Category",l:"Group"},{k:"N",l:"N"},{k:"df_model",l:"df"},
+    {k:"C_index_OOF",l:"OOF C-idx"},{k:"AUC_1yr",l:"1y AUC"},{k:"AUC_3yr",l:"3y AUC"},{k:"AUC_5yr",l:"5y AUC"},
+    {k:"Brier_5yr",l:"5y Brier"},{k:"AIC",l:"AIC"},{k:"LRT_p_Adding_TriAxis",l:"LRT (+TriAxis)"}
+  ], ["N","df_model","C_index_OOF","AUC_1yr","AUC_3yr","AUC_5yr","Brier_5yr","AIC","LRT_p_Adding_TriAxis"]);
+}
+
+function renderCohortTable() {
+  const q = (document.getElementById('coh-search').value || "").toLowerCase();
+  const rows = DATA.cohorts.filter(r => (r.cohort + " " + r.Modality + " " + r.Platform).toLowerCase().includes(q));
+  document.getElementById('tbl-cohorts').innerHTML = makeTable(rows, [
+    {k:"cohort",l:"Cohort"},{k:"Modality",l:"Modality"},{k:"Platform",l:"Platform"},{k:"N_pure_DLBCL",l:"Pure DLBCL"},
+    {k:"N_RCHOP",l:"R-CHOP"},{k:"N_OS",l:"OS N"},{k:"Events_OS",l:"Deaths"},{k:"Med_FU_yr",l:"Med FU (yr)"},
+    {k:"With_LG7",l:"LG7"},{k:"With_Site",l:"Site"},{k:"With_LDH",l:"LDH"},{k:"With_IPI",l:"IPI"}
+  ], ["N_pure_DLBCL","N_RCHOP","N_OS","Events_OS","Med_FU_yr","With_LG7","With_Site","With_LDH","With_IPI"]);
+}
+
+function openLightbox(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+initStaticTables();
+recalc();
+</script>
+</body>
+</html>

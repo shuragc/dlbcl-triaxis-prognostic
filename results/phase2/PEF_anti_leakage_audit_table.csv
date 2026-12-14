@@ -1,0 +1,203 @@
+gene,in_old_pef,organs_old,in_tme_sigs,f_pcnsl_par,f_pcnsl_malig,f_pcnsl_tnk,f_pcnsl_myel,f_pcnsl_vasc,nodal_ct_max,nodal_ct_which,lm_nodal_med_logTPM
+PLP1,TRUE,CNS_Brain_scRNA_Empirical;CNS_Brain_Canonical,FALSE,0.435,0.0126,0.0138,0.0124,0.0435,6e-04,B cells,0.409
+CLDN11,TRUE,CNS_Brain_scRNA_Empirical;CNS_Brain_Canonical;Testis_Parenchyma_Canonical,FALSE,0.2402,0.0031,0.0041,0.0037,0.1957,0.0023,B cells,1.051
+SOX2-OT,TRUE,CNS_Brain_scRNA_Empirical,FALSE,0.199,0.0038,0.0027,0.0044,0,0.0294,Plasma cells,1.628
+CRYAB,TRUE,CNS_Brain_scRNA_Empirical,FALSE,0.2459,0.006,0.0055,0.0079,0.0217,0.0034,TFH,1.304
+ACR,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,T cells CD4,0
+ACRV1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.168
+ACTL7A,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+ACTL7B,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+AGR2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.25
+AGR3,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+AKAP4,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.143
+ALDH1L1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0108,B cells,0.652
+AMH,TRUE,Testis_Parenchyma_Canonical,FALSE,0,3e-04,2e-04,0,0,0.0217,Others,2.639
+APLN,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.001,Tregs,1.241
+APOA1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0.0021,0.0021,0.0022,0.0021,0,0.0435,Others,0.363
+APOA4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+APOB,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.222
+AQP4,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.208
+ATP1A2,TRUE,CNS_Brain_Canonical,FALSE,7e-04,0,1e-04,0,0,0.0053,Monocytes and Macrophages,0.833
+ATP1B2,TRUE,CNS_Brain_Canonical,FALSE,0.0014,1e-04,1e-04,0,0,0.0035,Monocytes and Macrophages,0.716
+ATP4A,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,6e-04,B cells,0.358
+ATP4B,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+BCAN,TRUE,CNS_Brain_Canonical,FALSE,0.0021,1e-04,3e-04,2e-04,0,0.0073,B cells,0.37
+BCAS1,TRUE,CNS_Brain_Canonical,FALSE,0.022,6e-04,7e-04,2e-04,0,0.036,Tregs,1.131
+CA1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.276
+CA4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0096,B cells,0.554
+CABYR,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,0,4e-04,0,0,0.0141,Monocytes and Macrophages,2.094
+CALB1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0116,B cells,0.18
+CALB2,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0
+CAMK2A,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.618
+CCDC42,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,2e-04,2e-04,0,0.0029,B cells,0.512
+CCK,TRUE,CNS_Brain_Canonical,FALSE,0.0014,0,6e-04,0,0,0,"",0
+CDH17,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0088,Monocytes and Macrophages,0.584
+CDX2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,3e-04,T cells CD4,0
+CEACAM5,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.211
+CEACAM6,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0035,Monocytes and Macrophages,0.149
+CEACAM7,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+CHGA,TRUE,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+CHGB,TRUE,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,FALSE,7e-04,3e-04,2e-04,7e-04,0,0.0271,TFH,1.347
+CLCA1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.283
+CLDN18,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.261
+CRISP2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.112
+CSPG4,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.014,B cells,1.908
+CYP11A1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0047,NK cells,0
+CYP17A1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,T cells CD4,0.209
+DAZL,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0018,Monocytes and Macrophages,0.8
+DCX,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.141
+DDX4,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.622
+DEFA5,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+DEFA6,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+DMC1,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,0.0024,0.0031,0.0016,0,0.021,B cells,2.091
+DMRT1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.266
+DNAH8,TRUE,Testis_Parenchyma_Canonical,FALSE,0,7e-04,5e-04,5e-04,0,0.0504,Tregs,1.299
+DUOX2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0018,Monocytes and Macrophages,0.487
+DUOXA2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+EPCAM,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0.0028,0.0021,7e-04,0.0012,0,0.0784,Plasma cells,0.982
+ERMN,TRUE,CNS_Brain_Canonical,FALSE,0.0661,0.0032,0.0021,0.003,0,0.0217,Others,2.435
+FA2H,TRUE,CNS_Brain_Canonical,FALSE,0.01,0.0018,8e-04,9e-04,0,0.0392,Plasma cells,0.598
+FABP1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.311
+FABP2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.298
+FCGBP,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,1e-04,3e-04,0,0,0.021,B cells,0.522
+FSHR,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.219
+FSIP2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,1e-04,2e-04,0,0,7e-04,T cells CD8,0.281
+GAD1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0239,B cells,0.713
+GAD2,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.19
+GAP43,TRUE,CNS_Brain_Canonical,FALSE,0.0021,0,4e-04,0,0,0.0034,TFH,0.303
+GAPDHS,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0047,NK cells,0.491
+GAST,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+GATA4,TRUE,Testis_Parenchyma_Canonical,FALSE,0,9e-04,2e-04,2e-04,0,0.0422,B cells,0
+GFAP,TRUE,CNS_Brain_Canonical,FALSE,0.0185,0.0016,0.002,0.003,0,0,"",0.252
+GIF,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+GKN1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+GKN2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+GPA33,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0288,Tregs,0.731
+GPR17,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,6e-04,B cells,0.101
+GRIA1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.428
+GRIA2,TRUE,CNS_Brain_Canonical,FALSE,0.0028,1e-04,1e-04,0,0,0,"",0.472
+GRIN1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0435,Others,0.311
+GUCY2C,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0.005,0.0087,0.0044,0.0047,0,0.0634,B cells,0.46
+HORMAD1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,3e-04,0,0,0,0.0023,B cells,2.704
+HORMAD2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,9e-04,B cells,0.408
+HPCA,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,5e-04,T cells CD8,0.23
+HSD3B2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.356
+INHA,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+INHBB,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,T cells CD4,1.847
+INSL3,TRUE,Testis_Parenchyma_Canonical,FALSE,0.0014,0.0016,0.004,0.0037,0.0217,0.0103,Tregs,1.643
+IZUMO1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,2e-04,T cells CD8,0.423
+KCNQ2,TRUE,CNS_Brain_Canonical,FALSE,0,3e-04,2e-04,0,0,0.0041,Tregs,0.063
+KRT18,TRUE,Testis_Parenchyma_Canonical;GI_Gastric_Epithelium_Canonical,FALSE,7e-04,0.0012,6e-04,0.0019,0.0217,0.098,Plasma cells,2.173
+KRT19,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.482
+KRT20,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+KRT8,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,7e-04,2e-04,2e-04,0,0.0294,Plasma cells,2.163
+LDHC,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0217,Others,0.247
+LGALS4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,3e-04,2e-04,0,0.0041,B cells,0.239
+LGR5,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.368
+LHCGR,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.165
+LIPF,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.307
+MAEL,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,1e-04,2e-04,0,0.016,B cells,0.497
+MAG,TRUE,CNS_Brain_Canonical,FALSE,0.1095,0.001,0.0015,9e-04,0,0.0435,Others,0.464
+MAP2,TRUE,CNS_Brain_Canonical,FALSE,0,0,1e-04,2e-04,0,0.0034,TFH,1.375
+MEIOB,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+MOBP,TRUE,CNS_Brain_Canonical,FALSE,0.027,9e-04,5e-04,5e-04,0,0,"",0.512
+MOG,TRUE,CNS_Brain_Canonical,FALSE,0.0434,1e-04,6e-04,2e-04,0,0,"",0
+MUC13,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.588
+MUC17,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.169
+MUC2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+MUC5AC,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+MUC6,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0098,Plasma cells,0
+MYT1L,TRUE,CNS_Brain_Canonical,FALSE,0,0,3e-04,0,0,0,"",0.722
+NCAN,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,2e-04,T cells CD8,0.144
+NEFH,TRUE,CNS_Brain_Canonical,FALSE,0.0043,0.0013,0.0025,0.0019,0,0.0388,Monocytes and Macrophages,1.51
+NEFL,TRUE,CNS_Brain_Canonical,FALSE,0.0014,4e-04,6e-04,5e-04,0,0.0224,T cells CD4,0.184
+NEFM,TRUE,CNS_Brain_Canonical,FALSE,0.0028,3e-04,1e-04,2e-04,0,0.0031,T cells CD4,0.493
+NKX2-2,TRUE,CNS_Brain_Canonical,FALSE,0.005,0,1e-04,0,0,0,"",0
+NOXO1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0029,B cells,0.553
+NPY,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0
+NR5A1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0098,Plasma cells,0.19
+NRGN,TRUE,CNS_Brain_Canonical,FALSE,7e-04,6e-04,9e-04,0.0016,0,0.0935,Monocytes and Macrophages,3.038
+OAZ3,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,0.0012,6e-04,5e-04,0,0.0196,Plasma cells,0.779
+ODF1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.001,Tregs,0
+OLFM4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.184
+OLIG1,TRUE,CNS_Brain_Canonical,FALSE,0.0355,3e-04,5e-04,0,0,0.0088,Monocytes and Macrophages,0
+OLIG2,TRUE,CNS_Brain_Canonical,FALSE,0.0149,0,1e-04,5e-04,0,0,"",0
+OPALIN,TRUE,CNS_Brain_Canonical,FALSE,0.0021,0,1e-04,0,0,0,"",0.183
+PCP4,TRUE,CNS_Brain_Canonical,FALSE,7e-04,1e-04,2e-04,2e-04,0,0,"",0
+PDGFRA,TRUE,CNS_Brain_Canonical,FALSE,0.005,3e-04,1e-04,5e-04,0,0.0035,Monocytes and Macrophages,3.434
+PDYN,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.173
+PENK,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0034,TFH,0.782
+PGA3,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0088,Monocytes and Macrophages,0
+PGA4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+PGA5,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0.0018,Monocytes and Macrophages,0
+PGC,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.333
+PGK2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+PIWIL1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,1e-04,3e-04,2e-04,0,0,"",0
+PIWIL2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,1e-04,2e-04,0,0,0.0011,T cells CD8,0.843
+PRM1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+PRM2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+PRSS2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,1e-04,0,2e-04,0,0.0294,Plasma cells,0
+PTPRZ1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.359
+RBFOX3,TRUE,CNS_Brain_Canonical,FALSE,0,1e-04,1e-04,2e-04,0,0.0026,T cells CD8,0.52
+REG1A,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.421
+REG1B,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+REG3A,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.337
+REG4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,3e-04,0,0,0.0355,B cells,0.369
+ROPN1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.253
+SCG2,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.938
+SCN1A,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.225
+SCN2A,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0565,B cells,0.849
+SI,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.347
+SLC17A7,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0047,NK cells,1.14
+SLC1A2,TRUE,CNS_Brain_Canonical,FALSE,0.0014,3e-04,2e-04,2e-04,0,0.0494,Monocytes and Macrophages,0.975
+SLC26A9,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.518
+SLC2A2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,3e-04,B cells,0.127
+SLC5A1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.381
+SMCP,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+SNAP25,TRUE,CNS_Brain_Canonical,FALSE,0,3e-04,7e-04,5e-04,0,0.0034,TFH,1.127
+SOX10,TRUE,CNS_Brain_Canonical,FALSE,0.01,1e-04,2e-04,2e-04,0,2e-04,T cells CD8,0.117
+SOX9,TRUE,CNS_Brain_Canonical;Testis_Parenchyma_Canonical,FALSE,0.0028,1e-04,0,2e-04,0,0.001,Tregs,1.011
+SPACA1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+SPAG6,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,2e-04,2e-04,0,0.0094,NK cells,0.607
+SPATA18,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,0.0016,9e-04,0.0012,0,0.0143,B cells,1.575
+SPATA6,TRUE,Testis_Parenchyma_Canonical,FALSE,0.0043,1e-04,2e-04,9e-04,0,0.0652,Others,2.055
+SPEM1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+SPINK1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.284
+SPINK4,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+SPO11,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+SST,TRUE,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+STAR,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,1e-04,2e-04,0,0,0.0018,Monocytes and Macrophages,0.935
+STMN2,TRUE,CNS_Brain_Canonical,FALSE,0,1e-04,5e-04,0,0,0,"",0.164
+SUN5,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+SYCP1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.373
+SYCP2,TRUE,Testis_Parenchyma_Canonical,FALSE,0.0028,7e-04,0.0023,0.0012,0,0.0217,Others,2.66
+SYCP3,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,0.0012,0.002,0.0014,0,0.0032,B cells,1.033
+SYN1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0.0106,Monocytes and Macrophages,0.373
+SYP,TRUE,CNS_Brain_Canonical,FALSE,0.0021,0.0016,6e-04,0.0016,0,0.0294,Plasma cells,1.574
+SYT1,TRUE,CNS_Brain_Canonical,FALSE,7e-04,3e-04,1e-04,2e-04,0,0.002,B cells,0.952
+TAC1,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0
+TDRD1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0217,Others,0.646
+TDRD6,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0194,Monocytes and Macrophages,0.589
+TDRD9,TRUE,Testis_Parenchyma_Canonical,FALSE,0,1e-04,4e-04,2e-04,0,0.0047,NK cells,1.339
+TEX11,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,3e-04,T cells CD4,0.548
+TEX14,TRUE,Testis_Parenchyma_Canonical,FALSE,7e-04,3e-04,3e-04,7e-04,0,0.0106,Monocytes and Macrophages,1.226
+TEX15,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.242
+TF,TRUE,CNS_Brain_Canonical,FALSE,0.1158,0.0018,0.0013,0.0026,0,0.0018,Monocytes and Macrophages,0.472
+TFF1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+TFF2,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0
+TFF3,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0.0043,3e-04,0,0,0,0.0026,B cells,0
+THEG,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.241
+TNP1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+TNP2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.261
+TNR,TRUE,CNS_Brain_Canonical,FALSE,7e-04,1e-04,1e-04,2e-04,0,6e-04,B cells,0.483
+TSSK1B,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0.078
+TSSK2,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",0
+TSSK6,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0.0017,B cells,2.106
+TTR,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0
+TUBB3,TRUE,CNS_Brain_Canonical,FALSE,0,0.0022,0.003,0.0014,0,0.0192,B cells,0.708
+VIL1,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,1e-04,1e-04,2e-04,0,6e-04,B cells,0.246
+VIP,TRUE,CNS_Brain_Canonical,FALSE,0,0,0,0,0,0,"",0.423
+VSNL1,TRUE,CNS_Brain_Canonical,FALSE,0.0064,0.0134,0.006,0.0044,0,3e-04,B cells,0.457
+WT1,TRUE,Testis_Parenchyma_Canonical,FALSE,0,0,0,0,0,0,"",1.18
+ZG16,TRUE,GI_Gastric_Epithelium_Canonical,FALSE,0,0,0,0,0,0,"",0.114
+ZPBP,TRUE,Testis_Parenchyma_Canonical,FALSE,0,4e-04,0,0,0,0.0098,Plasma cells,0.927

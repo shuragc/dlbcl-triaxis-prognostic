@@ -1,0 +1,203 @@
+gene,organs,max_delta_log2,frac_nodal_dlbcl,f_pcnsl_myel,f_pcnsl_vasc,nodal_ct_max,nodal_ct_which,lm_nodal_med_logTPM,f_pcnsl_myel.x,f_pcnsl_vasc.x,nodal_ct_max.x,nodal_ct_which.x,lm_nodal_med_logTPM.x,f_pcnsl_myel.y,f_pcnsl_vasc.y,nodal_ct_max.y,nodal_ct_which.y,lm_nodal_med_logTPM.y
+PLP1,CNS_Brain_scRNA_Empirical;CNS_Brain_Canonical,6.1292,1e-04,,,,,,0,0,6e-04,B cells,0.409,0.0124,0.0435,6e-04,B cells,0.409
+CLDN11,CNS_Brain_scRNA_Empirical;CNS_Brain_Canonical;Testis_Parenchyma_Canonical,6.065,6e-04,0.0037,0.1957,0.0023,B cells,1.051,,,,,,,,,,
+SOX2-OT,CNS_Brain_scRNA_Empirical,5.8005,0.0056,,,,,,0,0,0.0294,Plasma cells,1.628,0.0044,0,0.0294,Plasma cells,1.628
+CRYAB,CNS_Brain_scRNA_Empirical,5.7249,1e-04,,,,,,0,0,0.0034,TFH,1.304,0.0079,0.0217,0.0034,TFH,1.304
+ACR,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,T cells CD4,0,0,0,3e-04,T cells CD4,0
+ACRV1,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.168,0,0,3e-04,B cells,0.168
+ACTL7A,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+ACTL7B,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+AGR2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.25,0,0,0,"",0.25
+AGR3,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+AKAP4,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.143,0,0,0,"",0.143
+ALDH1L1,CNS_Brain_Canonical,,0.0028,,,,,,0,0,0.0108,B cells,0.652,0,0,0.0108,B cells,0.652
+AMH,Testis_Parenchyma_Canonical,,0.0047,,,,,,0,0,0.0217,Others,2.639,0,0,0.0217,Others,2.639
+APLN,CNS_Brain_Canonical,,1e-04,,,,,,0,0,0.001,Tregs,1.241,0,0,0.001,Tregs,1.241
+APOA1,GI_Gastric_Epithelium_Canonical,,0.0105,,,,,,0,0,0.0435,Others,0.363,0.0021,0,0.0435,Others,0.363
+APOA4,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+APOB,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.222,0,0,0,"",0.222
+AQP4,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.208,0,0,0,"",0.208
+ATP1A2,CNS_Brain_Canonical,,2e-04,,,,,,0,0,0.0053,Monocytes and Macrophages,0.833,0,0,0.0053,Monocytes and Macrophages,0.833
+ATP1B2,CNS_Brain_Canonical,,0.0015,,,,,,0,0,0.0035,Monocytes and Macrophages,0.716,0,0,0.0035,Monocytes and Macrophages,0.716
+ATP4A,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,6e-04,B cells,0.358,0,0,6e-04,B cells,0.358
+ATP4B,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+BCAN,CNS_Brain_Canonical,,0.0017,,,,,,0,0,0.0073,B cells,0.37,2e-04,0,0.0073,B cells,0.37
+BCAS1,CNS_Brain_Canonical,,0.0099,,,,,,0,0,0.036,Tregs,1.131,2e-04,0,0.036,Tregs,1.131
+CA1,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.276,0,0,3e-04,B cells,0.276
+CA4,GI_Gastric_Epithelium_Canonical,,0.0023,,,,,,0,0,0.0096,B cells,0.554,0,0,0.0096,B cells,0.554
+CABYR,Testis_Parenchyma_Canonical,,0.0015,,,,,,0,0,0.0141,Monocytes and Macrophages,2.094,0,0,0.0141,Monocytes and Macrophages,2.094
+CALB1,CNS_Brain_Canonical,,0.003,,,,,,0,0,0.0116,B cells,0.18,0,0,0.0116,B cells,0.18
+CALB2,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+CAMK2A,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.618,0,0,0,"",0.618
+CCDC42,Testis_Parenchyma_Canonical,,0.0017,,,,,,0,0,0.0029,B cells,0.512,2e-04,0,0.0029,B cells,0.512
+CCK,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+CDH17,GI_Gastric_Epithelium_Canonical,,4e-04,,,,,,0,0,0.0088,Monocytes and Macrophages,0.584,0,0,0.0088,Monocytes and Macrophages,0.584
+CDX2,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,3e-04,T cells CD4,0,0,0,3e-04,T cells CD4,0
+CEACAM5,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.211,0,0,0,"",0.211
+CEACAM6,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,0.0035,Monocytes and Macrophages,0.149,0,0,0.0035,Monocytes and Macrophages,0.149
+CEACAM7,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+CHGA,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+CHGB,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,,0.0079,,,,,,0,0,0.0271,TFH,1.347,7e-04,0,0.0271,TFH,1.347
+CLCA1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.283,0,0,0,"",0.283
+CLDN18,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.261,0,0,0,"",0.261
+CRISP2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.112,0,0,0,"",0.112
+CSPG4,CNS_Brain_Canonical,,0.0035,,,,,,0,0,0.014,B cells,1.908,0,0,0.014,B cells,1.908
+CYP11A1,Testis_Parenchyma_Canonical,,3e-04,,,,,,0,0,0.0047,NK cells,0,0,0,0.0047,NK cells,0
+CYP17A1,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,T cells CD4,0.209,0,0,3e-04,T cells CD4,0.209
+DAZL,Testis_Parenchyma_Canonical,,5e-04,,,,,,0,0,0.0018,Monocytes and Macrophages,0.8,0,0,0.0018,Monocytes and Macrophages,0.8
+DCX,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.141,0,0,0,"",0.141
+DDX4,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.622,0,0,0,"",0.622
+DEFA5,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+DEFA6,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+DMC1,Testis_Parenchyma_Canonical,,0.0063,,,,,,0,0,0.021,B cells,2.091,0.0016,0,0.021,B cells,2.091
+DMRT1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.266,0,0,0,"",0.266
+DNAH8,Testis_Parenchyma_Canonical,,0.0042,,,,,,0,0,0.0504,Tregs,1.299,5e-04,0,0.0504,Tregs,1.299
+DUOX2,GI_Gastric_Epithelium_Canonical,,2e-04,,,,,,0,0,0.0018,Monocytes and Macrophages,0.487,0,0,0.0018,Monocytes and Macrophages,0.487
+DUOXA2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+EPCAM,GI_Gastric_Epithelium_Canonical,,0.01,,,,,,0,0,0.0784,Plasma cells,0.982,0.0012,0,0.0784,Plasma cells,0.982
+ERMN,CNS_Brain_Canonical,,0.0031,,,,,,0,0,0.0217,Others,2.435,0.003,0,0.0217,Others,2.435
+FA2H,CNS_Brain_Canonical,,0.0083,,,,,,0,0,0.0392,Plasma cells,0.598,9e-04,0,0.0392,Plasma cells,0.598
+FABP1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.311,0,0,0,"",0.311
+FABP2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.298,0,0,0,"",0.298
+FCGBP,GI_Gastric_Epithelium_Canonical,,0.0125,,,,,,0,0,0.021,B cells,0.522,0,0,0.021,B cells,0.522
+FSHR,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.219,0,0,3e-04,B cells,0.219
+FSIP2,Testis_Parenchyma_Canonical,,6e-04,,,,,,0,0,7e-04,T cells CD8,0.281,0,0,7e-04,T cells CD8,0.281
+GAD1,CNS_Brain_Canonical,,0.0059,,,,,,0,0,0.0239,B cells,0.713,0,0,0.0239,B cells,0.713
+GAD2,CNS_Brain_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.19,0,0,3e-04,B cells,0.19
+GAP43,CNS_Brain_Canonical,,6e-04,,,,,,0,0,0.0034,TFH,0.303,0,0,0.0034,TFH,0.303
+GAPDHS,Testis_Parenchyma_Canonical,,6e-04,,,,,,0,0,0.0047,NK cells,0.491,0,0,0.0047,NK cells,0.491
+GAST,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+GATA4,Testis_Parenchyma_Canonical,,0.0102,,,,,,0,0,0.0422,B cells,0,2e-04,0,0.0422,B cells,0
+GFAP,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.252,0.003,0,0,"",0.252
+GIF,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+GKN1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+GKN2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+GPA33,GI_Gastric_Epithelium_Canonical,,0.0125,,,,,,0,0,0.0288,Tregs,0.731,0,0,0.0288,Tregs,0.731
+GPR17,CNS_Brain_Canonical,,1e-04,,,,,,0,0,6e-04,B cells,0.101,0,0,6e-04,B cells,0.101
+GRIA1,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.428,0,0,0,"",0.428
+GRIA2,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.472,0,0,0,"",0.472
+GRIN1,CNS_Brain_Canonical,,9e-04,,,,,,0,0,0.0435,Others,0.311,0,0,0.0435,Others,0.311
+GUCY2C,GI_Gastric_Epithelium_Canonical,,0.0155,,,,,,0,0,0.0634,B cells,0.46,0.0047,0,0.0634,B cells,0.46
+HORMAD1,Testis_Parenchyma_Canonical,,6e-04,,,,,,0,0,0.0023,B cells,2.704,0,0,0.0023,B cells,2.704
+HORMAD2,Testis_Parenchyma_Canonical,,3e-04,,,,,,0,0,9e-04,B cells,0.408,0,0,9e-04,B cells,0.408
+HPCA,CNS_Brain_Canonical,,3e-04,,,,,,0,0,5e-04,T cells CD8,0.23,0,0,5e-04,T cells CD8,0.23
+HSD3B2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.356,0,0,0,"",0.356
+INHA,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+INHBB,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,T cells CD4,1.847,0,0,3e-04,T cells CD4,1.847
+INSL3,Testis_Parenchyma_Canonical,,0.0045,,,,,,0,0,0.0103,Tregs,1.643,0.0037,0.0217,0.0103,Tregs,1.643
+IZUMO1,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,2e-04,T cells CD8,0.423,0,0,2e-04,T cells CD8,0.423
+KCNQ2,CNS_Brain_Canonical,,0.0015,,,,,,0,0,0.0041,Tregs,0.063,0,0,0.0041,Tregs,0.063
+KRT18,Testis_Parenchyma_Canonical;GI_Gastric_Epithelium_Canonical,,0.0197,,,,,,0,0,0.098,Plasma cells,2.173,0.0019,0.0217,0.098,Plasma cells,2.173
+KRT19,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.482,0,0,0,"",0.482
+KRT20,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+KRT8,GI_Gastric_Epithelium_Canonical,,0.0019,,,,,,0,0,0.0294,Plasma cells,2.163,2e-04,0,0.0294,Plasma cells,2.163
+LDHC,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,0.0217,Others,0.247,0,0,0.0217,Others,0.247
+LGALS4,GI_Gastric_Epithelium_Canonical,,0.002,,,,,,0,0,0.0041,B cells,0.239,2e-04,0,0.0041,B cells,0.239
+LGR5,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.368,0,0,0,"",0.368
+LHCGR,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.165,0,0,0,"",0.165
+LIPF,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.307,0,0,0,"",0.307
+MAEL,Testis_Parenchyma_Canonical,,0.004,,,,,,0,0,0.016,B cells,0.497,2e-04,0,0.016,B cells,0.497
+MAG,CNS_Brain_Canonical,,0.0111,,,,,,0,0,0.0435,Others,0.464,9e-04,0,0.0435,Others,0.464
+MAP2,CNS_Brain_Canonical,,5e-04,,,,,,0,0,0.0034,TFH,1.375,2e-04,0,0.0034,TFH,1.375
+MEIOB,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+MOBP,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.512,5e-04,0,0,"",0.512
+MOG,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,2e-04,0,0,"",0
+MUC13,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.588,0,0,0,"",0.588
+MUC17,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.169,0,0,0,"",0.169
+MUC2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+MUC5AC,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+MUC6,GI_Gastric_Epithelium_Canonical,,8e-04,,,,,,0,0,0.0098,Plasma cells,0,0,0,0.0098,Plasma cells,0
+MYT1L,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.722,0,0,0,"",0.722
+NCAN,CNS_Brain_Canonical,,1e-04,,,,,,0,0,2e-04,T cells CD8,0.144,0,0,2e-04,T cells CD8,0.144
+NEFH,CNS_Brain_Canonical,,0.0062,,,,,,0,0,0.0388,Monocytes and Macrophages,1.51,0.0019,0,0.0388,Monocytes and Macrophages,1.51
+NEFL,CNS_Brain_Canonical,,0.0054,,,,,,0,0,0.0224,T cells CD4,0.184,5e-04,0,0.0224,T cells CD4,0.184
+NEFM,CNS_Brain_Canonical,,8e-04,,,,,,0,0,0.0031,T cells CD4,0.493,2e-04,0,0.0031,T cells CD4,0.493
+NKX2-2,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+NOXO1,GI_Gastric_Epithelium_Canonical,,0.0015,,,,,,0,0,0.0029,B cells,0.553,0,0,0.0029,B cells,0.553
+NPY,CNS_Brain_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0,0,0,3e-04,B cells,0
+NR5A1,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,0.0098,Plasma cells,0.19,0,0,0.0098,Plasma cells,0.19
+NRGN,CNS_Brain_Canonical,,0.0072,,,,,,0,0,0.0935,Monocytes and Macrophages,3.038,0.0016,0,0.0935,Monocytes and Macrophages,3.038
+OAZ3,Testis_Parenchyma_Canonical,,0.0048,,,,,,0,0,0.0196,Plasma cells,0.779,5e-04,0,0.0196,Plasma cells,0.779
+ODF1,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,0.001,Tregs,0,0,0,0.001,Tregs,0
+OLFM4,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.184,0,0,0,"",0.184
+OLIG1,CNS_Brain_Canonical,,3e-04,,,,,,0,0,0.0088,Monocytes and Macrophages,0,0,0,0.0088,Monocytes and Macrophages,0
+OLIG2,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,5e-04,0,0,"",0
+OPALIN,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.183,0,0,0,"",0.183
+PCP4,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,2e-04,0,0,"",0
+PDGFRA,CNS_Brain_Canonical,,2e-04,,,,,,0,0,0.0035,Monocytes and Macrophages,3.434,5e-04,0,0.0035,Monocytes and Macrophages,3.434
+PDYN,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.173,0,0,0,"",0.173
+PENK,CNS_Brain_Canonical,,2e-04,,,,,,0,0,0.0034,TFH,0.782,0,0,0.0034,TFH,0.782
+PGA3,GI_Gastric_Epithelium_Canonical,,3e-04,,,,,,0,0,0.0088,Monocytes and Macrophages,0,0,0,0.0088,Monocytes and Macrophages,0
+PGA4,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+PGA5,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,0.0018,Monocytes and Macrophages,0,0,0,0.0018,Monocytes and Macrophages,0
+PGC,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.333,0,0,0,"",0.333
+PGK2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+PIWIL1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,2e-04,0,0,"",0
+PIWIL2,Testis_Parenchyma_Canonical,,6e-04,,,,,,0,0,0.0011,T cells CD8,0.843,0,0,0.0011,T cells CD8,0.843
+PRM1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+PRM2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+PRSS2,GI_Gastric_Epithelium_Canonical,,0.0073,,,,,,0,0,0.0294,Plasma cells,0,2e-04,0,0.0294,Plasma cells,0
+PTPRZ1,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.359,0,0,0,"",0.359
+RBFOX3,CNS_Brain_Canonical,,0.001,,,,,,0,0,0.0026,T cells CD8,0.52,2e-04,0,0.0026,T cells CD8,0.52
+REG1A,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.421,0,0,0,"",0.421
+REG1B,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+REG3A,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.337,0,0,0,"",0.337
+REG4,GI_Gastric_Epithelium_Canonical,,0.0191,,,,,,0,0,0.0355,B cells,0.369,0,0,0.0355,B cells,0.369
+ROPN1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.253,0,0,0,"",0.253
+SCG2,CNS_Brain_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.938,0,0,3e-04,B cells,0.938
+SCN1A,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.225,0,0,0,"",0.225
+SCN2A,CNS_Brain_Canonical,,0.0138,,,,,,0,0,0.0565,B cells,0.849,0,0,0.0565,B cells,0.849
+SI,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.347,0,0,0,"",0.347
+SLC17A7,CNS_Brain_Canonical,,3e-04,,,,,,0,0,0.0047,NK cells,1.14,0,0,0.0047,NK cells,1.14
+SLC1A2,CNS_Brain_Canonical,,0.0026,,,,,,0,0,0.0494,Monocytes and Macrophages,0.975,2e-04,0,0.0494,Monocytes and Macrophages,0.975
+SLC26A9,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.518,0,0,0,"",0.518
+SLC2A2,GI_Gastric_Epithelium_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.127,0,0,3e-04,B cells,0.127
+SLC5A1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.381,0,0,0,"",0.381
+SMCP,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SNAP25,CNS_Brain_Canonical,,2e-04,,,,,,0,0,0.0034,TFH,1.127,5e-04,0,0.0034,TFH,1.127
+SOX10,CNS_Brain_Canonical,,1e-04,,,,,,0,0,2e-04,T cells CD8,0.117,2e-04,0,2e-04,T cells CD8,0.117
+SOX9,CNS_Brain_Canonical;Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,0.001,Tregs,1.011,2e-04,0,0.001,Tregs,1.011
+SPACA1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SPAG6,Testis_Parenchyma_Canonical,,0.0024,,,,,,0,0,0.0094,NK cells,0.607,2e-04,0,0.0094,NK cells,0.607
+SPATA18,Testis_Parenchyma_Canonical,,0.0035,,,,,,0,0,0.0143,B cells,1.575,0.0012,0,0.0143,B cells,1.575
+SPATA6,Testis_Parenchyma_Canonical,,0.0065,,,,,,0,0,0.0652,Others,2.055,9e-04,0,0.0652,Others,2.055
+SPEM1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SPINK1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.284,0,0,0,"",0.284
+SPINK4,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SPO11,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SST,CNS_Brain_Canonical;GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+STAR,Testis_Parenchyma_Canonical,,2e-04,,,,,,0,0,0.0018,Monocytes and Macrophages,0.935,0,0,0.0018,Monocytes and Macrophages,0.935
+STMN2,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.164,0,0,0,"",0.164
+SUN5,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+SYCP1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.373,0,0,0,"",0.373
+SYCP2,Testis_Parenchyma_Canonical,,0.0099,,,,,,0,0,0.0217,Others,2.66,0.0012,0,0.0217,Others,2.66
+SYCP3,Testis_Parenchyma_Canonical,,0.0015,,,,,,0,0,0.0032,B cells,1.033,0.0014,0,0.0032,B cells,1.033
+SYN1,CNS_Brain_Canonical,,7e-04,,,,,,0,0,0.0106,Monocytes and Macrophages,0.373,0,0,0.0106,Monocytes and Macrophages,0.373
+SYP,CNS_Brain_Canonical,,0.0102,,,,,,0,0,0.0294,Plasma cells,1.574,0.0016,0,0.0294,Plasma cells,1.574
+SYT1,CNS_Brain_Canonical,,5e-04,,,,,,0,0,0.002,B cells,0.952,2e-04,0,0.002,B cells,0.952
+TAC1,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TDRD1,Testis_Parenchyma_Canonical,,2e-04,,,,,,0,0,0.0217,Others,0.646,0,0,0.0217,Others,0.646
+TDRD6,Testis_Parenchyma_Canonical,,8e-04,,,,,,0,0,0.0194,Monocytes and Macrophages,0.589,0,0,0.0194,Monocytes and Macrophages,0.589
+TDRD9,Testis_Parenchyma_Canonical,,6e-04,,,,,,0,0,0.0047,NK cells,1.339,2e-04,0,0.0047,NK cells,1.339
+TEX11,Testis_Parenchyma_Canonical,,1e-04,,,,,,0,0,3e-04,T cells CD4,0.548,0,0,3e-04,T cells CD4,0.548
+TEX14,Testis_Parenchyma_Canonical,,0.0031,,,,,,0,0,0.0106,Monocytes and Macrophages,1.226,7e-04,0,0.0106,Monocytes and Macrophages,1.226
+TEX15,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.242,0,0,0,"",0.242
+TF,CNS_Brain_Canonical,,1e-04,,,,,,0,0,0.0018,Monocytes and Macrophages,0.472,0.0026,0,0.0018,Monocytes and Macrophages,0.472
+TFF1,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TFF2,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TFF3,GI_Gastric_Epithelium_Canonical,,6e-04,,,,,,0,0,0.0026,B cells,0,0,0,0.0026,B cells,0
+THEG,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.241,0,0,0,"",0.241
+TNP1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TNP2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.261,0,0,0,"",0.261
+TNR,CNS_Brain_Canonical,,1e-04,,,,,,0,0,6e-04,B cells,0.483,2e-04,0,6e-04,B cells,0.483
+TSSK1B,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0.078,0,0,0,"",0.078
+TSSK2,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TSSK6,Testis_Parenchyma_Canonical,,7e-04,,,,,,0,0,0.0017,B cells,2.106,0,0,0.0017,B cells,2.106
+TTR,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0,0,0,0,"",0
+TUBB3,CNS_Brain_Canonical,,0.0061,,,,,,0,0,0.0192,B cells,0.708,0.0014,0,0.0192,B cells,0.708
+VIL1,GI_Gastric_Epithelium_Canonical,,3e-04,,,,,,0,0,6e-04,B cells,0.246,2e-04,0,6e-04,B cells,0.246
+VIP,CNS_Brain_Canonical,,0,,,,,,0,0,0,"",0.423,0,0,0,"",0.423
+VSNL1,CNS_Brain_Canonical,,1e-04,,,,,,0,0,3e-04,B cells,0.457,0.0044,0,3e-04,B cells,0.457
+WT1,Testis_Parenchyma_Canonical,,0,,,,,,0,0,0,"",1.18,0,0,0,"",1.18
+ZG16,GI_Gastric_Epithelium_Canonical,,0,,,,,,0,0,0,"",0.114,0,0,0,"",0.114
+ZPBP,Testis_Parenchyma_Canonical,,0.001,,,,,,0,0,0.0098,Plasma cells,0.927,0,0,0.0098,Plasma cells,0.927

@@ -1,0 +1,11 @@
+Mode,quintile,n,pred_3yr_risk,obs_3yr_risk,obs_lo,obs_hi
+Strict Zero-Refit (Train Baseline),Q1,195,0.1104,0.0526,0.018,0.086
+Strict Zero-Refit (Train Baseline),Q2,194,0.1822,0.135,0.0822,0.1847
+Strict Zero-Refit (Train Baseline),Q3,194,0.2562,0.1388,0.0859,0.1887
+Strict Zero-Refit (Train Baseline),Q4,194,0.353,0.2255,0.1621,0.2841
+Strict Zero-Refit (Train Baseline),Q5,194,0.5528,0.4855,0.4072,0.5534
+Frozen Slopes + CITL Baseline,Q1,195,0.0706,0.0796,0.0379,0.1195
+Frozen Slopes + CITL Baseline,Q2,194,0.1166,0.0921,0.0471,0.135
+Frozen Slopes + CITL Baseline,Q3,194,0.1689,0.1266,0.0779,0.1727
+Frozen Slopes + CITL Baseline,Q4,194,0.2467,0.2575,0.1884,0.3207
+Frozen Slopes + CITL Baseline,Q5,194,0.4483,0.4843,0.4063,0.5521

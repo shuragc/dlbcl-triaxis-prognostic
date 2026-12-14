@@ -1,0 +1,4 @@
+sc_site,Mod_Glycolysis_Lactate,Mod_MYC_DarkZone,Mod_BCR_NFkB_MCD,Mod_MHC_I_Presentation,Mod_MHC_II_Presentation,Mod_Immune_Evasion_LR,n_cells
+Nodal_DLBCL,0.2837,-0.0779,-0.1024,0.2304,0.5794,0.0399,3353
+PCNSL_Brain,0.1446,0.0427,-0.1913,0.7229,0.2738,-0.0109,3590
+CNS_CSF,0.1969,0.0353,-0.2848,-0.2089,-0.2685,-0.2223,1345

@@ -1,0 +1,16 @@
+cohort,modality,n_genes,n_samples,n_clin_aligned,p01,median,p99,na_pct,output_rds
+TCGA-DLBC,GDC_RNAseq_log2CPM,30812,48,48,-5.469,-0.535,8.714,0,data_processed/expression_clean/TCGA-DLBC_log2expr.rds
+CTSP-DLBCL1,GDC_RNAseq_log2CPM,34056,44,44,-5.493,-1.076,8.437,0,data_processed/expression_clean/CTSP-DLBCL1_log2expr.rds
+NCICCR-DLBCL,GDC_RNAseq_log2CPM,31459,481,481,-5.539,-0.447,8.615,0,data_processed/expression_clean/NCICCR-DLBCL_log2expr.rds
+GSE125966,GEO_RNAseq_log2CPM,20476,553,553,-4.827,2.426,9.186,0,data_processed/expression_clean/GSE125966_log2expr.rds
+GSE181063,GEO_GPL14951,20817,1047,1047,7.412,10.243,15.446,0,data_processed/expression_clean/GSE181063_log2expr.rds
+GSE117556,GEO_GPL14951,20817,928,928,7.412,10.256,15.443,0,data_processed/expression_clean/GSE117556_log2expr.rds
+GSE10846,GEO_GPL570,21755,414,414,1.632,7.935,14.42,0,data_processed/expression_clean/GSE10846_log2expr.rds
+GSE87371,GEO_GPL570,21755,203,203,1.037,3.492,12.152,0,data_processed/expression_clean/GSE87371_log2expr.rds
+GSE98588,GEO_GPL23432,12237,137,137,2.988,5.122,11.822,0,data_processed/expression_clean/GSE98588_log2expr.rds
+GSE23501,GEO_GPL570,21755,69,69,1.953,7.878,14.673,0,data_processed/expression_clean/GSE23501_log2expr.rds
+GSE10524,GEO_GPL570,21755,40,40,1.433,7.717,14.322,0,data_processed/expression_clean/GSE10524_log2expr.rds
+GSE61578,GEO_GPL570,21755,26,26,2.233,4.873,11.671,0,data_processed/expression_clean/GSE61578_log2expr.rds
+GSE11392,GEO_GPL6848,19595,43,43,-6.644,0.082,5.137,1.784,data_processed/expression_clean/GSE11392_log2expr.rds
+GSE34771,GEO_GPL570,21755,34,34,1.85,7.934,14.34,0,data_processed/expression_clean/GSE34771_log2expr.rds
+GSE182362,GEO_GPL17077,32080,16,16,2.261,8.109,14.96,0,data_processed/expression_clean/GSE182362_log2expr.rds

@@ -1,0 +1,12 @@
+cohort,contrast,n_site,n_nodal,n_genes_tested,n_sig_up_raw,pef_in_top50_up,pef_pct_top50_up,pef_in_top100_up,pef_pct_top100_up,pef_in_sig_up,pef_pct_sig_up,top5_pef_contaminants
+GSE10524,IP_CNS_vs_Nodal,9,15,21755,16,9,18,17,17,5,31.2,"GFAP,PLP1,SOX2-OT,TF,CLDN11"
+GSE10524,IP_Testis_vs_Nodal,16,15,21755,209,4,8,4,4,7,3.3,"CLDN11,VSNL1,WT1,STAR"
+GSE61578,IP_CNS_vs_Nodal,15,5,21755,31,9,18,13,13,0,0,"TF,GFAP,PLP1,CRYAB,CLDN11"
+GSE61578,IP_Testis_vs_Nodal,6,5,21755,3,3,6,7,7,0,0,"CLDN11,STAR,VSNL1"
+GSE11392,IP_CNS_vs_Nodal,14,11,19230,0,3,6,4,4,0,0,"SOX2-OT,OLIG1,PLP1"
+GSE11392,GI_Mucosa_vs_Nodal,6,11,19325,0,1,2,1,1,0,0,RBFOX3
+GSE11392,Other_Extranodal_vs_Nodal,10,11,19355,0,1,2,4,4,0,0,ATP4A
+TCGA-DLBC,GI_Mucosa_vs_Nodal,8,25,30812,76,6,12,10,10,1,1.3,"KRT19,PGC,AGR2,TFF2,MUC5AC"
+TCGA-DLBC,Other_Extranodal_vs_Nodal,10,25,30812,0,0,0,2,2,0,0,""
+GSE23501,GI_Mucosa_vs_Nodal,7,55,21755,1,0,0,2,2,0,0,""
+GSE23501,Other_Extranodal_vs_Nodal,6,55,21755,11,2,4,4,4,0,0,"CA1,TAC1"

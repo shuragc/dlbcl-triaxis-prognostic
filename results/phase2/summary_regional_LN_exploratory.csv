@@ -1,0 +1,3 @@
+ln_depth,n,pct_FMAC,pct_LN,pct_TEX,mean_Glyc,mean_Hypox,mean_Str1,mean_CD8E
+Superficial_LN,20,25,45,30,0.896,0.606,0.833,0.703
+Deep_LN,5,0,40,60,0.871,0.643,0.808,0.731

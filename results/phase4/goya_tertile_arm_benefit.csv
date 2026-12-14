@@ -1,0 +1,7 @@
+Endpoint,RiskGroup,N,Events,HR_GA101_vs_R,HR_lo,HR_hi,p_val
+PFS,Low Risk,99,17,0.945,0.364,2.455,0.907
+PFS,Intermediate Risk,248,62,0.984,0.598,1.62,0.949
+PFS,High Risk,206,73,0.791,0.499,1.254,0.319
+OS,Low Risk,99,8,0.509,0.121,2.146,0.357
+OS,Intermediate Risk,248,39,1.008,0.537,1.891,0.981
+OS,High Risk,206,53,1.136,0.657,1.966,0.648

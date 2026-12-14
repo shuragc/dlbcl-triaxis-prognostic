@@ -1,0 +1,39 @@
+# Secrets & environment variables
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+
+# Python / R caches
+__pycache__/
+*.pyc
+.venv/
+.Rhistory
+.RData
+.Rproj.user/
+
+# Large raw public datasets (downloadable via scripts from GEO / NCI GDC; ~3.8 GB)
+data_raw/
+data_audit/
+
+# Large intermediate expression matrices & single-cell Seurat RDS objects (~950 MB)
+data_processed/expression/
+data_processed/expression_clean/*.rds
+data_processed/expression_clean/*.tsv.gz
+data_processed/singlecell/*.rds
+!data_processed/singlecell/sc_tme_signature_genes.rds
+data_processed/singlecell/pcnsl_parenchyma_enrichment_all_genes.csv
+
+# Private editorial correspondence & unsubmitted manuscript draft (avoid iThenticate self-match)
+manuscript/Cover_Letter_Blood.md
+manuscript/01_manuscript_draft.md

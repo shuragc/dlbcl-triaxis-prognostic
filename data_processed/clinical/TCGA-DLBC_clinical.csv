@@ -1,0 +1,59 @@
+cohort,sample_id,patient_id,platform,modality,diagnosis_clean,include_main_dlbcl,treatment_raw,is_rchop_like,os_time_years,os_event,pfs_time_years,pfs_event,age,sex,stage,ipi,coo,lymphgen_raw,lymphgen_7,hmrn_class,chapuy_cluster,site_raw,site_domain,ln_region_group,num_extranodal,eni_group,ldh_binary,ldh_ratio,ldh_nccn_bin,qc_notes,dbl_hit_call,ipi_stage_high,ipi_eni_high
+TCGA-DLBC,TCGA-FA-A6HN,TCGA-FA-A6HN,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.1588,1,,,73,Male,"","",Unclassified,ST2,ST2,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,"","",,"","",NEG,,
+TCGA-DLBC,TCGA-GS-A9U4,TCGA-GS-A9U4,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.0705,1,,,27,"","","","","","","","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,"","",,"","",,,
+TCGA-DLBC,TCGA-FF-8062,TCGA-FF-8062,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.859,0,,,60,Female,Stage I,1,GCB,Other,Other,"","",Thyroid gland,Other_Extranodal,"",,0-1,raised,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GS-A9TU,TCGA-GS-A9TU,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,10.6694,0,,,45,"",Stage II,"","","","","","",Lymph nodes of inguinal region or leg,Nodal,Superficial_Inguinal,,"","",,"","",,,
+TCGA-DLBC,TCGA-GS-6634,TCGA-GS-6634,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-FF-A7CX,TCGA-FF-A7CX,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.0541,0,,,46,Male,Stage IV,3,ABC,ST2,ST2,"","","Connective, subcutaneous and other soft tissues of head, face, and neck",Other_Extranodal,"",,>=2,raised,,"","",NEG,1,1
+TCGA-DLBC,TCGA-G8-6907,TCGA-G8-6907,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.629,1,,,57,Female,III/IV,"",GCB,Other,Other,"","",Ovary,Other_Extranodal,"",,0-1,raised,,"","",NEG,1,0
+TCGA-DLBC,TCGA-GS-A9TQ,TCGA-GS-A9TQ,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.6886,0,,,69,Female,Stage II,1,GCB,EZB,EZB-MYC+,"","",Lymph nodes of inguinal region or leg,Nodal,Superficial_Inguinal,,0-1,normal,,"","",POS,0,0
+TCGA-DLBC,TCGA-GS-6633,TCGA-GS-6633,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-GS-A9TX,TCGA-GS-A9TX,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,3.7591,0,,,37,Male,Stage I,0,GCB,Other,Other,"","",Lymph nodes of inguinal region or leg,Nodal,Superficial_Inguinal,,0-1,normal,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GR-A4D9,TCGA-GR-A4D9,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,4.7611,0,,,66,Female,Stage IV,3,ABC,EZB,EZB-MYC-,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,>=2,normal,,"","",NEG,1,1
+TCGA-DLBC,TCGA-FA-A6HO,TCGA-FA-A6HO,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,0,,,58,Female,"","",ABC,A53,A53,"","",Intra-abdominal lymph nodes,Nodal,Deep_Abdominal,,"","",,"","",NEG,,
+TCGA-DLBC,TCGA-GS-A9TY,TCGA-GS-A9TY,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,7.1622,0,,,82,"",Stage I,"","","","","","",Lymph nodes of axilla or arm,Nodal,Superficial_Axilla,,"","",,"","",,,
+TCGA-DLBC,TCGA-GR-7351,TCGA-GR-7351,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,12.5339,0,,,56,"",Stage I,"","","","","","",Thyroid gland,Other_Extranodal,"",,"","",,"","",,,
+TCGA-DLBC,TCGA-G8-6909,TCGA-G8-6909,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,9.7276,1,,,67,Male,Stage III,"",GCB,Other,Other,"","",Intrathoracic lymph nodes,Nodal,Deep_Thoracic,,0-1,"",,"","",NEG,1,0
+TCGA-DLBC,TCGA-VB-A8QN,TCGA-VB-A8QN,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0,0,,,55,Male,Stage III,"",GCB,BN2,BN2,"","","Stomach, NOS",GI_Mucosa,"",,"","",,"","",NEG,1,
+TCGA-DLBC,TCGA-FA-A86F,TCGA-FA-A86F,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.514,0,,,64,Female,Stage III,"",Unclassified,Other,Other,"","",Lymph nodes of axilla or arm,Nodal,Superficial_Axilla,,"","",,"","",NEG,1,
+TCGA-DLBC,TCGA-GR-7353,TCGA-GR-7353,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,8.167,0,,,36,"",Stage II,"","","","","","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,"","",,"","",,,
+TCGA-DLBC,TCGA-FF-8061,TCGA-FF-8061,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.2779,0,,,42,Male,Stage II,1,GCB,ST2,ST2,"","","Small intestine, NOS",GI_Mucosa,"",,0-1,raised,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GS-6631,TCGA-GS-6631,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-GZ-6638,TCGA-GZ-6638,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-FM-8000,TCGA-FM-8000,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.6612,0,,,70,Female,Stage II,"",GCB,EZB,EZB-MYC-,"","","Colon, NOS",GI_Mucosa,"",,>=2,raised,,"","",NEG,0,1
+TCGA-DLBC,TCGA-G8-6325,TCGA-G8-6325,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,4.3285,0,,,69,Male,Stage IV,"",GCB,Other,Other,"","",Intra-abdominal lymph nodes,Nodal,Deep_Abdominal,,0-1,"",,"","",NEG,1,0
+TCGA-DLBC,TCGA-GS-A9TZ,TCGA-GS-A9TZ,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.0945,0,,,51,Male,Stage II,"",GCB,ST2,ST2,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-FF-A7CQ,TCGA-FF-A7CQ,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.8159,0,,,74,Male,Stage IV,5,ABC,MCD,MCD,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,>=2,raised,,"","",NEG,1,1
+TCGA-DLBC,TCGA-FF-A7CR,TCGA-FF-A7CR,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.8569,1,,,61,Male,III/IV,4,ABC,MCD,MCD,"","","Skin, NOS",Other_Extranodal,"",,>=2,raised,,"","",NEG,1,1
+TCGA-DLBC,TCGA-FF-8047,TCGA-FF-8047,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.345,0,,,38,"",Stage II,"","","","","","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,"","",,"","",,,
+TCGA-DLBC,TCGA-G8-6906,TCGA-G8-6906,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,17.5907,1,,,58,Male,"","",GCB,EZB,EZB-MYC-,"","",Not Reported,"","",,0-1,raised,,"","",NEG,,0
+TCGA-DLBC,TCGA-FA-A7Q1,TCGA-FA-A7Q1,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.679,1,,,61,Female,Stage I,"",GCB,BN2,BN2,"","",Specified parts of peritoneum,Other_Extranodal,"",,"","",,"","",POS,0,
+TCGA-DLBC,TCGA-FA-A4BB,TCGA-FA-A4BB,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.3614,0,,,67,Male,Stage IV,"",Unclassified,BN2,BN2,"","",Lymph nodes of axilla or arm,Nodal,Superficial_Axilla,,>=2,"",,"","",NEG,1,1
+TCGA-DLBC,TCGA-FF-A7CW,TCGA-FF-A7CW,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.1656,0,,,72,Male,Stage II,2,ABC,Other,Other,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,0-1,raised,,"","",NEG,0,0
+TCGA-DLBC,TCGA-FF-8041,TCGA-FF-8041,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.9596,0,,,28,Female,Stage I,"",GCB,BN2,BN2,"","",Anterior mediastinum,Nodal,Deep_Thoracic,,"",raised,,"","",NEG,0,
+TCGA-DLBC,TCGA-GS-6632,TCGA-GS-6632,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-RQ-A68N,TCGA-RQ-A68N,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.1574,0,,,63,Male,"","",ABC,MCD/A53,Composite,"","",Brain stem,IP_CNS,"",,>=2,"",,"","",NEG,,1
+TCGA-DLBC,TCGA-GS-A9TW,TCGA-GS-A9TW,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,4.4271,0,,,23,Female,Stage II,0,GCB,ST2,ST2,"","",Lymph nodes of axilla or arm,Nodal,Superficial_Axilla,,0-1,normal,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GS-A9TT,TCGA-GS-A9TT,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,3.1841,0,,,70,"",Stage IV,"","","","","","","Testis, NOS",IP_Testis,"",,"","",,"","",,,
+TCGA-DLBC,TCGA-G8-6914,TCGA-G8-6914,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,0,,,67,Male,III/IV,"",GCB,Other,Other,"","",Not Reported,"","",,"","",,"","",NEG,1,
+TCGA-DLBC,TCGA-GZ-6637,TCGA-GZ-6637,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-GZ-6640,TCGA-GZ-6640,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-RQ-AAAT,TCGA-RQ-AAAT,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.0465,0,,,63,Female,"","",GCB,A53,A53,"","","Cerebellum, NOS",IP_CNS,"",,0-1,"",,"","",NEG,,0
+TCGA-DLBC,TCGA-FF-8046,TCGA-FF-8046,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.0561,0,,,51,Male,Stage II,"",GCB,Other,Other,"","",Submandibular gland,GI_Mucosa,"",,"",raised,,"","",POS,0,
+TCGA-DLBC,TCGA-G8-6324,TCGA-G8-6324,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,3.4278,1,,,43,Female,Stage IV,1,ABC,N1,N1,"","",Intra-abdominal lymph nodes,Nodal,Deep_Abdominal,,0-1,normal,,"","",NEG,1,0
+TCGA-DLBC,TCGA-FA-8693,TCGA-FA-8693,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.3614,0,,,75,Male,Stage I,"",GCB,ST2,ST2,"","","Stomach, NOS",GI_Mucosa,"",,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-FA-A4XK,TCGA-FA-A4XK,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.9384,1,,,40,Male,Stage II,"",ABC,Other,Other,"","",Jejunum,GI_Mucosa,"",,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-FF-8043,TCGA-FF-8043,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.642,0,,,70,Female,Stage II,2,GCB,Other,Other,"","","Colon, NOS",GI_Mucosa,"",,0-1,raised,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GR-A4D6,TCGA-GR-A4D6,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,3.6523,0,,,54,Female,Stage I,0,GCB,Other,Other,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,0-1,normal,,"","",NEG,0,0
+TCGA-DLBC,TCGA-GS-6630,TCGA-GS-6630,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-GS-A9TV,TCGA-GS-A9TV,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.9986,0,,,40,Female,Stage II,"",GCB,Other,Other,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-GR-A4D4,TCGA-GR-A4D4,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,4.3285,0,,,57,Female,Stage IV,3,GCB,Other,Other,"","","Connective, subcutaneous and other soft tissues, NOS",Other_Extranodal,"",,>=2,normal,,"","",NEG,1,1
+TCGA-DLBC,TCGA-GS-6629,TCGA-GS-6629,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-RQ-A6JB,TCGA-RQ-A6JB,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,0.0027,0,,,62,Female,"","",GCB,EZB,EZB-MYC-,"","",Bones of skull and face and associated joints,Other_Extranodal,"",,>=2,"",,"","",NEG,,1
+TCGA-DLBC,TCGA-FA-A82F,TCGA-FA-A82F,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.1691,0,,,48,Female,Stage II,"",Unclassified,MCD/A53,Composite,"","","Small intestine, NOS",GI_Mucosa,"",,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-FA-A7DS,TCGA-FA-A7DS,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,1.9685,0,,,54,Female,Stage II,"",ABC,MCD,MCD,"","","Breast, NOS",Other_Extranodal,"",,0-1,"",,"","",NEG,0,0
+TCGA-DLBC,TCGA-FF-8042,TCGA-FF-8042,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,2.59,0,,,57,Female,Stage II,"",Unclassified,Other,Other,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,"",raised,,"","",POS,0,
+TCGA-DLBC,TCGA-GZ-6639,TCGA-GZ-6639,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,,,,,,"","","","","","","","","","","",,"","",,"","",,,
+TCGA-DLBC,TCGA-GR-A4D5,TCGA-GR-A4D5,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,3.5565,0,,,46,Female,Stage IV,3,Unclassified,Other,Other,"","","Lymph nodes of head, face and neck",Nodal,Superficial_HeadNeck,,>=2,raised,,"","",NEG,1,1
+TCGA-DLBC,TCGA-G8-6326,TCGA-G8-6326,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,5.8344,0,,,52,Male,Stage IV,3,GCB,Other,Other,"","",Specified parts of peritoneum,Other_Extranodal,"",,>=2,raised,,"","",NEG,1,1
+TCGA-DLBC,TCGA-GS-A9U3,TCGA-GS-A9U3,GDC_STAR_RNAseq,Bulk_RNAseq,DLBCL,TRUE,"",,9.2923,0,,,77,"",Stage III,"","","","","","",Lymph nodes of inguinal region or leg,Nodal,Superficial_Inguinal,,"","",,"","",,,

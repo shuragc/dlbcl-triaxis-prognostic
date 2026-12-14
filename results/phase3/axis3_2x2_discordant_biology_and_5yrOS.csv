@@ -1,0 +1,5 @@
+disc_4grp,n,events,pct_Stage34,mean_IPI,pct_FMAC,pct_LN,pct_TEX,mean_Glyc,mean_MYC,mean_Str1,mean_CD8Exh,OS_5yr_pct
+1_Concordant_Low,309,81,37.7,1.2,24.3,46,29.8,0.53,0.45,0.567,0.405,81.3
+2_Occult_Metabolic_High,133,43,51.5,1.41,33.1,32.3,34.6,0.559,0.518,0.543,0.389,79.7
+3_Bulk_Driven_High,209,82,63.2,2.49,22.5,46.4,31.1,0.518,0.432,0.553,0.375,68.5
+4_Concordant_High,410,214,75.4,2.86,34.9,35.6,29.5,0.534,0.477,0.505,0.34,53.3

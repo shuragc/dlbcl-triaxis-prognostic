@@ -1,0 +1,9 @@
+Target_Pathway,Mean_LowRisk,Mean_IntRisk,Mean_HighRisk,Diff_High_vs_Low,Spearman_rho_TriAxis,p_value
+BTK / BCR-NF-kB (BTKi / Pola),-0.164,-0.037,0.157,0.321,0.312,6.18e-93
+HK2 / MCT1-Lactate (Metabolic),-0.068,0.008,0.045,0.113,0.113,4.1e-13
+BCL2 / Apoptosis (Venetoclax),0.003,0.013,-0.014,-0.017,0.001,0.954
+EZH2 / Epigenetic (GCB Axis),0.114,-0.055,-0.039,-0.153,-0.091,1.03e-08
+CD19 / CD20 Surface (CAR-T),0.178,-0.035,-0.105,-0.284,-0.126,6.52e-16
+Checkpoint Axis (PD-1 / TIM-3),0.056,0.13,-0.158,-0.214,-0.153,7.05e-23
+Bispecific T-Engager Substrate,0.144,0.173,-0.261,-0.405,-0.264,3.67e-66
+MHC-II / Antigen Presentation,0.241,0.095,-0.267,-0.508,-0.315,1.17e-94

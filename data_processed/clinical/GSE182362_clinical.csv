@@ -1,0 +1,17 @@
+﻿cohort,sample_id,patient_id,platform,modality,diagnosis_clean,include_main_dlbcl,treatment_raw,is_rchop_like,os_time_years,os_event,pfs_time_years,pfs_event,age,sex,stage,ipi,coo,lymphgen_raw,lymphgen_7,hmrn_class,chapuy_cluster,site_raw,site_domain,ln_region_group,num_extranodal,eni_group,ldh_binary,ldh_ratio,ldh_nccn_bin,qc_notes
+GSE182362,GSM5527575,"gastric DLBCL, case 1 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527576,"gastric DLBCL, case 2 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527577,"gastric DLBCL, case 3 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527578,"gastric DLBCL, case 4 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527579,"gastric DLBCL, case 5 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527580,"gastric DLBCL, case 6 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527581,"gastric DLBCL, case 7 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527582,"gastric DLBCL, case 8 resistant to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527583,"gastric DLBCL, case 1 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527584,"gastric DLBCL, case 2 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527585,"gastric DLBCL, case 3 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527586,"gastric DLBCL, case 4 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527587,"gastric DLBCL, case 5 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527588,"gastric DLBCL, case 6 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527589,"gastric DLBCL, case 7 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only
+GSE182362,GSM5527590,"gastric DLBCL, case 8 sensitive to HPET",GPL17077,Agilent_GPL17077,Primary gastric DLBCL,True,,,,,,,,,,,,,,,,stomach,GI_Mucosa,,,,,,,GPL17077_pretreatment_patient_biopsies_only

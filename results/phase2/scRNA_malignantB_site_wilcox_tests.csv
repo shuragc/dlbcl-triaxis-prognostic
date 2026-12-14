@@ -1,0 +1,13 @@
+program,comparison,mean_target,mean_nodal,diff,wilcox_p,fdr
+Mod_Glycolysis_Lactate,PCNSL_Brain_vs_Nodal,0.1446,0.2837,-0.1391,1.704e-61,2.272e-61
+Mod_Glycolysis_Lactate,CNS_CSF_vs_Nodal,0.1969,0.2837,-0.0868,5.276e-17,5.276e-17
+Mod_MYC_DarkZone,PCNSL_Brain_vs_Nodal,0.0427,-0.0779,0.1206,0,0
+Mod_MYC_DarkZone,CNS_CSF_vs_Nodal,0.0353,-0.0779,0.1132,0,0
+Mod_BCR_NFkB_MCD,PCNSL_Brain_vs_Nodal,-0.1913,-0.1024,-0.0889,1.223e-40,1.468e-40
+Mod_BCR_NFkB_MCD,CNS_CSF_vs_Nodal,-0.2848,-0.1024,-0.1824,6.946e-105,1.191e-104
+Mod_MHC_I_Presentation,PCNSL_Brain_vs_Nodal,0.7229,0.2304,0.4925,0,0
+Mod_MHC_I_Presentation,CNS_CSF_vs_Nodal,-0.2089,0.2304,-0.4392,2.514e-136,5.028e-136
+Mod_MHC_II_Presentation,PCNSL_Brain_vs_Nodal,0.2738,0.5794,-0.3056,1.04e-68,1.56e-68
+Mod_MHC_II_Presentation,CNS_CSF_vs_Nodal,-0.2685,0.5794,-0.8479,2.271e-196,5.45e-196
+Mod_Immune_Evasion_LR,PCNSL_Brain_vs_Nodal,-0.0109,0.0399,-0.0507,2.723e-18,2.971e-18
+Mod_Immune_Evasion_LR,CNS_CSF_vs_Nodal,-0.2223,0.0399,-0.2621,0,0
