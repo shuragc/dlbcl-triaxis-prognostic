@@ -34,6 +34,7 @@ data_processed/singlecell/*.rds
 !data_processed/singlecell/sc_tme_signature_genes.rds
 data_processed/singlecell/pcnsl_parenchyma_enrichment_all_genes.csv
 
-# Private editorial correspondence & unsubmitted manuscript draft (avoid iThenticate self-match)
+# Private editorial correspondence & unsubmitted manuscript drafts (avoid iThenticate self-match)
 manuscript/Cover_Letter_Blood.md
 manuscript/01_manuscript_draft.md
+manuscript/CCR_Submission/

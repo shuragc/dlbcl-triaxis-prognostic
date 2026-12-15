@@ -2,7 +2,7 @@
 
 **Manuscript:** *Tri-Axis Transcriptomic Disentanglement of Genetic Subtypes, Anatomic Niche, and Lactate Dehydrogenase–Associated Metabolic Reprogramming Refines Prognosis and Therapeutic Stratification in Diffuse Large B-Cell Lymphoma*  
 **Authors:** Chao Guo (ORCID: 0000-0003-3729-4594; [guochao@cjfh.org.cn](mailto:guochao@cjfh.org.cn)), Ya-yue Gao, Zhen-ling Li — Department of Hematology, China-Japan Friendship Hospital  
-**Code Archive:** [https://github.com/shuragc/dlbcl-triaxis-prognostic](https://github.com/shuragc/dlbcl-triaxis-prognostic)  
+**Code Archive:** [https://github.com/shuragc/dlbcl-triaxis-prognostic](https://github.com/shuragc/dlbcl-triaxis-prognostic) | **Zenodo DOI:** [10.5281/zenodo.25173422](https://doi.org/10.5281/zenodo.25173422)  
 **Funding:** Not applicable. | **Conflict of Interest:** No conflict of interest was reported.  
 **Guideline Reference:** Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378. doi:10.1136/bmj-2023-078378
 

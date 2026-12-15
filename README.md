@@ -1,5 +1,9 @@
 # Tri-Axis Transcriptomic Disentanglement & Prognostic Framework in DLBCL (`dlbcl-triaxis-prognostic`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25173422.svg)](https://doi.org/10.5281/zenodo.25173422)
+[![Release](https://img.shields.io/github/v/release/shuragc/dlbcl-triaxis-prognostic)](https://github.com/shuragc/dlbcl-triaxis-prognostic/releases/tag/v1.0.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Reproducible code, locked models, publication figures, supplementary tables, and interactive clinical risk calculator for:**
 
 > *Tri-Axis Transcriptomic Disentanglement of Genetic Subtypes, Anatomic Niche, and Lactate Dehydrogenase–Associated Metabolic Reprogramming Refines Prognosis and Therapeutic Stratification in Diffuse Large B-Cell Lymphoma*
@@ -52,6 +56,16 @@ Integrating **15 harmonized open-access bulk DLBCL cohorts ($N = 4,083$ pure DLB
 
 - **R ≥ 4.3** (tested on R 4.6.2): `data.table`, `survival`, `glmnet`, `pROC`, `timeROC`, `limma`, `edgeR`, `GSVA`, `Seurat`, `harmony`, `ggplot2`, `patchwork`, `openxlsx`
 - **Python ≥ 3.10** (tested on Python 3.11): standard library + `pandas` (for Phase 1 clinical harmonization and Phase 5 HTML report generation)
+
+## Citation
+
+If you use this code, locked models, 202-gene $\mathcal{G}_{\mathrm{PEF}}$, or interactive clinical risk calculator, please cite:
+
+> Guo C, Gao Y-y, Li Z-l. *Tri-Axis Transcriptomic Disentanglement of Genetic Subtypes, Anatomic Niche, and LDH-Associated Metabolic Reprogramming in DLBCL* (v1.0.0). Zenodo. 2026. https://doi.org/10.5281/zenodo.25173422
+
+- **Version `v1.0.0` DOI:** [10.5281/zenodo.25173422](https://doi.org/10.5281/zenodo.25173422)
+- **All-Versions Concept DOI:** [10.5281/zenodo.25173421](https://doi.org/10.5281/zenodo.25173421)
+- **Zenodo Record:** [https://zenodo.org/records/25173422](https://zenodo.org/records/25173422)
 
 ## License
 
